@@ -1,0 +1,79 @@
+import type { FilterState, Product } from "@/types/product";
+
+function matchesQuery(product: Product, query: string): boolean {
+	if (!query) return true;
+
+	const q = query.toLowerCase();
+	return (
+		product.name.toLowerCase().includes(q) ||
+		product.tagline.toLowerCase().includes(q) ||
+		product.tags.some((tag) => tag.toLowerCase().includes(q))
+	);
+}
+
+function matchesPriceRange(
+	product: Product,
+	range: FilterState["priceRange"],
+): boolean {
+	switch (range) {
+		case "all":
+			return true;
+		case "free":
+			return product.price === 0;
+		case "under-20":
+			return product.price > 0 && product.price < 20;
+		case "20-50":
+			return product.price >= 20 && product.price <= 50;
+		case "50-plus":
+			return product.price > 50;
+	}
+}
+
+function sortProducts(
+	products: Product[],
+	sort: FilterState["sort"],
+): Product[] {
+	const sorted = [...products];
+
+	switch (sort) {
+		case "popular":
+			return sorted.sort((a, b) => {
+				if (a.featured !== b.featured) return a.featured ? -1 : 1;
+				return 0;
+			});
+		case "price-low":
+			return sorted.sort((a, b) => a.price - b.price);
+		case "price-high":
+			return sorted.sort((a, b) => b.price - a.price);
+		case "newest":
+			return sorted.sort((a, b) => {
+				if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
+				return 0;
+			});
+	}
+}
+
+export function filterProducts(
+	products: Product[],
+	filters: FilterState,
+): Product[] {
+	let result = products;
+
+	if (filters.query) {
+		result = result.filter((p) => matchesQuery(p, filters.query));
+	}
+
+	if (filters.category !== "all") {
+		result = result.filter((p) => p.category === filters.category);
+	}
+
+	if (filters.priceRange !== "all") {
+		result = result.filter((p) => matchesPriceRange(p, filters.priceRange));
+	}
+
+	if (filters.difficulty !== "all") {
+		result = result.filter((p) => p.difficulty === filters.difficulty);
+	}
+
+	return sortProducts(result, filters.sort);
+}

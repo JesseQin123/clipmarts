@@ -1,0 +1,10 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_global-error/page.js")
+R.c("server/chunks/ssr/6bb4d_27fc8685._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__a94a909b._.js")
+R.c("server/chunks/ssr/6bb4d_next_dist_a5602c78._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__747c04d5._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__c089e726._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__8bbdc8af._.js")
+R.c("server/chunks/ssr/clipmarts__next-internal_server_app__global-error_page_actions_0023f451.js")
+R.m(17152)
+module.exports=R.m(17152).exports
