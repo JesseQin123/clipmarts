@@ -1,0 +1,130 @@
+# Real Estate Lead Engine — Paperclip Company Template
+# 7 agents that find leads, qualify them, and book showings
+# ClipMarts.com
+
+name: real-estate-lead-engine
+version: "1.0"
+description: Automated lead generation and nurture system for real estate agents
+
+settings:
+  timezone: America/New_York
+  approval_required: false         # outreach sends automatically within guardrails
+  output_dir: ./output
+  log_level: info
+  mcp_servers:
+    - gmail
+    - google-calendar
+
+agents:
+  - id: listing-scraper
+    role: "Pull new listings from MLS feeds and Zillow, match against buyer criteria"
+    skills: [data-extraction, listing-parsing, criteria-matching]
+    triggers:
+      - cron: "0 7,12,18 * * *"   # 3x daily: 7am, noon, 6pm
+        action: scrape-new-listings
+    output:
+      format: json
+      destination: listings/
+    config:
+      sources: [mls, zillow, realtor-com]
+      match_criteria:
+        min_beds: 2
+        max_price: 750000
+        zip_codes: []              # configure per market
+        property_types: [single-family, condo, townhouse]
+
+  - id: lead-qualifier
+    role: "Score leads by budget, location match, timeline, and engagement history"
+    skills: [lead-scoring, buyer-profiling, urgency-detection]
+    upstream: [listing-scraper]
+    triggers:
+      - on: new-listing-matched
+        action: qualify-leads
+    output:
+      format: json
+      destination: qualified-leads/
+    config:
+      scoring_weights:
+        budget_match: 0.3
+        location_match: 0.25
+        timeline_urgency: 0.25
+        engagement_history: 0.2
+      min_score_for_outreach: 0.6
+
+  - id: outreach-writer
+    role: "Write personalized emails matching listings to buyer preferences"
+    skills: [email-personalization, listing-highlighting, call-to-action]
+    upstream: [lead-qualifier]
+    mcp_servers: [gmail]
+    triggers:
+      - on: lead-qualified
+        action: send-outreach-email
+    config:
+      max_emails_per_day: 50
+      personalize_by: [name, preferred-neighborhood, budget-range, property-type]
+      include_listing_photos: true
+      signature: "{{ agent_name }} | {{ brokerage }}"
+
+  - id: follow-up-agent
+    role: "Follow up on unopened emails, re-engage cold leads with new listings"
+    skills: [follow-up-sequencing, re-engagement, drip-campaigns]
+    upstream: [outreach-writer]
+    mcp_servers: [gmail]
+    triggers:
+      - cron: "0 10 * * *"        # daily at 10am
+        action: check-follow-ups
+    config:
+      follow_up_sequence:
+        - delay_days: 3
+          template: gentle-reminder
+        - delay_days: 7
+          template: new-listings-update
+        - delay_days: 14
+          template: market-update
+      max_follow_ups: 3
+      stop_on: [reply, unsubscribe, showing-booked]
+
+  - id: showing-scheduler
+    role: "Book property showings directly into your Google Calendar"
+    skills: [calendar-management, availability-matching, confirmation-emails]
+    upstream: [outreach-writer, follow-up-agent]
+    mcp_servers: [google-calendar, gmail]
+    triggers:
+      - on: showing-requested
+        action: book-showing
+    config:
+      available_hours: "9:00-18:00"
+      available_days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
+      buffer_minutes: 30           # travel time between showings
+      send_confirmation: true
+      send_reminder_hours: 24
+
+  - id: crm-syncer
+    role: "Sync all lead data, interactions, and statuses to your CRM"
+    skills: [crm-integration, data-mapping, deduplication]
+    triggers:
+      - on: any-lead-event
+        action: sync-to-crm
+    config:
+      crm: hubspot                 # or salesforce
+      sync_fields: [name, email, phone, budget, status, last-contact, notes]
+      deduplicate_by: email
+
+  - id: market-reporter
+    role: "Generate weekly market reports for your target areas"
+    skills: [market-analysis, pricing-trends, inventory-tracking]
+    triggers:
+      - cron: "0 8 * * MON"       # weekly Monday 8am
+        action: generate-market-report
+    output:
+      format: markdown
+      destination: reports/
+    config:
+      metrics: [median-price, days-on-market, new-listings, price-reductions]
+      compare_to: [last-week, last-month, last-year]
+
+workflows:
+  - id: listing-to-showing
+    steps: [listing-scraper, lead-qualifier, outreach-writer, showing-scheduler, crm-syncer]
+  - id: cold-lead-nurture
+    steps: [follow-up-agent, crm-syncer]

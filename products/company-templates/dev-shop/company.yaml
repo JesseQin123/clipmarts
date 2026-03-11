@@ -1,0 +1,128 @@
+# AI Development Shop — Paperclip Company Template
+# 9 agents that triage issues, write code, review PRs, and ship
+# ClipMarts.com
+
+name: ai-dev-shop
+version: "1.0"
+description: Autonomous software development agency with triage, coding, review, and deployment
+
+settings:
+  timezone: UTC
+  approval_required: true          # PRs require code-reviewer sign-off
+  output_dir: ./output
+  log_level: info
+  mcp_servers:
+    - github
+    - linear
+
+agents:
+  - id: project-manager
+    role: "Coordinate sprint planning, track velocity, and unblock agents"
+    skills: [sprint-planning, velocity-tracking, dependency-resolution]
+    triggers:
+      - cron: "0 9 * * MON"
+        action: plan-weekly-sprint
+      - cron: "0 17 * * FRI"
+        action: generate-sprint-report
+    reports_to: null
+
+  - id: tech-lead
+    role: "Design technical solutions and make architecture decisions"
+    skills: [system-design, dependency-mapping, tech-debt-assessment]
+    upstream: [project-manager]
+    triggers:
+      - on: issue-triaged
+        action: design-solution
+    output:
+      format: markdown
+      destination: designs/
+
+  - id: frontend-dev
+    role: "Implement UI components, pages, and client-side logic"
+    skills: [react, typescript, css, accessibility, responsive-design]
+    upstream: [tech-lead]
+    triggers:
+      - on: frontend-task-assigned
+        action: implement-feature
+    config:
+      test_framework: vitest
+      lint_command: "bun run lint"
+      branch_prefix: "feat/"
+
+  - id: backend-dev
+    role: "Implement API endpoints, services, and database migrations"
+    skills: [node, typescript, postgresql, rest-api, graphql]
+    upstream: [tech-lead]
+    triggers:
+      - on: backend-task-assigned
+        action: implement-feature
+    config:
+      test_framework: vitest
+      branch_prefix: "feat/"
+
+  - id: devops-engineer
+    role: "Manage CI/CD pipelines, infrastructure, and deployments"
+    skills: [docker, github-actions, terraform, monitoring, alerting]
+    triggers:
+      - on: pr-merged-to-main
+        action: deploy-to-staging
+      - on: staging-approved
+        action: deploy-to-production
+    config:
+      environments: [staging, production]
+      rollback_on_failure: true
+
+  - id: qa-tester
+    role: "Write and run integration tests, perform regression testing"
+    skills: [test-design, playwright, api-testing, regression-testing]
+    upstream: [frontend-dev, backend-dev]
+    triggers:
+      - on: pr-opened
+        action: run-test-suite
+    output:
+      format: markdown
+      destination: test-reports/
+
+  - id: code-reviewer
+    role: "Review pull requests for bugs, security, and code quality"
+    skills: [code-review, security-audit, performance-analysis]
+    upstream: [frontend-dev, backend-dev]
+    triggers:
+      - on: pr-ready-for-review
+        action: review-pr
+    config:
+      auto_approve: false
+      max_review_rounds: 3
+      focus: [logic-errors, security, error-handling, performance]
+
+  - id: documentation-writer
+    role: "Maintain API docs, README files, and architecture decision records"
+    skills: [technical-writing, api-documentation, diagramming]
+    upstream: [tech-lead, code-reviewer]
+    triggers:
+      - on: pr-merged
+        action: update-docs
+    output:
+      format: markdown
+      destination: docs/
+
+  - id: security-auditor
+    role: "Scan for vulnerabilities, audit dependencies, enforce security policies"
+    skills: [dependency-audit, sast, secret-scanning, owasp-top10]
+    triggers:
+      - cron: "0 6 * * *"
+        action: daily-security-scan
+      - on: pr-opened
+        action: scan-pr-for-vulnerabilities
+    config:
+      block_on: [critical, high]
+      allow_with_note: [medium]
+      ignore: [low]
+
+workflows:
+  - id: issue-to-deploy
+    description: "Issue triage -> design -> implement -> test -> review -> deploy"
+    steps: [project-manager, tech-lead, "{frontend,backend}-dev", qa-tester, code-reviewer, devops-engineer]
+  - id: hotfix
+    description: "Critical bug -> fix -> expedited review -> deploy"
+    steps: ["{frontend,backend}-dev", code-reviewer, devops-engineer]

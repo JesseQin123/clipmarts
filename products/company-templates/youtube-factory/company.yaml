@@ -1,0 +1,105 @@
+# YouTube Content Factory — Paperclip Company Template
+# 6 agents that research, script, and schedule your video pipeline
+# ClipMarts.com
+
+name: youtube-content-factory
+version: "1.0"
+description: Automated YouTube production pipeline from research to upload
+
+settings:
+  timezone: America/Los_Angeles
+  approval_required: true
+  output_dir: ./output
+  log_level: info
+
+agents:
+  - id: trend-researcher
+    role: "Find high-volume, low-competition video topics using YouTube and Google Trends"
+    skills: [youtube-seo, trend-analysis, competitor-research]
+    triggers:
+      - cron: "0 8 * * MON"       # weekly research every Monday 8am PT
+        action: weekly-topic-research
+    output:
+      format: markdown
+      destination: topics/
+    config:
+      topics_per_week: 5
+      min_search_volume: 1000
+      max_competition: medium
+
+  - id: scriptwriter
+    role: "Write video scripts from approved topic briefs in teleprompter-ready format"
+    skills: [hook-writing, storytelling, scriptwriting, pacing]
+    upstream: [trend-researcher]
+    triggers:
+      - on: topic-approved
+        action: write-script
+    output:
+      format: markdown
+      destination: scripts/
+    config:
+      target_length_minutes: 10
+      include_b_roll_notes: true
+      include_timestamps: true
+
+  - id: thumbnail-copywriter
+    role: "Write thumbnail text and A/B test title variations for maximum CTR"
+    skills: [headline-writing, ctr-optimization, a-b-testing]
+    upstream: [scriptwriter]
+    triggers:
+      - on: script-complete
+        action: generate-title-variants
+    output:
+      format: yaml
+      destination: thumbnails/
+    config:
+      title_variants: 3
+      thumbnail_text_max_words: 5
+
+  - id: seo-tagger
+    role: "Generate optimized titles, descriptions, tags, and chapters for each video"
+    skills: [youtube-seo, keyword-tagging, description-writing]
+    upstream: [scriptwriter]
+    triggers:
+      - on: script-complete
+        action: generate-metadata
+    output:
+      format: yaml
+      destination: metadata/
+    config:
+      max_tags: 15
+      description_length: 200
+      include_chapters: true
+
+  - id: upload-scheduler
+    role: "Schedule uploads at optimal times based on audience analytics"
+    skills: [scheduling, audience-analytics, youtube-api]
+    upstream: [thumbnail-copywriter, seo-tagger]
+    triggers:
+      - on: metadata-ready
+        action: schedule-upload
+    config:
+      best_days: [Tuesday, Thursday, Saturday]
+      best_times: ["14:00", "17:00"]
+      timezone: America/Los_Angeles
+
+  - id: engagement-analyst
+    role: "Track video performance and recommend content strategy adjustments"
+    skills: [analytics, audience-retention, ctr-analysis]
+    triggers:
+      - cron: "0 9 * * FRI"       # weekly report Friday 9am
+        action: weekly-performance-report
+      - cron: "0 10 * * *"
+        action: check-48h-performance   # check new videos after 48h
+    output:
+      format: markdown
+      destination: reports/
+    config:
+      metrics: [views, ctr, avg-view-duration, likes, comments, subscribers-gained]
+      compare_to: channel_average
+
+workflows:
+  - id: idea-to-upload
+    steps: [trend-researcher, scriptwriter, thumbnail-copywriter, seo-tagger, upload-scheduler]
+  - id: weekly-research
+    steps: [trend-researcher, engagement-analyst]

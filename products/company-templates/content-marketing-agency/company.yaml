@@ -1,0 +1,118 @@
+# Content Marketing Agency — Paperclip Company Template
+# 8 agents running a full content pipeline from brief to publish
+# ClipMarts.com
+
+name: content-marketing-agency
+version: "1.0"
+description: Full-service content pipeline with editorial calendar, SEO research, writing, editing, and distribution
+
+settings:
+  timezone: America/New_York
+  approval_required: true          # nothing publishes without editor sign-off
+  output_dir: ./output
+  log_level: info
+
+agents:
+  - id: content-strategist
+    role: "Plan editorial calendar and assign content briefs"
+    skills: [keyword-research, competitor-analysis, editorial-planning]
+    triggers:
+      - cron: "0 9 * * MON"       # weekly planning every Monday 9am
+        action: generate-weekly-calendar
+    output:
+      format: markdown
+      destination: briefs/
+    reports_to: null               # top of chain
+
+  - id: seo-researcher
+    role: "Identify keyword gaps, SERP opportunities, and trending topics"
+    skills: [keyword-research, serp-analysis, trend-detection]
+    upstream: [content-strategist]
+    triggers:
+      - on: brief-created
+        action: research-keywords
+    output:
+      format: json
+      destination: research/
+
+  - id: long-form-writer
+    role: "Produce blog posts, guides, and pillar content from approved briefs"
+    skills: [long-form-writing, storytelling, seo-optimization]
+    upstream: [seo-researcher]
+    triggers:
+      - on: research-complete
+        action: draft-article
+    output:
+      format: markdown
+      destination: drafts/long-form/
+    limits:
+      min_word_count: 800
+      max_word_count: 2500
+
+  - id: social-copy-writer
+    role: "Write platform-specific social posts from published content"
+    skills: [social-copy, hashtag-strategy, hook-writing]
+    upstream: [editor]
+    triggers:
+      - on: content-approved
+        action: generate-social-posts
+    output:
+      format: markdown
+      destination: drafts/social/
+    config:
+      platforms: [twitter, linkedin, threads]
+
+  - id: editor
+    role: "Review drafts for tone, accuracy, SEO, and brand consistency"
+    skills: [editing, fact-checking, tone-matching, seo-review]
+    upstream: [long-form-writer, social-copy-writer]
+    triggers:
+      - on: draft-submitted
+        action: review-draft
+    output:
+      format: markdown
+      destination: reviewed/
+    config:
+      max_review_rounds: 2
+      auto_approve_after: 2
+
+  - id: image-prompter
+    role: "Generate image prompts and alt text for all published content"
+    skills: [image-prompting, alt-text-writing, brand-guidelines]
+    upstream: [editor]
+    triggers:
+      - on: content-approved
+        action: generate-image-prompts
+    output:
+      format: yaml
+      destination: images/
+
+  - id: distribution-manager
+    role: "Schedule and publish content across all channels"
+    skills: [scheduling, cross-posting, utm-tagging]
+    upstream: [editor, image-prompter]
+    triggers:
+      - on: content-approved
+        action: schedule-publish
+    config:
+      channels: [blog, twitter, linkedin, newsletter]
+      buffer_days: 1               # publish 1 day after approval
+
+  - id: analytics-reporter
+    role: "Track content performance and report weekly metrics"
+    skills: [analytics, reporting, attribution]
+    triggers:
+      - cron: "0 8 * * FRI"       # weekly report every Friday 8am
+        action: generate-performance-report
+    output:
+      format: markdown
+      destination: reports/
+    config:
+      metrics: [pageviews, time-on-page, conversions, social-shares]
+      lookback_days: 7
+
+workflows:
+  - id: brief-to-publish
+    file: workflows/brief-to-publish.yaml
+  - id: weekly-calendar
+    file: workflows/weekly-calendar.yaml

@@ -1,0 +1,88 @@
+# Brief-to-Publish Workflow
+# End-to-end content production from brief creation to multi-channel distribution
+
+name: brief-to-publish
+description: Complete content lifecycle from brief to published article with social promotion
+version: "1.0"
+
+trigger:
+  event: brief-created
+  source: content-strategist
+
+steps:
+  - id: keyword-research
+    agent: seo-researcher
+    action: research-keywords
+    input: "{{ trigger.brief }}"
+    timeout: 10m
+    output: research_data
+    on_failure: notify-strategist
+
+  - id: write-draft
+    agent: long-form-writer
+    action: draft-article
+    input:
+      brief: "{{ trigger.brief }}"
+      research: "{{ steps.keyword-research.output }}"
+    timeout: 30m
+    output: draft
+    on_failure: retry-once
+
+  - id: editorial-review
+    agent: editor
+    action: review-draft
+    input: "{{ steps.write-draft.output }}"
+    timeout: 15m
+    output: review_result
+    on_failure: notify-strategist
+
+  - id: revision-gate
+    type: condition
+    check: "{{ steps.editorial-review.output.approved }}"
+    if_true: generate-images
+    if_false: revise-draft
+
+  - id: revise-draft
+    agent: long-form-writer
+    action: revise-article
+    input:
+      draft: "{{ steps.write-draft.output }}"
+      notes: "{{ steps.editorial-review.output.notes }}"
+    timeout: 20m
+    output: revised_draft
+    next: editorial-review          # loop back for re-review
+
+  - id: generate-images
+    agent: image-prompter
+    action: generate-image-prompts
+    input: "{{ steps.editorial-review.output.approved_content }}"
+    timeout: 10m
+    output: image_assets
+
+  - id: create-social-posts
+    agent: social-copy-writer
+    action: generate-social-posts
+    input: "{{ steps.editorial-review.output.approved_content }}"
+    timeout: 15m
+    output: social_posts
+    parallel_with: generate-images   # run alongside image generation
+
+  - id: schedule-publish
+    agent: distribution-manager
+    action: schedule-publish
+    input:
+      content: "{{ steps.editorial-review.output.approved_content }}"
+      images: "{{ steps.generate-images.output }}"
+      social: "{{ steps.create-social-posts.output }}"
+    timeout: 5m
+    output: publish_schedule
+
+  - id: confirm
+    type: notification
+    message: "Content scheduled: {{ steps.schedule-publish.output.urls }}"
+    notify: [content-strategist]
+
+error_handling:
+  max_retries: 1
+  escalate_to: content-strategist
+  notify_on_failure: true

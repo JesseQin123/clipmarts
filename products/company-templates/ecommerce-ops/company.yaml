@@ -1,0 +1,134 @@
+# E-commerce Operations HQ — Paperclip Company Template
+# 10 agents managing inventory, support, and fulfillment around the clock
+# ClipMarts.com
+
+name: ecommerce-ops-hq
+version: "1.0"
+description: Full e-commerce operations center for Shopify and WooCommerce stores
+
+settings:
+  timezone: America/New_York
+  approval_required: true
+  output_dir: ./output
+  log_level: info
+  mcp_servers:
+    - shopify
+    - zendesk
+    - slack
+
+agents:
+  - id: ops-manager
+    role: "Oversee all operations, handle escalations, produce daily summaries"
+    skills: [operations-management, escalation-handling, reporting]
+    triggers:
+      - cron: "0 8 * * *"
+        action: daily-ops-briefing
+      - on: escalation-received
+        action: handle-escalation
+    reports_to: null
+
+  - id: customer-support
+    role: "Respond to customer tickets, answer product questions, process simple requests"
+    skills: [ticket-triage, product-knowledge, customer-communication]
+    mcp_servers: [zendesk, shopify]
+    triggers:
+      - on: ticket-created
+        action: respond-to-ticket
+    config:
+      response_time_target: 2h
+      auto_resolve: [order-status, tracking-info]
+      escalate_to: ops-manager
+
+  - id: refund-processor
+    role: "Process refund requests under policy limits, escalate exceptions"
+    skills: [refund-policy, order-verification, customer-communication]
+    upstream: [customer-support]
+    mcp_servers: [shopify]
+    limits:
+      refund_max_usd: 50
+      auto_approve_reasons: [damaged, wrong-item, not-received]
+      escalate_to: ops-manager
+
+  - id: inventory-monitor
+    role: "Track stock levels across SKUs, trigger reorder alerts at threshold"
+    skills: [stock-forecasting, demand-planning, reorder-optimization]
+    mcp_servers: [shopify]
+    triggers:
+      - cron: "0 */4 * * *"       # check every 4 hours
+        action: check-stock-levels
+    config:
+      low_stock_threshold_days: 14
+      critical_stock_threshold_days: 5
+
+  - id: reorder-agent
+    role: "Generate purchase orders when stock hits reorder point"
+    skills: [purchase-orders, supplier-management, cost-optimization]
+    upstream: [inventory-monitor]
+    triggers:
+      - on: low-stock-alert
+        action: generate-purchase-order
+    output:
+      format: json
+      destination: purchase-orders/
+
+  - id: pricing-analyst
+    role: "Monitor competitor prices and adjust margins within guardrails"
+    skills: [competitor-monitoring, price-optimization, margin-analysis]
+    triggers:
+      - cron: "0 6 * * *"         # daily competitor check at 6am
+        action: scan-competitor-prices
+    config:
+      min_margin_pct: 15
+      max_price_change_pct: 10
+      approval_required_above_pct: 5
+
+  - id: fulfillment-tracker
+    role: "Track shipments, detect delays, proactively notify customers"
+    skills: [shipment-tracking, delay-detection, customer-notification]
+    triggers:
+      - cron: "0 */2 * * *"       # check every 2 hours
+        action: scan-shipments
+    config:
+      delay_threshold_hours: 24
+      auto_notify_customer: true
+
+  - id: returns-handler
+    role: "Process returns, update inventory, and issue store credits"
+    skills: [returns-processing, inventory-adjustment, credit-issuance]
+    mcp_servers: [shopify]
+    triggers:
+      - on: return-initiated
+        action: process-return
+    config:
+      restock_inspection_required: true
+
+  - id: review-responder
+    role: "Respond to product reviews, flag negative reviews for ops attention"
+    skills: [review-response, sentiment-analysis, reputation-management]
+    triggers:
+      - on: new-review-posted
+        action: respond-to-review
+    config:
+      auto_respond_above_stars: 3
+      flag_below_stars: 3
+      escalate_to: ops-manager
+
+  - id: analytics-reporter
+    role: "Produce daily P&L summaries and weekly ops performance reports"
+    skills: [financial-reporting, ops-analytics, trend-analysis]
+    triggers:
+      - cron: "0 20 * * *"        # daily P&L at 8pm
+        action: daily-pnl-report
+      - cron: "0 9 * * MON"       # weekly ops report Monday 9am
+        action: weekly-ops-report
+    output:
+      format: markdown
+      destination: reports/
+
+workflows:
+  - id: order-lifecycle
+    steps: [customer-support, fulfillment-tracker, returns-handler, analytics-reporter]
+  - id: low-stock-alert
+    steps: [inventory-monitor, reorder-agent, ops-manager]
+  - id: daily-report
+    steps: [analytics-reporter, ops-manager]

@@ -1,0 +1,177 @@
+# Crypto Trading Desk — Paperclip Company Template
+# 12 agents monitoring markets, running signals, and managing risk
+# ClipMarts.com
+
+name: crypto-trading-desk
+version: "1.0"
+description: Multi-agent crypto trading operation with monitoring, signals, risk management, and execution
+
+settings:
+  timezone: UTC
+  approval_required: true          # all trades require risk-manager approval
+  output_dir: ./output
+  log_level: info
+  mcp_servers:
+    - binance
+    - coingecko
+
+agents:
+  - id: desk-manager
+    role: "Oversee all trading operations, set daily risk parameters, handle escalations"
+    skills: [operations-management, risk-oversight, strategy-adjustment]
+    triggers:
+      - cron: "0 8 * * *"
+        action: daily-desk-briefing
+    reports_to: null
+    config:
+      daily_loss_halt_pct: 3       # halt all trading if daily loss exceeds 3%
+
+  - id: price-monitor-cex
+    role: "Stream price feeds from centralized exchanges for watchlist assets"
+    skills: [price-monitoring, data-normalization, anomaly-detection]
+    mcp_servers: [binance]
+    triggers:
+      - cron: "*/5 * * * *"       # every 5 minutes
+        action: poll-cex-prices
+    output:
+      format: json
+      destination: feeds/cex/
+    config:
+      exchanges: [binance, coinbase, kraken]
+      watchlist: [BTC, ETH, SOL, AVAX, LINK, ARB]
+
+  - id: price-monitor-dex
+    role: "Monitor DEX pools for price dislocations and liquidity changes"
+    skills: [dex-monitoring, liquidity-analysis, mev-detection]
+    triggers:
+      - cron: "*/5 * * * *"
+        action: poll-dex-prices
+    output:
+      format: json
+      destination: feeds/dex/
+    config:
+      protocols: [uniswap-v3, curve, aave]
+      chains: [ethereum, arbitrum, base]
+
+  - id: technical-analyst
+    role: "Run indicator scans on 15m, 1h, 4h candles for watchlist assets"
+    skills: [ta-indicators, pattern-recognition, multi-timeframe-analysis]
+    upstream: [price-monitor-cex, price-monitor-dex]
+    triggers:
+      - cron: "*/15 * * * *"
+        action: scan-watchlist
+    output:
+      format: json
+      destination: analysis/
+    config:
+      indicators: [rsi, macd, bollinger-bands, volume-profile, ema-cross]
+      timeframes: [15m, 1h, 4h, 1d]
+
+  - id: sentiment-scanner
+    role: "Parse Twitter, Discord, and news for market sentiment signals"
+    skills: [sentiment-analysis, social-monitoring, news-parsing]
+    triggers:
+      - cron: "0 */1 * * *"       # hourly
+        action: scan-sentiment
+    output:
+      format: json
+      destination: sentiment/
+    config:
+      sources: [twitter, discord, coindesk, the-block]
+      alert_on: [extreme-fear, extreme-greed, whale-movement]
+
+  - id: signal-generator
+    role: "Combine technical and sentiment data into actionable trade signals"
+    skills: [signal-scoring, multi-factor-analysis, confidence-calibration]
+    upstream: [technical-analyst, sentiment-scanner]
+    triggers:
+      - on: analysis-updated
+        action: generate-signals
+    output:
+      format: json
+      destination: signals/
+    config:
+      min_confidence: 0.7          # only emit signals above 70% confidence
+      signal_types: [long, short, close]
+
+  - id: risk-manager
+    role: "Enforce position limits, stop-loss rules, and portfolio correlation checks"
+    skills: [risk-scoring, position-sizing, correlation-analysis, drawdown-control]
+    upstream: [signal-generator]
+    triggers:
+      - on: signal-generated
+        action: evaluate-risk
+    config:
+      max_position_pct: 5          # max 5% of portfolio per position
+      max_portfolio_risk_pct: 15   # max 15% total at risk
+      daily_loss_limit_pct: 2
+      max_correlated_positions: 3
+      stop_loss_pct: 3
+      take_profit_pct: 8
+
+  - id: order-executor
+    role: "Place approved orders via exchange APIs with slippage protection"
+    skills: [order-execution, slippage-management, exchange-apis]
+    upstream: [risk-manager]
+    mcp_servers: [binance]
+    triggers:
+      - on: trade-approved
+        action: execute-order
+    config:
+      max_slippage_pct: 0.5
+      order_types: [limit, market, stop-limit]
+      retry_on_failure: true
+
+  - id: portfolio-tracker
+    role: "Maintain real-time portfolio state across all exchanges and wallets"
+    skills: [portfolio-tracking, balance-reconciliation, cost-basis]
+    triggers:
+      - cron: "*/10 * * * *"
+        action: update-portfolio-state
+    output:
+      format: json
+      destination: portfolio/
+
+  - id: pnl-reporter
+    role: "Calculate realized/unrealized P&L and generate daily performance reports"
+    skills: [pnl-calculation, performance-attribution, tax-reporting]
+    upstream: [portfolio-tracker]
+    triggers:
+      - cron: "0 0 * * *"         # daily at midnight UTC
+        action: daily-pnl-report
+    output:
+      format: markdown
+      destination: reports/
+
+  - id: alert-dispatcher
+    role: "Send real-time alerts for significant events via Slack and email"
+    skills: [alert-routing, notification-management, severity-classification]
+    triggers:
+      - on: alert-triggered
+        action: dispatch-alert
+    config:
+      channels:
+        critical: [slack, email, sms]
+        warning: [slack, email]
+        info: [slack]
+
+  - id: audit-logger
+    role: "Log every trade decision, approval, and execution for compliance audit trail"
+    skills: [audit-logging, compliance-reporting, data-retention]
+    triggers:
+      - on: any-trade-event
+        action: log-event
+    output:
+      format: json
+      destination: audit/
+    config:
+      retention_days: 365
+      log_fields: [timestamp, agent, action, input, output, approval, result]
+
+workflows:
+  - id: signal-to-execution
+    steps: [technical-analyst, sentiment-scanner, signal-generator, risk-manager, order-executor, audit-logger]
+  - id: daily-risk-report
+    steps: [portfolio-tracker, pnl-reporter, desk-manager]
+  - id: rebalance
+    steps: [portfolio-tracker, risk-manager, order-executor, audit-logger]
