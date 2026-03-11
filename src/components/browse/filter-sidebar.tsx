@@ -77,9 +77,9 @@ function FilterSection<T extends string>({
 						onClick={() => onSelect(item.value)}
 						className={cn(
 							"cursor-pointer rounded-md px-2 py-1.5 text-left text-sm transition-colors",
-							"hover:bg-white/5",
+							"hover:bg-zinc-100 dark:hover:bg-white/5",
 							activeValue === item.value &&
-								"bg-emerald-400/10 text-emerald-400",
+								"bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-400",
 						)}
 					>
 						{item.label}

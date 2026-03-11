@@ -24,7 +24,7 @@ const legalLinks = [
 
 function Footer() {
 	return (
-		<footer className="border-t border-emerald-400/20">
+		<footer className="border-t border-emerald-100 dark:border-emerald-400/20">
 			<Container className="py-12 md:py-16">
 				<div className="mb-10 flex flex-col gap-4 border-b border-border pb-10 sm:flex-row sm:items-center sm:justify-between">
 					<h3 className="text-sm font-medium">Stay in the loop</h3>
@@ -38,7 +38,7 @@ function Footer() {
 							className="font-mono text-lg font-bold tracking-tighter"
 						>
 							ClipMarts
-							<span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+							<span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
 						</Link>
 						<p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
 							Curated AI agent marketplace. Company templates, skills, configs,

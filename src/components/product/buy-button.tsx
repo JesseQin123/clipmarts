@@ -91,7 +91,7 @@ function FreeDownloadButton({ product }: BuyButtonProps) {
 						<Button
 							type="submit"
 							disabled={loading}
-							className="w-full bg-emerald-400 text-zinc-950 hover:bg-emerald-300"
+							className="w-full bg-emerald-600 dark:bg-emerald-400 text-zinc-950 hover:bg-emerald-500 dark:hover:bg-emerald-300"
 						>
 							{loading ? (
 								<>
@@ -144,7 +144,7 @@ function BuyButton({ product }: BuyButtonProps) {
 			<button
 				onClick={handleBuy}
 				disabled={loading}
-				className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-emerald-400 px-4 font-semibold text-zinc-950 transition active:scale-[0.98] hover:bg-emerald-300 disabled:pointer-events-none disabled:opacity-50"
+				className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 dark:bg-emerald-400 px-4 font-semibold text-zinc-950 transition active:scale-[0.98] hover:bg-emerald-500 dark:hover:bg-emerald-300 disabled:pointer-events-none disabled:opacity-50"
 			>
 				{loading ? (
 					<>

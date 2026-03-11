@@ -95,7 +95,7 @@ export default async function CategoryPage({
 			</Badge>
 
 			{products.length === 0 ? (
-				<div className="mt-10 rounded-xl border border-white/10 bg-card p-12 text-center">
+				<div className="mt-10 rounded-xl border border-zinc-200 dark:border-white/10 bg-card p-12 text-center">
 					<p className="text-lg font-medium text-muted-foreground">
 						No products in this category yet.
 					</p>

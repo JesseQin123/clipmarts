@@ -12,7 +12,7 @@ function ProductMeta({ product }: { product: Product }) {
 	return (
 		<div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
 			{product.agentCount != null && (
-				<div className="rounded-lg border border-white/5 bg-card p-4">
+				<div className="rounded-lg border border-zinc-100 dark:border-white/5 bg-card p-4">
 					<div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
 						<Users className="size-3.5" />
 						Agents
@@ -21,7 +21,7 @@ function ProductMeta({ product }: { product: Product }) {
 				</div>
 			)}
 
-			<div className="rounded-lg border border-white/5 bg-card p-4">
+			<div className="rounded-lg border border-zinc-100 dark:border-white/5 bg-card p-4">
 				<div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
 					<Clock className="size-3.5" />
 					Setup Time
@@ -29,7 +29,7 @@ function ProductMeta({ product }: { product: Product }) {
 				<p className="mt-1 text-lg font-semibold">{product.setupTime}</p>
 			</div>
 
-			<div className="rounded-lg border border-white/5 bg-card p-4">
+			<div className="rounded-lg border border-zinc-100 dark:border-white/5 bg-card p-4">
 				<div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
 					<Signal className="size-3.5" />
 					Difficulty
@@ -39,7 +39,7 @@ function ProductMeta({ product }: { product: Product }) {
 				</p>
 			</div>
 
-			<div className="rounded-lg border border-white/5 bg-card p-4">
+			<div className="rounded-lg border border-zinc-100 dark:border-white/5 bg-card p-4">
 				<div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
 					<Wrench className="size-3.5" />
 					Works With

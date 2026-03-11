@@ -29,7 +29,7 @@ function RelatedProducts({ product }: { product: Product }) {
 					<Link
 						key={p.slug}
 						href={`/product/${p.slug}`}
-						className="group rounded-lg border border-white/10 bg-card p-5 transition-all hover:border-emerald-400/30 active:scale-[0.99]"
+						className="group rounded-lg border border-zinc-200 dark:border-white/10 bg-card p-5 transition-all hover:border-emerald-200 dark:hover:border-emerald-400/30 active:scale-[0.99]"
 					>
 						<div className="flex items-start justify-between">
 							<Badge variant="secondary" className="text-xs">
@@ -37,7 +37,7 @@ function RelatedProducts({ product }: { product: Product }) {
 							</Badge>
 							<PriceTag price={p.price} />
 						</div>
-						<h3 className="mt-3 font-semibold transition-colors group-hover:text-emerald-400">
+						<h3 className="mt-3 font-semibold transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
 							{p.name}
 						</h3>
 						<p className="mt-1 line-clamp-2 text-sm text-muted-foreground">

@@ -105,17 +105,20 @@ function OrgCard({
 				</span>
 			)}
 			<div
-				className={`flex items-center gap-2.5 rounded-lg border bg-zinc-900/80 px-3.5 py-2.5 backdrop-blur-sm ${
+				className={`flex items-center gap-2.5 rounded-lg border bg-white dark:bg-zinc-900/80 px-3.5 py-2.5 backdrop-blur-sm ${
 					node.active
 						? "border-emerald-500/40 shadow-[0_0_12px_rgba(52,211,153,0.1)]"
-						: "border-white/10"
+						: "border-zinc-200 dark:border-white/10"
 				}`}
 			>
-				<div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-zinc-800">
-					<Icon className="size-4 text-zinc-400" strokeWidth={1.5} />
+				<div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-zinc-800">
+					<Icon
+						className="size-4 text-zinc-500 dark:text-zinc-400"
+						strokeWidth={1.5}
+					/>
 				</div>
 				<div className="min-w-0">
-					<div className="text-sm font-semibold text-zinc-100 leading-tight">
+					<div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-tight">
 						{node.title}
 					</div>
 					<div className="text-[11px] text-zinc-500">{node.subtitle}</div>
@@ -143,13 +146,13 @@ export function AnimatedOrgChart() {
 	}, []);
 
 	return (
-		<div className="relative rounded-2xl border border-white/5 bg-zinc-900/30 p-6 backdrop-blur-sm">
+		<div className="relative rounded-2xl border border-zinc-100 bg-zinc-50/80 p-6 backdrop-blur-sm dark:border-white/5 dark:bg-zinc-900/30">
 			{/* Title bar */}
 			<div className="mb-6 flex items-center gap-3">
 				<div className="flex gap-1.5">
-					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+					<span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+					<span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+					<span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
 				</div>
 				<span className="font-mono text-xs text-muted-foreground">
 					company.yaml — org chart
@@ -167,7 +170,7 @@ export function AnimatedOrgChart() {
 					y1="88"
 					x2="18%"
 					y2="148"
-					className="stroke-zinc-700"
+					className="stroke-zinc-300 dark:stroke-zinc-700"
 					strokeWidth={1}
 					strokeDasharray={phase >= 2 ? "0" : "200"}
 					strokeDashoffset={phase >= 2 ? "0" : "200"}
@@ -193,7 +196,7 @@ export function AnimatedOrgChart() {
 					y1="88"
 					x2="82%"
 					y2="148"
-					className="stroke-zinc-700"
+					className="stroke-zinc-300 dark:stroke-zinc-700"
 					strokeWidth={1}
 					strokeDasharray={phase >= 2 ? "0" : "200"}
 					strokeDashoffset={phase >= 2 ? "0" : "200"}
@@ -219,7 +222,7 @@ export function AnimatedOrgChart() {
 					y1="208"
 					x2="70%"
 					y2="268"
-					className="stroke-zinc-700"
+					className="stroke-zinc-300 dark:stroke-zinc-700"
 					strokeWidth={1}
 					strokeDasharray={phase >= 3 ? "0" : "200"}
 					strokeDashoffset={phase >= 3 ? "0" : "200"}

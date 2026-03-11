@@ -105,10 +105,12 @@ export default function AboutPage() {
 							<div
 								key={step.number}
 								className={`grid grid-cols-1 items-start gap-6 py-8 md:grid-cols-[100px_1fr] ${
-									index < steps.length - 1 ? "border-b border-white/5" : ""
+									index < steps.length - 1
+										? "border-b border-zinc-100 dark:border-white/5"
+										: ""
 								}`}
 							>
-								<span className="text-6xl font-bold text-emerald-400/20">
+								<span className="text-6xl font-bold text-emerald-600/20 dark:text-emerald-400/20">
 									{step.number}
 								</span>
 								<div>
@@ -133,7 +135,7 @@ export default function AboutPage() {
 							<ul className="mt-4 space-y-3">
 								{benefits.map((item) => (
 									<li key={item} className="flex items-start gap-3">
-										<Check className="mt-0.5 size-4 shrink-0 text-emerald-400" />
+										<Check className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
 										<span className="text-muted-foreground">{item}</span>
 									</li>
 								))}
@@ -144,7 +146,7 @@ export default function AboutPage() {
 							<ul className="mt-4 space-y-3">
 								{drawbacks.map((item) => (
 									<li key={item} className="flex items-start gap-3">
-										<X className="mt-0.5 size-4 shrink-0 text-red-400" />
+										<X className="mt-0.5 size-4 shrink-0 text-red-600 dark:text-red-400" />
 										<span className="text-muted-foreground">{item}</span>
 									</li>
 								))}
@@ -162,9 +164,9 @@ export default function AboutPage() {
 						{faqItems.map((item) => (
 							<details
 								key={item.question}
-								className="group border-b border-white/5"
+								className="group border-b border-zinc-100 dark:border-white/5"
 							>
-								<summary className="flex cursor-pointer list-none items-center justify-between py-4 text-base font-medium transition-colors hover:text-emerald-400 [&::-webkit-details-marker]:hidden">
+								<summary className="flex cursor-pointer list-none items-center justify-between py-4 text-base font-medium transition-colors hover:text-emerald-600 dark:hover:text-emerald-400 [&::-webkit-details-marker]:hidden">
 									{item.question}
 									<ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
 								</summary>

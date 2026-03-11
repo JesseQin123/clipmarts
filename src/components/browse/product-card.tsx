@@ -23,13 +23,13 @@ function ProductCard({ product }: ProductCardProps) {
 			href={`/product/${product.slug}`}
 			className={cn(
 				"group relative block rounded-xl bg-card",
-				"border border-white/10 hover:border-emerald-400/30",
+				"border border-zinc-200 dark:border-white/10 hover:border-emerald-200 dark:hover:border-emerald-400/30",
 				"transition-all duration-200 overflow-hidden",
 				"active:scale-[0.98]",
 			)}
 		>
 			{product.isNew && (
-				<Badge className="absolute right-3 top-3 z-10 border-emerald-400/30 bg-emerald-400/10 text-xs text-emerald-400">
+				<Badge className="absolute right-3 top-3 z-10 border-emerald-200 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-400/10 text-xs text-emerald-600 dark:text-emerald-400">
 					New
 				</Badge>
 			)}
@@ -42,7 +42,7 @@ function ProductCard({ product }: ProductCardProps) {
 					<PriceTag price={product.price} />
 				</div>
 
-				<h3 className="mt-3 text-lg font-semibold transition-colors group-hover:text-emerald-400">
+				<h3 className="mt-3 text-lg font-semibold transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
 					{product.name}
 				</h3>
 
@@ -50,7 +50,7 @@ function ProductCard({ product }: ProductCardProps) {
 					{product.tagline}
 				</p>
 
-				<div className="mt-4 flex gap-4 border-t border-white/5 pt-4 text-xs text-muted-foreground">
+				<div className="mt-4 flex gap-4 border-t border-zinc-100 dark:border-white/5 pt-4 text-xs text-muted-foreground">
 					{product.agentCount != null && (
 						<span className="flex items-center gap-1.5">
 							<Users className="size-4" strokeWidth={1.5} />

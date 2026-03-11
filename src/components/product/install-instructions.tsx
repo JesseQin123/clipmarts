@@ -52,9 +52,9 @@ function getQuickStart(product: Product): string[] {
 
 function CodeBlock({ lines }: { lines: string[] }) {
 	return (
-		<div className="mt-4 rounded-lg border border-white/5 bg-zinc-900/50 p-4">
+		<div className="mt-4 rounded-lg border border-zinc-100 dark:border-white/5 bg-zinc-50 dark:bg-zinc-900/50 p-4">
 			<pre className="overflow-x-auto">
-				<code className="font-mono text-sm leading-relaxed text-zinc-400">
+				<code className="font-mono text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
 					{lines.join("\n")}
 				</code>
 			</pre>

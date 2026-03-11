@@ -30,13 +30,13 @@ export function Hero() {
 						<div className="mt-8 flex gap-4">
 							<Link
 								href="/browse"
-								className="inline-flex items-center justify-center rounded-lg bg-emerald-400 px-6 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-300 active:scale-[0.98]"
+								className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-500 dark:bg-emerald-400 dark:hover:bg-emerald-300 active:scale-[0.98]"
 							>
 								Browse Marketplace
 							</Link>
 							<Link
 								href="/category/company-templates"
-								className="inline-flex items-center justify-center rounded-lg border border-white/10 px-6 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-white/5 active:scale-[0.98]"
+								className="inline-flex items-center justify-center rounded-lg border border-zinc-200 px-6 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-100 dark:border-white/10 dark:hover:bg-white/5 active:scale-[0.98]"
 							>
 								View Templates
 							</Link>

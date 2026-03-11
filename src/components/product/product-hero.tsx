@@ -35,7 +35,7 @@ function ProductHero({ product }: ProductHeroProps) {
 				{product.price === 0 ? (
 					<Badge variant="secondary">Free</Badge>
 				) : (
-					<span className="text-3xl font-bold text-emerald-400">
+					<span className="text-3xl font-bold text-emerald-600 dark:text-emerald-400">
 						${product.price}
 					</span>
 				)}

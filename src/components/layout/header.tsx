@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -54,7 +55,7 @@ function Header() {
 						className="font-mono text-lg font-bold tracking-tighter transition-colors hover:text-foreground"
 					>
 						ClipMarts
-						<span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+						<span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
 					</Link>
 
 					<nav className="hidden items-center gap-6 md:flex">
@@ -99,6 +100,8 @@ function Header() {
 								</Button>
 							</Link>
 						)}
+
+						<ThemeToggle />
 					</nav>
 
 					<Button
