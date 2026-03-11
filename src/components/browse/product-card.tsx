@@ -1,0 +1,77 @@
+import { Clock, Signal, Users } from "lucide-react";
+import Link from "next/link";
+import { PriceTag } from "@/components/shared/price-tag";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import type { Product } from "@/types/product";
+
+const categoryLabels: Record<Product["category"], string> = {
+	"company-templates": "Company Template",
+	"agent-skills": "Agent Skill",
+	"claude-configs": "CLAUDE.md Config",
+	"mcp-bundles": "MCP Bundle",
+	"workflow-recipes": "Workflow Recipe",
+};
+
+interface ProductCardProps {
+	product: Product;
+}
+
+function ProductCard({ product }: ProductCardProps) {
+	return (
+		<Link
+			href={`/product/${product.slug}`}
+			className={cn(
+				"group relative block rounded-xl bg-card",
+				"border border-white/5 hover:border-emerald-400/20",
+				"transition-all duration-200 overflow-hidden",
+				"active:scale-[0.98]",
+			)}
+		>
+			{product.isNew && (
+				<Badge
+					variant="default"
+					className="absolute top-3 right-3 z-10 text-xs"
+				>
+					New
+				</Badge>
+			)}
+
+			<div className="p-5">
+				<div className="flex items-start justify-between">
+					<Badge variant="secondary" className="text-xs">
+						{categoryLabels[product.category]}
+					</Badge>
+					<PriceTag price={product.price} />
+				</div>
+
+				<h3 className="mt-3 text-lg font-semibold transition-colors group-hover:text-emerald-400">
+					{product.name}
+				</h3>
+
+				<p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">
+					{product.tagline}
+				</p>
+
+				<div className="mt-4 flex gap-4 border-t border-white/5 pt-4 text-xs text-muted-foreground">
+					{product.agentCount && (
+						<span className="flex items-center gap-1">
+							<Users className="size-3.5" />
+							{product.agentCount} agents
+						</span>
+					)}
+					<span className="flex items-center gap-1">
+						<Clock className="size-3.5" />
+						{product.setupTime}
+					</span>
+					<span className="flex items-center gap-1">
+						<Signal className="size-3.5" />
+						{product.difficulty}
+					</span>
+				</div>
+			</div>
+		</Link>
+	);
+}
+
+export { ProductCard };
