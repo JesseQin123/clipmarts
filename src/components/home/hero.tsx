@@ -1,96 +1,7 @@
 import Link from "next/link";
+import { AnimatedOrgChart } from "@/components/home/animated-org-chart";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
-
-const yamlLines: {
-	text: string;
-	type: "key" | "value" | "comment" | "blank";
-}[] = [
-	{ text: "name", type: "key" },
-	{ text: ": content-marketing-agency", type: "value" },
-	{ text: "version", type: "key" },
-	{ text: ': "1.0"', type: "value" },
-	{ text: "", type: "blank" },
-	{ text: "agents", type: "key" },
-	{ text: ":", type: "value" },
-	{ text: "  - id", type: "key" },
-	{ text: ": content-strategist", type: "value" },
-	{ text: "    role", type: "key" },
-	{ text: ": Plan editorial calendar", type: "value" },
-	{ text: "    skills", type: "key" },
-	{ text: ": [keyword-research]", type: "value" },
-	{ text: "", type: "blank" },
-	{ text: "  - id", type: "key" },
-	{ text: ": seo-researcher", type: "value" },
-	{ text: "    role", type: "key" },
-	{ text: ": Identify keyword gaps", type: "value" },
-	{ text: "    upstream", type: "key" },
-	{ text: ": [content-strategist]", type: "value" },
-	{ text: "", type: "blank" },
-	{ text: "  - id", type: "key" },
-	{ text: ": long-form-writer", type: "value" },
-	{ text: "    role", type: "key" },
-	{ text: ": Produce articles from briefs", type: "value" },
-	{ text: "    upstream", type: "key" },
-	{ text: ": [seo-researcher]", type: "value" },
-];
-
-function YamlPreview() {
-	const codeContent: React.ReactNode[] = [];
-	let i = 0;
-
-	while (i < yamlLines.length) {
-		const line = yamlLines[i];
-
-		if (line.type === "blank") {
-			codeContent.push("\n");
-			i++;
-			continue;
-		}
-
-		if (
-			line.type === "key" &&
-			i + 1 < yamlLines.length &&
-			yamlLines[i + 1].type === "value"
-		) {
-			codeContent.push(
-				<span key={i}>
-					<span className="text-emerald-400">{line.text}</span>
-					<span className="text-zinc-300">{yamlLines[i + 1].text}</span>
-					{"\n"}
-				</span>,
-			);
-			i += 2;
-			continue;
-		}
-
-		codeContent.push(
-			<span key={i} className="text-zinc-400">
-				{line.text}
-				{"\n"}
-			</span>,
-		);
-		i++;
-	}
-
-	return (
-		<div className="rounded-2xl border border-white/5 bg-zinc-900/50 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-			<div className="mb-4 flex items-center gap-3">
-				<div className="flex gap-1.5">
-					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-				</div>
-				<span className="font-mono text-xs text-muted-foreground">
-					company.yaml
-				</span>
-			</div>
-			<pre className="overflow-x-auto font-mono text-sm leading-relaxed text-zinc-400">
-				<code>{codeContent}</code>
-			</pre>
-		</div>
-	);
-}
 
 const stats: { value: string; label: string }[] = [
 	{ value: "18+", label: "Products" },
@@ -145,9 +56,9 @@ export function Hero() {
 						</div>
 					</div>
 
-					{/* Right side */}
+					{/* Right side — animated org chart */}
 					<div className="hidden lg:block">
-						<YamlPreview />
+						<AnimatedOrgChart />
 					</div>
 				</div>
 			</Container>
