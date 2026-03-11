@@ -58,19 +58,39 @@ function Header() {
 						<span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
 					</Link>
 
-					<nav className="hidden items-center gap-6 md:flex">
+					<nav className="hidden items-center gap-1 md:flex">
 						<Link
 							href="/browse"
-							className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+							className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/5"
 						>
-							Browse
+							Marketplace
+						</Link>
+						<Link
+							href="/category/company-templates"
+							className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/5"
+						>
+							Templates
+						</Link>
+						<Link
+							href="/category/agent-skills"
+							className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/5"
+						>
+							Skills
+						</Link>
+						<Link
+							href="/pricing"
+							className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/5"
+						>
+							Pricing
 						</Link>
 						<Link
 							href="/about"
-							className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+							className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/5"
 						>
 							About
 						</Link>
+
+						<div className="ml-2 h-4 w-px bg-border" />
 
 						{user ? (
 							<div className="flex items-center gap-3">

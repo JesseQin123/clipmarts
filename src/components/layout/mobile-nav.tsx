@@ -40,13 +40,34 @@ function MobileNav({ isOpen, onClose }: MobileNavProps) {
 				</Button>
 			</div>
 
-			<nav className="flex flex-col items-center gap-8 pt-16">
+			<nav className="flex flex-col items-center gap-6 pt-16">
 				<Link
 					href="/browse"
 					onClick={onClose}
 					className="text-2xl font-medium tracking-tighter text-foreground transition-colors active:scale-[0.98]"
 				>
-					Browse
+					Marketplace
+				</Link>
+				<Link
+					href="/category/company-templates"
+					onClick={onClose}
+					className="text-lg font-medium tracking-tighter text-muted-foreground transition-colors hover:text-foreground active:scale-[0.98]"
+				>
+					Templates
+				</Link>
+				<Link
+					href="/category/agent-skills"
+					onClick={onClose}
+					className="text-lg font-medium tracking-tighter text-muted-foreground transition-colors hover:text-foreground active:scale-[0.98]"
+				>
+					Skills
+				</Link>
+				<Link
+					href="/pricing"
+					onClick={onClose}
+					className="text-2xl font-medium tracking-tighter text-foreground transition-colors active:scale-[0.98]"
+				>
+					Pricing
 				</Link>
 				<Link
 					href="/about"

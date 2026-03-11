@@ -12,7 +12,8 @@ const productLinks = [
 
 const companyLinks = [
 	{ label: "About", href: "/about" },
-	{ label: "Browse", href: "/browse" },
+	{ label: "Marketplace", href: "/browse" },
+	{ label: "Pricing", href: "/pricing" },
 	{ label: "FAQ", href: "/about#faq" },
 ];
 

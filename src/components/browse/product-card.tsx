@@ -28,18 +28,19 @@ function ProductCard({ product }: ProductCardProps) {
 				"active:scale-[0.98]",
 			)}
 		>
-			{product.isNew && (
-				<Badge className="absolute right-3 top-3 z-10 border-emerald-200 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-400/10 text-xs text-emerald-600 dark:text-emerald-400">
-					New
-				</Badge>
-			)}
-
 			<div className="p-5">
-				<div className="flex items-start justify-between">
+				<div className="flex items-start justify-between gap-2">
 					<Badge variant="secondary" className="text-xs">
 						{categoryLabels[product.category]}
 					</Badge>
-					<PriceTag price={product.price} />
+					<div className="flex items-center gap-2">
+						{product.isNew && (
+							<Badge className="border-emerald-200 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-400/10 text-xs text-emerald-600 dark:text-emerald-400">
+								New
+							</Badge>
+						)}
+						<PriceTag price={product.price} />
+					</div>
 				</div>
 
 				<h3 className="mt-3 text-lg font-semibold transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400">

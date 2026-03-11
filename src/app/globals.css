@@ -32,12 +32,12 @@
 	--secondary: oklch(0.96 0.005 285);
 	--secondary-foreground: oklch(0.20 0.005 285);
 	--muted: oklch(0.96 0.005 285);
-	--muted-foreground: oklch(0.45 0.005 285);
+	--muted-foreground: oklch(0.40 0.01 285);
 	--accent: oklch(0.55 0.17 162);
 	--accent-foreground: oklch(0.98 0 0);
 	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.90 0.005 285);
-	--input: oklch(0.90 0.005 285);
+	--border: oklch(0.87 0.008 285);
+	--input: oklch(0.87 0.008 285);
 	--ring: oklch(0.55 0.17 162);
 	--chart-1: oklch(0.55 0.17 162);
 	--chart-2: oklch(0.50 0.15 200);
