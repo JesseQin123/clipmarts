@@ -1,0 +1,51 @@
+{
+  "mcpServers": {
+    "docusign": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-docusign"],
+      "env": {
+        "DOCUSIGN_INTEGRATION_KEY": "${DOCUSIGN_INTEGRATION_KEY}",
+        "DOCUSIGN_SECRET_KEY": "${DOCUSIGN_SECRET_KEY}",
+        "DOCUSIGN_ACCOUNT_ID": "${DOCUSIGN_ACCOUNT_ID}",
+        "DOCUSIGN_BASE_URL": "${DOCUSIGN_BASE_URL:-https://demo.docusign.net}"
+      },
+      "description": "Send envelopes, manage signatures, track document status, and download signed agreements via DocuSign"
+    },
+    "clio": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-clio"],
+      "env": {
+        "CLIO_API_TOKEN": "${CLIO_API_TOKEN}",
+        "CLIO_REGION": "${CLIO_REGION:-us}"
+      },
+      "description": "Manage matters, contacts, billing, time entries, and documents in Clio practice management"
+    },
+    "westlaw": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-westlaw"],
+      "env": {
+        "WESTLAW_CLIENT_ID": "${WESTLAW_CLIENT_ID}",
+        "WESTLAW_CLIENT_SECRET": "${WESTLAW_CLIENT_SECRET}"
+      },
+      "description": "Search case law, statutes, regulations, and secondary sources via the Westlaw legal research API"
+    },
+    "contract-analyzer": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-contract-analyzer"],
+      "env": {
+        "CONTRACT_ANALYZER_API_KEY": "${CONTRACT_ANALYZER_API_KEY}",
+        "CONTRACT_STORAGE_PATH": "${CONTRACT_STORAGE_PATH:-./contracts}"
+      },
+      "description": "Parse contracts, extract key clauses, flag risk terms, compare against standard templates"
+    },
+    "compliance-tracker": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-compliance-tracker"],
+      "env": {
+        "COMPLIANCE_API_KEY": "${COMPLIANCE_API_KEY}",
+        "COMPLIANCE_JURISDICTION": "${COMPLIANCE_JURISDICTION:-US}"
+      },
+      "description": "Track regulatory requirements, monitor compliance deadlines, and generate audit-ready reports"
+    }
+  }
+}

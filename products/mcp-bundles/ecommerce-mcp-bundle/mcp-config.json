@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "shopify": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-shopify"],
+      "env": {
+        "SHOPIFY_STORE_URL": "${SHOPIFY_STORE_URL}",
+        "SHOPIFY_ACCESS_TOKEN": "${SHOPIFY_ACCESS_TOKEN}"
+      },
+      "description": "Manage products, orders, customers, inventory, and storefront content via the Shopify Admin API"
+    },
+    "stripe-payments": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-stripe"],
+      "env": {
+        "STRIPE_SECRET_KEY": "${STRIPE_SECRET_KEY}",
+        "STRIPE_WEBHOOK_SECRET": "${STRIPE_WEBHOOK_SECRET:-}"
+      },
+      "description": "Process payments, manage subscriptions, issue refunds, and view financial reports via Stripe"
+    },
+    "shipstation": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-shipstation"],
+      "env": {
+        "SHIPSTATION_API_KEY": "${SHIPSTATION_API_KEY}",
+        "SHIPSTATION_API_SECRET": "${SHIPSTATION_API_SECRET}"
+      },
+      "description": "Create shipping labels, track packages, manage carriers, and automate fulfillment via ShipStation"
+    },
+    "inventory-management": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-inventory"],
+      "env": {
+        "INVENTORY_API_KEY": "${INVENTORY_API_KEY}",
+        "INVENTORY_WAREHOUSE_ID": "${INVENTORY_WAREHOUSE_ID:-}"
+      },
+      "description": "Track stock levels, manage warehouse locations, set reorder points, and sync inventory across channels"
+    },
+    "google-merchant": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-google-merchant"],
+      "env": {
+        "GOOGLE_MERCHANT_ID": "${GOOGLE_MERCHANT_ID}",
+        "GOOGLE_MERCHANT_CREDENTIALS": "${GOOGLE_MERCHANT_CREDENTIALS}"
+      },
+      "description": "Manage product feeds, monitor listing status, view performance data, and handle product disapprovals in Google Merchant Center"
+    }
+  }
+}

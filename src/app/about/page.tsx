@@ -11,7 +11,7 @@ const steps = [
 	{
 		number: "01",
 		title: "Browse",
-		body: "Pick from 54 curated products across five categories and 14 industries. Company templates, skills, configs, bundles, and recipes.",
+		body: "Pick from 92 curated products across five categories and 14 industries. Company templates, skills, configs, bundles, and recipes.",
 	},
 	{
 		number: "02",

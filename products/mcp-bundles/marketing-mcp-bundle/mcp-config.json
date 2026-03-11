@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "google-analytics": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-google-analytics"],
+      "env": {
+        "GA_SERVICE_ACCOUNT_KEY": "${GA_SERVICE_ACCOUNT_KEY}",
+        "GA_PROPERTY_ID": "${GA_PROPERTY_ID}"
+      },
+      "description": "Query traffic, conversions, user behavior, and real-time data from Google Analytics 4"
+    },
+    "semrush": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-semrush"],
+      "env": {
+        "SEMRUSH_API_KEY": "${SEMRUSH_API_KEY}"
+      },
+      "description": "Run keyword research, competitor analysis, backlink audits, and domain overviews via SEMrush"
+    },
+    "buffer": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-buffer"],
+      "env": {
+        "BUFFER_ACCESS_TOKEN": "${BUFFER_ACCESS_TOKEN}",
+        "BUFFER_ORGANIZATION_ID": "${BUFFER_ORGANIZATION_ID:-}"
+      },
+      "description": "Schedule posts, read engagement metrics, and manage social media queues across platforms"
+    },
+    "mailchimp": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-mailchimp"],
+      "env": {
+        "MAILCHIMP_API_KEY": "${MAILCHIMP_API_KEY}",
+        "MAILCHIMP_SERVER_PREFIX": "${MAILCHIMP_SERVER_PREFIX}"
+      },
+      "description": "Manage email campaigns, audiences, templates, and view campaign performance analytics"
+    },
+    "contentful": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-contentful"],
+      "env": {
+        "CONTENTFUL_SPACE_ID": "${CONTENTFUL_SPACE_ID}",
+        "CONTENTFUL_ACCESS_TOKEN": "${CONTENTFUL_ACCESS_TOKEN}",
+        "CONTENTFUL_MANAGEMENT_TOKEN": "${CONTENTFUL_MANAGEMENT_TOKEN}"
+      },
+      "description": "Read and write content entries, manage content models, and publish assets in Contentful CMS"
+    }
+  }
+}

@@ -48,7 +48,11 @@ export function NewsletterForm({ variant }: NewsletterFormProps) {
 	}
 
 	if (status === "success") {
-		return <p className="text-sm font-medium text-emerald-400">{message}</p>;
+		return (
+			<p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+				{message}
+			</p>
+		);
 	}
 
 	if (variant === "stacked") {
@@ -68,7 +72,7 @@ export function NewsletterForm({ variant }: NewsletterFormProps) {
 					<Button
 						type="submit"
 						disabled={status === "loading"}
-						className="w-full bg-emerald-400 text-zinc-950 hover:bg-emerald-300"
+						className="w-full bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400"
 					>
 						{status === "loading" ? (
 							<Loader2
@@ -101,7 +105,7 @@ export function NewsletterForm({ variant }: NewsletterFormProps) {
 			<Button
 				type="submit"
 				disabled={status === "loading"}
-				className="shrink-0 bg-emerald-400 text-zinc-950 hover:bg-emerald-300"
+				className="shrink-0 bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400"
 			>
 				{status === "loading" ? (
 					<Loader2 className="size-4 animate-spin" />

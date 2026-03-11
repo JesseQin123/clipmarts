@@ -41,10 +41,10 @@ export interface Product {
 	previewCode: string;
 	featured: boolean;
 	isNew: boolean;
-	avatar: string;
-	author: string;
-	createdAt: string;
-	downloads: number;
+	avatar?: string;
+	author?: string;
+	createdAt?: string;
+	downloads?: number;
 }
 
 export interface Category {

@@ -55,9 +55,9 @@ export function ValueProps() {
 								</div>
 
 								<div className={isEven ? "md:order-1" : ""}>
-									<div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-card">
+									<div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-border bg-card">
 										<Icon
-											className="size-8 text-emerald-400"
+											className="size-8 text-emerald-600 dark:text-emerald-400"
 											strokeWidth={1.5}
 										/>
 									</div>

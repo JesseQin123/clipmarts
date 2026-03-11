@@ -9,7 +9,7 @@ function FeaturedCard({ product }: { product: Product }) {
 	return (
 		<Link
 			href={`/product/${product.slug}`}
-			className="group flex flex-col rounded-xl border border-white/10 bg-card p-5 transition-all hover:border-emerald-400/30 active:scale-[0.99]"
+			className="group flex flex-col rounded-xl border border-border bg-card p-5 transition-all hover:border-emerald-300 dark:hover:border-emerald-400/30 active:scale-[0.99]"
 		>
 			<div className="flex items-start justify-between gap-3">
 				<div className="flex items-center gap-2">
@@ -20,17 +20,17 @@ function FeaturedCard({ product }: { product: Product }) {
 							.join(" ")}
 					</Badge>
 					{product.isNew && (
-						<Badge className="shrink-0 border-emerald-400/30 bg-emerald-400/10 text-emerald-400">
+						<Badge className="shrink-0 border-emerald-200 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-400">
 							New
 						</Badge>
 					)}
 				</div>
-				<span className="shrink-0 text-lg font-bold text-emerald-400">
+				<span className="shrink-0 text-lg font-bold text-emerald-600 dark:text-emerald-400">
 					{product.price === 0 ? "Free" : `$${product.price}`}
 				</span>
 			</div>
 
-			<h3 className="mt-3 text-lg font-semibold tracking-tight transition-colors group-hover:text-emerald-400">
+			<h3 className="mt-3 text-lg font-semibold tracking-tight transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
 				{product.name}
 			</h3>
 			<p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
@@ -38,7 +38,7 @@ function FeaturedCard({ product }: { product: Product }) {
 			</p>
 
 			<div
-				className="mt-auto flex items-center gap-4 border-t border-white/5 pt-4 text-xs text-muted-foreground"
+				className="mt-auto flex items-center gap-4 border-t border-zinc-100 dark:border-white/5 pt-4 text-xs text-muted-foreground"
 				style={{ marginTop: "16px" }}
 			>
 				{product.agentCount != null && (

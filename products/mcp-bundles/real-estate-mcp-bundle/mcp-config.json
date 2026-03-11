@@ -1,0 +1,51 @@
+{
+  "mcpServers": {
+    "reso-mls": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-reso-mls"],
+      "env": {
+        "RESO_API_URL": "${RESO_API_URL}",
+        "RESO_ACCESS_TOKEN": "${RESO_ACCESS_TOKEN}",
+        "RESO_MLS_ID": "${RESO_MLS_ID}"
+      },
+      "description": "Search property listings, pull market data, and access MLS feeds via the RESO Web API standard"
+    },
+    "follow-up-boss": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-follow-up-boss"],
+      "env": {
+        "FUB_API_KEY": "${FUB_API_KEY}",
+        "FUB_SYSTEM": "${FUB_SYSTEM:-}"
+      },
+      "description": "Manage leads, contacts, tasks, deals, and communication history in Follow Up Boss CRM"
+    },
+    "zillow": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-zillow"],
+      "env": {
+        "ZILLOW_API_KEY": "${ZILLOW_API_KEY}"
+      },
+      "description": "Retrieve Zestimates, property details, comparable sales, and neighborhood data via the Zillow API"
+    },
+    "docusign-real-estate": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-docusign"],
+      "env": {
+        "DOCUSIGN_INTEGRATION_KEY": "${DOCUSIGN_INTEGRATION_KEY}",
+        "DOCUSIGN_SECRET_KEY": "${DOCUSIGN_SECRET_KEY}",
+        "DOCUSIGN_ACCOUNT_ID": "${DOCUSIGN_ACCOUNT_ID}",
+        "DOCUSIGN_BASE_URL": "${DOCUSIGN_BASE_URL:-https://demo.docusign.net}"
+      },
+      "description": "Send purchase agreements, manage signatures, track document status for real estate transactions"
+    },
+    "matterport": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-matterport"],
+      "env": {
+        "MATTERPORT_TOKEN_ID": "${MATTERPORT_TOKEN_ID}",
+        "MATTERPORT_TOKEN_SECRET": "${MATTERPORT_TOKEN_SECRET}"
+      },
+      "description": "Access 3D virtual tours, floor plans, property measurements, and spatial data via Matterport"
+    }
+  }
+}

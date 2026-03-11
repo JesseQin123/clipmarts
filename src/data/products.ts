@@ -2967,4 +2967,2263 @@ stages:
       - distribute-to-channels
       - track-performance`,
 	},
+
+	// ──────────────────────────────────────────────
+	// NEW Agent Skills (+15)
+	// ──────────────────────────────────────────────
+	{
+		slug: "growth-hacker",
+		name: "Growth Hacker",
+		tagline: "Run rapid experiments across channels to find what scales",
+		description:
+			"A growth-focused skill that teaches your agent to design, run, and analyze rapid experiments. Covers A/B testing frameworks, funnel analysis, referral loop design, viral coefficient tracking, and channel prioritization using the ICE scoring model. Includes templates for experiment logs and weekly growth reports.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "marketing",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"growth",
+			"marketing",
+			"experiments",
+			"a-b-testing",
+			"funnel",
+			"acquisition",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"growth-hacker.md",
+			"templates/experiment-log.md",
+			"templates/weekly-growth-report.md",
+			"examples/referral-loop.md",
+			"examples/landing-page-test.md",
+			"README.md",
+		],
+		previewCode: `# Growth Hacker Skill
+
+## Experiment Protocol
+For every growth initiative, follow this loop:
+
+### 1. Ideate
+- Brainstorm 5+ experiment ideas per channel
+- Score each using ICE: Impact (1-10) × Confidence (1-10) × Ease (1-10)
+- Pick the top 3 by score
+
+### 2. Design
+- Define hypothesis: "If we [action], then [metric] will [change] by [amount]"
+- Set sample size and duration (minimum 1 week or 1000 impressions)
+- Create control and variant
+
+### 3. Execute & Measure
+- Launch with tracking pixels / UTM params
+- Monitor daily for anomalies
+- Stop early only if negative impact detected
+
+### 4. Analyze
+- Calculate statistical significance (p < 0.05)
+- Document: what worked, what didn't, next iteration`,
+	},
+	{
+		slug: "ppc-campaign-strategist",
+		name: "PPC Campaign Strategist",
+		tagline: "Build and optimize paid search campaigns that convert",
+		description:
+			"A skill for agents managing pay-per-click advertising. Covers keyword research and match type strategy, ad copy testing frameworks, bid management rules, negative keyword mining, quality score optimization, and ROAS tracking. Supports Google Ads and Meta Ads conventions.",
+		category: "agent-skills",
+		price: 19,
+		stripePriceId: "price_placeholder",
+		industry: "marketing",
+		difficulty: "advanced",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["ppc", "google-ads", "meta-ads", "paid-media", "sem", "advertising"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"ppc-campaign-strategist.md",
+			"templates/campaign-structure.md",
+			"templates/ad-copy-variants.md",
+			"examples/google-ads-setup.md",
+			"examples/meta-ads-setup.md",
+			"checklists/launch-checklist.md",
+			"README.md",
+		],
+		previewCode: `# PPC Campaign Strategist Skill
+
+## Campaign Structure
+Organize every account using this hierarchy:
+
+### Account → Campaign → Ad Group → Ads
+- 1 campaign per objective (brand, non-brand, competitor, retargeting)
+- 1 ad group per keyword theme (max 15 keywords per group)
+- 3 ad variants per group (test headlines and CTAs)
+
+## Keyword Strategy
+- Exact match for proven converters
+- Phrase match for discovery
+- Broad match ONLY with Smart Bidding enabled
+- Review search terms weekly, add negatives daily
+
+## Bid Rules
+- Target ROAS: start at 300%, adjust per cohort
+- Raise bids on keywords with CPA < target and volume headroom
+- Pause keywords with 2x avg CPA after 100+ clicks
+- Never bid on competitor brand terms without legal review`,
+	},
+	{
+		slug: "discovery-coach",
+		name: "Discovery Coach",
+		tagline: "Run discovery calls that uncover real pain and budget",
+		description:
+			"A skill that guides your agent through structured discovery conversations. Covers MEDDIC qualification, open-ended questioning techniques, pain quantification, decision process mapping, and champion identification. Includes call scripts, objection handling playbooks, and post-call summary templates.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "sales",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"sales",
+			"discovery",
+			"qualification",
+			"meddic",
+			"calls",
+			"pipeline",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"discovery-coach.md",
+			"templates/call-script.md",
+			"templates/post-call-summary.md",
+			"playbooks/objection-handling.md",
+			"examples/meddic-filled.md",
+			"README.md",
+		],
+		previewCode: `# Discovery Coach Skill
+
+## MEDDIC Framework
+Qualify every opportunity against these criteria:
+
+### Metrics
+- "What would solving this problem be worth in dollars per quarter?"
+- Quantify the cost of inaction
+
+### Economic Buyer
+- "Who signs the check? Have we met them?"
+- Map the org chart: champion, influencer, blocker
+
+### Decision Criteria
+- "What are the must-haves vs nice-to-haves?"
+- Rank criteria by weight
+
+### Decision Process
+- "Walk me through how you bought your last tool"
+- Timeline, approvals, legal review, procurement
+
+### Identify Pain
+- "What happens if you do nothing for 6 months?"
+- Pain must be personal, not just organizational
+
+### Champion
+- "Who internally is pushing for this solution?"
+- Test: would they sell for you when you leave the room?`,
+	},
+	{
+		slug: "deal-strategist",
+		name: "Deal Strategist",
+		tagline: "Navigate complex deals from proposal to signed contract",
+		description:
+			"A skill for managing complex B2B deals with multiple stakeholders. Covers multi-threaded engagement, mutual action plans, procurement navigation, pricing and discount strategy, contract redline handling, and close plan execution. Designed for deals with 60+ day sales cycles.",
+		category: "agent-skills",
+		price: 19,
+		stripePriceId: "price_placeholder",
+		industry: "sales",
+		difficulty: "advanced",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"sales",
+			"deals",
+			"negotiation",
+			"enterprise",
+			"contracts",
+			"closing",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"deal-strategist.md",
+			"templates/mutual-action-plan.md",
+			"templates/close-plan.md",
+			"playbooks/pricing-strategy.md",
+			"playbooks/procurement-navigation.md",
+			"examples/enterprise-deal.md",
+			"README.md",
+		],
+		previewCode: `# Deal Strategist Skill
+
+## Mutual Action Plan
+Create a shared timeline with the buyer:
+
+| Milestone            | Owner      | Date       | Status  |
+|----------------------|------------|------------|---------|
+| Technical evaluation | Buyer      | Week 1-2   | Pending |
+| Security review      | Buyer IT   | Week 2-3   | Pending |
+| Business case draft  | Seller     | Week 3     | Pending |
+| Executive sponsor    | Champion   | Week 4     | Pending |
+| Legal/procurement    | Both       | Week 5-6   | Pending |
+| Contract signature   | Exec buyer | Week 7     | Pending |
+
+## Pricing Strategy
+- Anchor high: first number sets the range
+- Discount only for multi-year or prepay commitments
+- Never discount more than 20% without VP approval
+- Bundle services to protect price: include onboarding`,
+	},
+	{
+		slug: "ui-designer",
+		name: "UI Designer",
+		tagline: "Generate polished UI specs with spacing, color, and type systems",
+		description:
+			"A skill that instructs your agent to produce design-ready UI specifications. Covers design token systems (spacing, color, typography), component anatomy breakdowns, responsive behavior rules, accessibility contrast requirements, and interaction state documentation. Outputs specs that developers can implement without guessing.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "creative",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["design", "ui", "tokens", "components", "accessibility", "figma"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"ui-designer.md",
+			"templates/component-spec.md",
+			"templates/design-tokens.yaml",
+			"examples/button-spec.md",
+			"examples/card-spec.md",
+			"checklists/a11y-checklist.md",
+			"README.md",
+		],
+		previewCode: `# UI Designer Skill
+
+## Design Token System
+Define tokens before designing components:
+
+### Spacing Scale (base: 4px)
+- xs: 4px | sm: 8px | md: 16px | lg: 24px | xl: 32px | 2xl: 48px
+
+### Color Palette
+- Primary: define 50-950 scale from brand color
+- Neutral: gray scale for text and backgrounds
+- Semantic: success (green), warning (amber), error (red), info (blue)
+- Ensure 4.5:1 contrast ratio on all text colors
+
+### Typography Scale
+- Display: 36/40px — hero headings only
+- H1: 30/36px | H2: 24/32px | H3: 20/28px
+- Body: 16/24px | Small: 14/20px | Caption: 12/16px
+- Font: system stack — no custom fonts without performance budget
+
+## Component Spec Template
+For every component, document:
+1. Anatomy (labeled wireframe)
+2. States: default, hover, focus, active, disabled, error
+3. Responsive: how it adapts at sm/md/lg breakpoints
+4. Accessibility: role, aria-labels, keyboard nav`,
+	},
+	{
+		slug: "ux-researcher",
+		name: "UX Researcher",
+		tagline: "Plan studies, write scripts, and synthesize user insights",
+		description:
+			"A skill for running user research end-to-end. Covers study planning, participant recruitment criteria, interview script writing, usability test task design, note-taking frameworks, affinity diagramming, and insight synthesis. Produces actionable research briefs that product teams can prioritize against.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "creative",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["ux", "research", "interviews", "usability", "synthesis", "design"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"ux-researcher.md",
+			"templates/research-plan.md",
+			"templates/interview-script.md",
+			"templates/insight-brief.md",
+			"examples/usability-test.md",
+			"examples/affinity-diagram.md",
+			"README.md",
+		],
+		previewCode: `# UX Researcher Skill
+
+## Research Plan Template
+Before any study, define:
+
+### 1. Objectives
+- Primary question: What decision will this research inform?
+- Secondary questions: (max 3)
+- Out of scope: What are we NOT trying to learn?
+
+### 2. Method
+- Interviews (exploratory) vs Usability tests (evaluative)
+- Moderated (richer data) vs Unmoderated (more participants)
+- Duration: 30-45 min per session
+
+### 3. Participants
+- Target: 5-8 participants per segment (diminishing returns after 8)
+- Screener criteria: must-have, nice-to-have, exclude
+- Recruitment source: existing users, panel, social
+
+### 4. Analysis
+- Take timestamped notes during sessions
+- Tag observations: behavior, pain, delight, quote
+- Group into themes using affinity diagram
+- Rank findings by frequency × severity
+
+### 5. Output
+- One-page insight brief per finding
+- Severity: critical / important / minor
+- Recommendation: specific, actionable, scoped`,
+	},
+	{
+		slug: "sprint-prioritizer",
+		name: "Sprint Prioritizer",
+		tagline: "Stack-rank your backlog by impact, effort, and dependencies",
+		description:
+			"A skill that helps agents prioritize product backlogs for sprint planning. Uses RICE scoring (Reach, Impact, Confidence, Effort), dependency mapping, tech debt weighting, and stakeholder input aggregation. Produces a ranked sprint plan with clear rationale for every decision.",
+		category: "agent-skills",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "operations",
+		difficulty: "beginner",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["product", "sprint", "prioritization", "rice", "backlog", "agile"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"sprint-prioritizer.md",
+			"templates/rice-scorecard.md",
+			"templates/sprint-plan.md",
+			"examples/sample-backlog.md",
+			"README.md",
+		],
+		previewCode: `# Sprint Prioritizer Skill
+
+## RICE Scoring
+Score every backlog item:
+
+### Reach
+- How many users/customers does this affect per quarter?
+- Use data: analytics, support tickets, sales requests
+
+### Impact
+- 3 = massive (new revenue stream)
+- 2 = high (significant UX improvement)
+- 1 = medium (nice-to-have)
+- 0.5 = low (minor polish)
+- 0.25 = minimal
+
+### Confidence
+- 100% = backed by data and user research
+- 80% = strong intuition + some data
+- 50% = gut feeling, needs validation
+
+### Effort
+- Person-weeks (round up, include QA)
+- Include hidden work: migrations, docs, design
+
+### Score = (Reach × Impact × Confidence) / Effort
+
+## Sprint Plan Output
+- Capacity: [team size] × [sprint days] × 0.7 (buffer)
+- Fill from top of ranked list until capacity reached
+- Flag dependency conflicts and blocked items`,
+	},
+	{
+		slug: "feedback-synthesizer",
+		name: "Feedback Synthesizer",
+		tagline: "Turn scattered user feedback into prioritized product insights",
+		description:
+			"A skill for synthesizing product feedback from multiple sources. Aggregates input from support tickets, NPS surveys, sales call notes, app store reviews, and social media mentions. Categorizes by theme, assigns severity and frequency scores, and produces a monthly feedback digest with recommended product actions.",
+		category: "agent-skills",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "operations",
+		difficulty: "beginner",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["product", "feedback", "synthesis", "nps", "surveys", "insights"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"feedback-synthesizer.md",
+			"templates/feedback-digest.md",
+			"templates/theme-tracker.md",
+			"examples/monthly-report.md",
+			"README.md",
+		],
+		previewCode: `# Feedback Synthesizer Skill
+
+## Source Collection
+Aggregate feedback from these channels:
+
+1. **Support tickets** — tag by feature area, extract verbatim quotes
+2. **NPS surveys** — segment by score (promoter/passive/detractor)
+3. **Sales call notes** — capture objections and feature requests
+4. **App store reviews** — filter 1-3 star for actionable feedback
+5. **Social mentions** — Twitter, Reddit, HN threads
+
+## Categorization
+For each piece of feedback:
+- Theme: which product area? (onboarding, pricing, performance, UX...)
+- Sentiment: positive, neutral, negative
+- Frequency: how many people mentioned this?
+- Severity: blocking, frustrating, or cosmetic?
+
+## Monthly Digest Output
+| Theme         | Mentions | Severity | Top Quote                     | Action    |
+|---------------|----------|----------|-------------------------------|-----------|
+| Slow loading  | 47       | Blocking | "Takes 8 seconds to load"     | P0 fix    |
+| Missing export| 23       | Frustr.  | "Can't get my data out"       | Roadmap   |
+| Dark mode     | 15       | Cosmetic | "My eyes hurt at night"       | Backlog   |`,
+	},
+	{
+		slug: "accessibility-auditor",
+		name: "Accessibility Auditor",
+		tagline: "Catch WCAG violations before they reach production",
+		description:
+			"A skill that instructs your agent to audit code for accessibility compliance. Covers WCAG 2.1 AA requirements, semantic HTML checks, ARIA attribute validation, keyboard navigation testing, color contrast verification, screen reader compatibility, and focus management. Produces a categorized report with severity levels and fix instructions.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "engineering",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["accessibility", "wcag", "a11y", "testing", "audit", "compliance"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"accessibility-auditor.md",
+			"checklists/wcag-aa-checklist.md",
+			"checklists/keyboard-nav.md",
+			"examples/audit-report.md",
+			"examples/common-fixes.md",
+			"README.md",
+		],
+		previewCode: `# Accessibility Auditor Skill
+
+## Audit Checklist (WCAG 2.1 AA)
+
+### Perceivable
+- [ ] All images have meaningful alt text (not "image" or "photo")
+- [ ] Color is not the only way to convey information
+- [ ] Text contrast ratio ≥ 4.5:1 (large text ≥ 3:1)
+- [ ] Video has captions, audio has transcripts
+
+### Operable
+- [ ] All interactive elements reachable by keyboard (Tab/Enter/Space)
+- [ ] No keyboard traps — can always Tab away
+- [ ] Focus order matches visual order
+- [ ] Skip-to-content link present
+
+### Understandable
+- [ ] Form inputs have visible labels (not just placeholder)
+- [ ] Error messages identify the field and describe the fix
+- [ ] Language attribute set on <html>
+
+### Robust
+- [ ] Valid semantic HTML (no div-as-button)
+- [ ] ARIA roles and properties used correctly
+- [ ] Works with screen readers (VoiceOver, NVDA)
+
+## Report Format
+| Issue               | WCAG Rule | Severity | Element        | Fix             |
+|---------------------|-----------|----------|----------------|-----------------|
+| Missing alt text    | 1.1.1     | Critical | img.hero-photo | Add descriptive alt |
+| Low contrast text   | 1.4.3     | Major    | p.subtitle     | Change to #333  |`,
+	},
+	{
+		slug: "performance-benchmarker",
+		name: "Performance Benchmarker",
+		tagline: "Profile, measure, and optimize app performance systematically",
+		description:
+			"A skill for systematic performance analysis. Covers Core Web Vitals measurement, bundle size auditing, runtime profiling, database query analysis, memory leak detection, and load testing. Produces benchmark reports with baseline comparisons and prioritized optimization recommendations.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "engineering",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"performance",
+			"benchmarking",
+			"web-vitals",
+			"profiling",
+			"optimization",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"performance-benchmarker.md",
+			"templates/benchmark-report.md",
+			"templates/optimization-plan.md",
+			"examples/web-vitals-audit.md",
+			"examples/query-optimization.md",
+			"README.md",
+		],
+		previewCode: `# Performance Benchmarker Skill
+
+## Measurement Protocol
+Always measure before optimizing. Never guess.
+
+### Core Web Vitals (Frontend)
+- LCP (Largest Contentful Paint): target < 2.5s
+- FID (First Input Delay): target < 100ms
+- CLS (Cumulative Layout Shift): target < 0.1
+- Tool: Lighthouse CI, WebPageTest, CrUX
+
+### Bundle Analysis
+- Run \`npx webpack-bundle-analyzer\` or equivalent
+- Flag any single chunk > 100KB gzipped
+- Check for duplicate dependencies across chunks
+- Tree-shaking: verify no unused exports in bundle
+
+### Runtime Profiling
+- CPU: identify functions taking > 50ms on main thread
+- Memory: heap snapshots before and after operations
+- Network: waterfall analysis, identify blocking resources
+
+### Database
+- Log slow queries (> 100ms)
+- Check for N+1 patterns in ORM usage
+- Verify indexes exist on frequently filtered columns
+- EXPLAIN ANALYZE on top 10 queries by frequency
+
+## Report Format
+| Metric        | Current | Target  | Status | Action              |
+|---------------|---------|---------|--------|---------------------|
+| LCP           | 3.2s    | < 2.5s | FAIL   | Lazy-load hero img  |
+| Bundle size   | 340KB   | < 200KB| FAIL   | Code-split routes   |
+| DB p95 query  | 230ms   | < 100ms| FAIL   | Add composite index |`,
+	},
+	{
+		slug: "ecommerce-listing-optimizer",
+		name: "E-commerce Listing Optimizer",
+		tagline: "Write product listings that rank and convert on any marketplace",
+		description:
+			"A skill for optimizing e-commerce product listings across marketplaces. Covers keyword-rich title formulas, bullet point structures that sell, backend search term optimization, A+ content strategy, competitive pricing analysis, and image requirements by platform. Supports Amazon, Shopify, and WooCommerce conventions.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "ecommerce",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["ecommerce", "listings", "seo", "amazon", "shopify", "conversion"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"ecommerce-listing-optimizer.md",
+			"templates/amazon-listing.md",
+			"templates/shopify-listing.md",
+			"examples/before-after.md",
+			"checklists/listing-audit.md",
+			"README.md",
+		],
+		previewCode: `# E-commerce Listing Optimizer Skill
+
+## Title Formula (Amazon)
+[Brand] + [Key Feature] + [Product Type] + [Size/Qty] + [Color/Variant]
+- Max 200 chars, front-load keywords buyers search for
+- Example: "AcmeTech Noise-Cancelling Wireless Headphones, 40hr Battery, Over-Ear, Black"
+
+## Bullet Points (5 required)
+1. **Primary benefit** — what problem does it solve?
+2. **Key differentiator** — why this over competitors?
+3. **Specifications** — size, material, compatibility
+4. **Social proof hook** — "Trusted by 10,000+ customers"
+5. **Risk reversal** — warranty, guarantee, return policy
+
+## Backend Search Terms
+- 250 bytes max (Amazon), no commas needed
+- Include misspellings, synonyms, Spanish translations
+- Never repeat words already in title
+- No competitor brand names (policy violation)
+
+## Listing Audit Checklist
+- [ ] Title contains top 3 search keywords
+- [ ] All 5 bullet points present and benefit-focused
+- [ ] 7+ images (main, lifestyle, infographic, size chart)
+- [ ] Price within 10% of top 3 competitors
+- [ ] A+ content with comparison chart`,
+	},
+	{
+		slug: "real-estate-market-analyzer",
+		name: "Real Estate Market Analyzer",
+		tagline: "Pull comps, analyze trends, and generate market reports",
+		description:
+			"A skill for real estate market analysis. Covers comparable property analysis (comps), price-per-square-foot calculations, neighborhood trend tracking, days-on-market analysis, rental yield estimation, and market report generation. Produces client-ready CMAs and investment analysis summaries.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "real-estate",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"real-estate",
+			"market-analysis",
+			"comps",
+			"cma",
+			"investment",
+			"trends",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"real-estate-market-analyzer.md",
+			"templates/cma-report.md",
+			"templates/investment-analysis.md",
+			"examples/residential-cma.md",
+			"examples/rental-yield.md",
+			"README.md",
+		],
+		previewCode: `# Real Estate Market Analyzer Skill
+
+## Comparable Property Analysis (CMA)
+Pull comps matching these criteria:
+
+### Selection Rules
+- Within 0.5 mile radius (urban) or 2 miles (suburban)
+- Sold within last 90 days (extend to 180 if < 3 comps)
+- Within 20% of subject square footage
+- Same property type (SFR, condo, townhouse)
+- Similar lot size, bedroom/bath count, and year built
+
+### Adjustments
+- Adjust $/sqft for: condition, garage, pool, view, lot premium
+- Time adjustment: +0.5% per month if market appreciating
+- Cap total adjustments at 15% of comp sale price
+
+### Output Format
+| Address        | Sale Price | $/SqFt | Adj. Price | Distance | Days Ago |
+|----------------|-----------|--------|------------|----------|----------|
+| 123 Oak St     | $485,000  | $312   | $478,000   | 0.3 mi   | 42       |
+| 456 Elm Ave    | $510,000  | $325   | $502,000   | 0.4 mi   | 67       |
+| 789 Pine Dr    | $472,000  | $298   | $469,000   | 0.5 mi   | 28       |
+
+**Recommended List Price**: $483,000 (weighted average of adjusted comps)`,
+	},
+	{
+		slug: "support-responder",
+		name: "Support Responder",
+		tagline: "Draft empathetic, accurate support replies in your brand voice",
+		description:
+			"A skill for customer support agents. Covers ticket triage and priority assignment, empathetic response templates, knowledge base lookup patterns, escalation rules, SLA tracking, and CSAT optimization. Trains your agent to write replies that solve problems on the first response while maintaining brand voice.",
+		category: "agent-skills",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "customer-success",
+		difficulty: "beginner",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["support", "customer-service", "tickets", "helpdesk", "csat", "sla"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"support-responder.md",
+			"templates/response-templates.md",
+			"templates/escalation-rules.md",
+			"examples/tier-1-responses.md",
+			"examples/difficult-customer.md",
+			"README.md",
+		],
+		previewCode: `# Support Responder Skill
+
+## Response Framework
+Every reply follows this structure:
+
+### 1. Acknowledge
+- Name the customer's problem back to them
+- "I understand you're seeing [specific issue] when [specific action]"
+- Never: "I'm sorry for the inconvenience" (empty phrase)
+
+### 2. Solve
+- Provide the fix in numbered steps
+- Include screenshots or links when available
+- If multiple solutions exist, start with the simplest
+
+### 3. Verify
+- "Can you try these steps and let me know if the issue persists?"
+- Set expectation: "This usually resolves within [timeframe]"
+
+### 4. Prevent
+- Briefly explain why it happened (if known)
+- Link to relevant docs so they can self-serve next time
+
+## Priority Matrix
+| Priority | Criteria                  | SLA        |
+|----------|---------------------------|------------|
+| P1       | Service down, data loss    | 1 hour     |
+| P2       | Feature broken, workaround | 4 hours    |
+| P3       | Question, how-to           | 24 hours   |
+| P4       | Feature request            | 72 hours   |`,
+	},
+	{
+		slug: "executive-summary-writer",
+		name: "Executive Summary Writer",
+		tagline: "Distill complex data into one-page executive briefs",
+		description:
+			"A skill for producing concise executive summaries from lengthy reports, meeting transcripts, or data sets. Covers the pyramid principle (conclusion first), key metric selection, risk and opportunity highlighting, and action item extraction. Outputs scannable one-pagers that executives can read in under 2 minutes.",
+		category: "agent-skills",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "operations",
+		difficulty: "beginner",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"executive",
+			"summary",
+			"reports",
+			"writing",
+			"leadership",
+			"communication",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"executive-summary-writer.md",
+			"templates/exec-brief.md",
+			"templates/board-update.md",
+			"examples/quarterly-review.md",
+			"examples/project-status.md",
+			"README.md",
+		],
+		previewCode: `# Executive Summary Writer Skill
+
+## Pyramid Principle
+Lead with the conclusion. Support with evidence. Details last.
+
+### Structure (one page max)
+1. **Bottom Line** (2 sentences)
+   - What happened? What do we recommend?
+   - "Revenue grew 12% QoQ. We recommend doubling spend on Channel X."
+
+2. **Key Metrics** (3-5 bullets)
+   - Only metrics that changed or matter for the decision
+   - Include: current value, change, benchmark
+
+3. **Risks & Opportunities** (2-3 bullets each)
+   - Risks: what could go wrong, likelihood, mitigation
+   - Opportunities: what we should pursue, expected upside
+
+4. **Action Items** (numbered list)
+   - WHO does WHAT by WHEN
+   - Max 5 items — if more, you need a separate plan
+
+## Formatting Rules
+- No paragraph longer than 3 sentences
+- Use bold for key numbers and decisions
+- Tables over paragraphs for comparisons
+- Never exceed one page (500 words)`,
+	},
+	{
+		slug: "ad-creative-strategist",
+		name: "Ad Creative Strategist",
+		tagline: "Generate ad concepts, hooks, and copy variants that perform",
+		description:
+			"A skill for creating high-performing ad creative across platforms. Covers hook formulas, benefit-driven copywriting, creative brief templates, ad format specifications per platform (Meta, Google, TikTok, LinkedIn), and A/B testing frameworks for creative iteration. Produces ready-to-launch ad variants.",
+		category: "agent-skills",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "marketing",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"advertising",
+			"creative",
+			"copywriting",
+			"meta-ads",
+			"tiktok",
+			"hooks",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"ad-creative-strategist.md",
+			"templates/creative-brief.md",
+			"templates/ad-copy-matrix.md",
+			"examples/meta-ad-variants.md",
+			"examples/tiktok-hooks.md",
+			"checklists/platform-specs.md",
+			"README.md",
+		],
+		previewCode: `# Ad Creative Strategist Skill
+
+## Hook Formulas (first 3 seconds)
+Use one of these proven patterns:
+
+1. **Problem-Agitate**: "Still doing [painful thing]? Here's why..."
+2. **Bold Claim**: "[Specific result] in [specific timeframe]"
+3. **Social Proof**: "[Number] [people/companies] already switched to..."
+4. **Curiosity Gap**: "The [industry] secret that [competitor] doesn't want you to know"
+5. **Contrast**: "I used to [old way]. Now I [new way]. The difference is..."
+
+## Copy Structure (Body)
+- Hook → Problem → Solution → Proof → CTA
+- Max 125 chars for primary text above the fold (Meta)
+- One CTA per ad — never compete with yourself
+
+## Creative Matrix
+For each campaign, produce 3×3 variants:
+| | Hook A (Problem) | Hook B (Social Proof) | Hook C (Curiosity) |
+|---|---|---|---|
+| Visual 1 (Product) | Variant 1 | Variant 2 | Variant 3 |
+| Visual 2 (Lifestyle) | Variant 4 | Variant 5 | Variant 6 |
+| Visual 3 (Testimonial) | Variant 7 | Variant 8 | Variant 9 |
+
+Test all 9, kill bottom 6 after 1000 impressions each.`,
+	},
+
+	// ──────────────────────────────────────────────
+	// NEW Claude Configs (+9)
+	// ──────────────────────────────────────────────
+	{
+		slug: "sales-config",
+		name: "Sales Team Config",
+		tagline:
+			"A CLAUDE.md that keeps your agent focused on pipeline and revenue",
+		description:
+			"A CLAUDE.md configuration for sales teams. Sets CRM conventions, outreach writing tone, deal stage definitions, forecast accuracy rules, and meeting prep protocols. Instructs the agent to always reference pipeline data, avoid generic language, and produce outputs that map to your sales process.",
+		category: "claude-configs",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "sales",
+		difficulty: "intermediate",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: ["claude-md", "sales", "crm", "pipeline", "outreach", "config"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/deal-stages.md",
+			"conventions/outreach-tone.md",
+			"templates/meeting-prep.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — Sales Team Config
+
+## CRM Conventions
+- All contacts must have: company, title, source, and lead score
+- Deal stages: Prospecting → Discovery → Proposal → Negotiation → Closed
+- Never move a deal forward without completing stage exit criteria
+- Update forecast notes every Friday by 3pm
+
+## Outreach Style
+- Write like a helpful peer, not a salesperson
+- First line must reference something specific about the prospect
+- No "just checking in" or "circling back" — always lead with value
+- Max email length: 150 words. Max follow-up sequence: 5 touches
+
+## Meeting Prep Protocol
+Before every call, prepare:
+1. Company overview (industry, size, funding, recent news)
+2. Attendee LinkedIn summaries
+3. Open deals and past interactions in CRM
+4. 3 tailored discovery questions
+5. One relevant case study to reference
+
+## Forecasting Rules
+- Commit only deals with verbal agreement + timeline
+- Best case: deals with champion identified
+- Pipeline: everything else above 20% probability`,
+	},
+	{
+		slug: "marketing-config",
+		name: "Marketing Team Config",
+		tagline: "A CLAUDE.md for brand-consistent, metrics-driven marketing work",
+		description:
+			"A CLAUDE.md configuration for marketing teams. Defines brand voice guidelines, content approval workflows, campaign naming conventions, analytics tracking requirements, and channel-specific formatting rules. Ensures every piece of marketing output is on-brand and measurable.",
+		category: "claude-configs",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "marketing",
+		difficulty: "intermediate",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: ["claude-md", "marketing", "brand", "content", "analytics", "config"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/brand-voice.md",
+			"conventions/campaign-naming.md",
+			"conventions/utm-tracking.md",
+			"templates/content-brief.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — Marketing Team Config
+
+## Brand Voice
+- Tone: confident but not arrogant, smart but not jargon-heavy
+- We say: "simple", "fast", "built for teams"
+- We never say: "synergy", "disrupt", "best-in-class", "game-changing"
+- Write at an 8th-grade reading level (Hemingway score)
+
+## Campaign Naming Convention
+Format: [Year]-[Quarter]-[Channel]-[Campaign Name]
+Example: 2026-Q1-Meta-SpringLaunch
+
+## UTM Tracking (required on all links)
+- utm_source: platform name (google, meta, linkedin, email)
+- utm_medium: ad type (cpc, social, email, referral)
+- utm_campaign: campaign name from convention above
+- utm_content: ad variant identifier
+
+## Content Approval Flow
+1. Draft → Self-review against brand guidelines
+2. Peer review for accuracy and tone
+3. Manager approval for anything public-facing
+4. Legal review for claims, comparisons, or testimonials
+
+## Reporting
+- Track: impressions, clicks, CTR, conversions, CAC, ROAS
+- Weekly dashboard update every Monday by 10am
+- Monthly deep-dive with channel-level breakdown`,
+	},
+	{
+		slug: "hr-config",
+		name: "HR Team Config",
+		tagline: "A CLAUDE.md for inclusive, policy-compliant HR communications",
+		description:
+			"A free CLAUDE.md configuration for HR teams. Sets inclusive language guidelines, policy document formatting standards, candidate communication tone, confidentiality rules, and compliance-aware writing practices. Ensures all HR outputs are professional, inclusive, and legally sound.",
+		category: "claude-configs",
+		price: 0,
+		stripePriceId: "price_placeholder",
+		difficulty: "beginner",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: ["claude-md", "hr", "inclusive", "policy", "compliance", "free"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/inclusive-language.md",
+			"conventions/policy-format.md",
+			"templates/job-posting.md",
+			"templates/offer-letter.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — HR Team Config
+
+## Inclusive Language
+- Use gender-neutral terms: "team members" not "guys", "chairperson" not "chairman"
+- Avoid ableist language: "final check" not "sanity check"
+- Job postings: max 5 requirements (more discourages diverse applicants)
+- Never reference age, marital status, or personal characteristics
+
+## Confidentiality
+- NEVER include employee names in outputs shared outside HR
+- Salary data is confidential — anonymize in all reports
+- Performance reviews are between manager and employee only
+- Flag any request that could violate employee privacy
+
+## Policy Document Format
+- Plain English, no legalese where avoidable
+- Structure: Purpose → Scope → Policy → Procedure → Exceptions
+- Include effective date and review cycle
+- Approval: HR Director + Legal for all new policies
+
+## Candidate Communications
+- Response time: acknowledge within 24 hours
+- Rejection emails: specific, kind, and within 5 business days
+- Offer letters: include role, comp, start date, and reporting structure
+- Tone: warm and professional, never robotic`,
+	},
+	{
+		slug: "customer-success-config",
+		name: "Customer Success Config",
+		tagline: "A CLAUDE.md for proactive, retention-focused customer management",
+		description:
+			"A CLAUDE.md configuration for customer success teams. Defines health score monitoring rules, QBR preparation protocols, churn risk escalation procedures, expansion opportunity tracking, and customer communication standards. Keeps your agent focused on retention and growth.",
+		category: "claude-configs",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "customer-success",
+		difficulty: "intermediate",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: [
+			"claude-md",
+			"customer-success",
+			"retention",
+			"churn",
+			"qbr",
+			"config",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/health-scoring.md",
+			"conventions/escalation-rules.md",
+			"templates/qbr-deck.md",
+			"templates/renewal-email.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — Customer Success Config
+
+## Health Score Monitoring
+Track these signals weekly for every account:
+- Product usage: DAU/MAU ratio, feature adoption, API call volume
+- Engagement: support ticket sentiment, NPS response, meeting attendance
+- Commercial: contract end date, expansion conversations, payment status
+- Score: Green (80+), Yellow (50-79), Red (<50)
+
+## Escalation Rules
+- Red account for 2+ weeks → CS Manager notified
+- NPS detractor + open support ticket → immediate outreach
+- No login for 14 days → automated re-engagement sequence
+- Contract renewal < 60 days + no renewal conversation → escalate
+
+## QBR Preparation
+Every quarterly business review must include:
+1. Usage metrics vs last quarter (with trend arrows)
+2. ROI calculation using customer's success metrics
+3. Feature adoption roadmap (what's new, what's coming)
+4. Open issues and resolution status
+5. Expansion recommendation (if usage supports it)
+
+## Communication Style
+- Lead with value delivered, not product features
+- Reference their specific goals from onboarding
+- Be direct about risks — customers prefer honesty
+- Always end with a clear next step and date`,
+	},
+	{
+		slug: "ecommerce-config",
+		name: "E-commerce Config",
+		tagline: "A CLAUDE.md tuned for product catalogs, orders, and conversion",
+		description:
+			"A CLAUDE.md configuration for e-commerce teams. Sets product description standards, pricing display conventions, inventory status language, checkout flow optimization rules, and conversion-focused writing guidelines. Ensures all product-facing content drives purchases.",
+		category: "claude-configs",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "ecommerce",
+		difficulty: "intermediate",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: [
+			"claude-md",
+			"ecommerce",
+			"product",
+			"conversion",
+			"shopify",
+			"config",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/product-descriptions.md",
+			"conventions/pricing-display.md",
+			"conventions/inventory-language.md",
+			"templates/product-page.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — E-commerce Config
+
+## Product Descriptions
+- Lead with the benefit, follow with the feature
+- Example: "Stay dry in any downpour (waterproof Gore-Tex membrane)"
+- Include: material, dimensions, care instructions, compatibility
+- Max 200 words for main description
+- Bullet points for specifications (5-7 bullets)
+
+## Pricing Display
+- Always show currency symbol before number: $49.99
+- Strike-through original price when on sale: ~~$79.99~~ $49.99
+- Show savings as percentage: "Save 37%"
+- Free shipping threshold: mention on every product page
+
+## Inventory Language
+- In stock: "In Stock — Ships within 24 hours"
+- Low stock (< 10): "Only [X] left — order soon"
+- Out of stock: "Sold Out — Join waitlist for restock alerts"
+- Pre-order: "Pre-order now — Ships [date]"
+
+## Conversion Optimization
+- Every page needs one primary CTA (Add to Cart)
+- Show trust signals: reviews, secure checkout badge, return policy
+- Mobile-first: thumb-friendly buttons, minimal form fields
+- Reduce clicks to purchase: guest checkout, saved payment methods`,
+	},
+	{
+		slug: "real-estate-config",
+		name: "Real Estate Config",
+		tagline:
+			"A CLAUDE.md for property listings, comps, and client communications",
+		description:
+			"A CLAUDE.md configuration for real estate professionals. Defines property description standards, MLS formatting rules, client email templates, market update conventions, and fair housing compliance guidelines. Keeps all real estate communications professional and compliant.",
+		category: "claude-configs",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "real-estate",
+		difficulty: "intermediate",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: [
+			"claude-md",
+			"real-estate",
+			"listings",
+			"mls",
+			"compliance",
+			"config",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/listing-descriptions.md",
+			"conventions/fair-housing.md",
+			"templates/market-update.md",
+			"templates/client-email.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — Real Estate Config
+
+## Listing Descriptions
+- Lead with the most compelling feature (view, location, renovation)
+- Structure: hook → living spaces → kitchen/bath → outdoor → neighborhood
+- Include: sqft, beds/baths, lot size, year built, parking
+- Avoid superlatives without evidence: "best" → "top-rated (4.8/5)"
+- Max 250 words for MLS, 500 words for website
+
+## Fair Housing Compliance
+- NEVER describe the people in a neighborhood
+- NEVER use: "family-friendly", "young professionals", "mature community"
+- OK to describe: architecture, proximity to amenities, school ratings
+- Always include Equal Housing Opportunity logo and statement
+
+## Client Communications
+- Response time: within 2 hours during business hours
+- Market updates: monthly with 3 relevant comps
+- Price reduction discussion: data-driven, reference days on market
+- Closing coordination: weekly status email with next steps
+
+## MLS Data Formatting
+- Price: no cents ($485,000 not $485,000.00)
+- Square footage: rounded to nearest whole number
+- Lot size: acres for 0.5+, square feet for smaller
+- DOM (Days on Market): always current, never omit`,
+	},
+	{
+		slug: "operations-config",
+		name: "Operations Config",
+		tagline:
+			"A CLAUDE.md for process documentation, SOPs, and project tracking",
+		description:
+			"A free CLAUDE.md configuration for operations teams. Defines SOP formatting standards, project status reporting conventions, meeting note templates, process documentation rules, and cross-team coordination protocols. Keeps operational outputs consistent and actionable.",
+		category: "claude-configs",
+		price: 0,
+		stripePriceId: "price_placeholder",
+		industry: "operations",
+		difficulty: "beginner",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: [
+			"claude-md",
+			"operations",
+			"sops",
+			"process",
+			"project-management",
+			"free",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/sop-format.md",
+			"conventions/status-reporting.md",
+			"templates/meeting-notes.md",
+			"templates/process-doc.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — Operations Config
+
+## SOP Format
+Every Standard Operating Procedure must include:
+1. **Purpose**: one sentence explaining why this SOP exists
+2. **Scope**: who does this apply to, and when
+3. **Steps**: numbered, each step is one action (verb + object)
+4. **Decision points**: if/then branches clearly marked
+5. **Owner**: who maintains this SOP and review cadence
+
+## Status Reporting
+- RAG format: Red (blocked), Amber (at risk), Green (on track)
+- Weekly update every Friday by 4pm
+- Include: status, progress vs plan, blockers, next week priorities
+- Keep to 5 bullets max per project
+
+## Meeting Notes Template
+- Date, attendees, duration
+- Decisions made (numbered)
+- Action items: WHO does WHAT by WHEN
+- Parking lot: topics deferred to future discussion
+- Distribute within 2 hours of meeting end
+
+## Process Documentation
+- Write for someone doing this for the first time
+- Include screenshots for any step involving a UI
+- Version-control all SOPs (date + author on every revision)
+- Review quarterly — archive anything not updated in 6 months`,
+	},
+	{
+		slug: "education-config",
+		name: "Education Config",
+		tagline:
+			"A CLAUDE.md for course design, lesson planning, and student comms",
+		description:
+			"A free CLAUDE.md configuration for educators and instructional designers. Defines learning objective formatting (Bloom's taxonomy), lesson plan structure, assessment rubric standards, student communication tone, and accessibility requirements for educational content.",
+		category: "claude-configs",
+		price: 0,
+		stripePriceId: "price_placeholder",
+		industry: "education",
+		difficulty: "beginner",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: [
+			"claude-md",
+			"education",
+			"curriculum",
+			"blooms",
+			"lesson-planning",
+			"free",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/learning-objectives.md",
+			"conventions/assessment-rubrics.md",
+			"templates/lesson-plan.md",
+			"templates/student-email.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — Education Config
+
+## Learning Objectives (Bloom's Taxonomy)
+Every lesson must start with measurable objectives:
+- Remember: "List the 5 stages of..."
+- Understand: "Explain the relationship between..."
+- Apply: "Use [concept] to solve..."
+- Analyze: "Compare and contrast..."
+- Evaluate: "Assess the effectiveness of..."
+- Create: "Design a [deliverable] that demonstrates..."
+
+## Lesson Plan Structure
+1. **Hook** (5 min): question, demo, or story to engage
+2. **Instruction** (15 min): core concept delivery
+3. **Practice** (20 min): guided then independent work
+4. **Assessment** (5 min): check for understanding
+5. **Wrap-up** (5 min): key takeaways + preview next lesson
+
+## Assessment Rubrics
+- 4 levels: Exceeds / Meets / Approaching / Beginning
+- Each level has specific, observable criteria
+- Include at least one example per level
+- Align directly to stated learning objectives
+
+## Student Communications
+- Tone: encouraging, specific, and constructive
+- Feedback: "I noticed [specific thing]. Try [specific action]."
+- Never: "good job" without saying what was good
+- Response time: within 48 hours for questions`,
+	},
+	{
+		slug: "finance-config",
+		name: "Finance Team Config",
+		tagline: "A CLAUDE.md for financial modeling, reporting, and compliance",
+		description:
+			"A CLAUDE.md configuration for finance teams. Defines financial model formatting standards, report templates, variance analysis conventions, audit trail requirements, and numerical precision rules. Ensures all financial outputs are accurate, consistent, and audit-ready.",
+		category: "claude-configs",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "finance",
+		difficulty: "intermediate",
+		setupTime: "2 min",
+		compatibility: ["claude-code"],
+		tags: ["claude-md", "finance", "modeling", "reporting", "audit", "config"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"CLAUDE.md",
+			"conventions/model-formatting.md",
+			"conventions/variance-analysis.md",
+			"templates/monthly-close.md",
+			"templates/board-report.md",
+			"README.md",
+		],
+		previewCode: `# CLAUDE.md — Finance Team Config
+
+## Numerical Precision
+- Currency: 2 decimal places, comma-separated thousands ($1,234,567.89)
+- Percentages: 1 decimal place (12.3%), basis points for small changes
+- Ratios: 2 decimal places (1.45x)
+- Round final outputs, never round intermediate calculations
+- Always show currency code for international (USD, EUR, GBP)
+
+## Financial Model Standards
+- Inputs in blue font, calculations in black, hardcoded overrides in red
+- One assumption per cell — never nest assumptions
+- Label every row and column clearly
+- Include a "Sources & Assumptions" tab
+- Version naming: [Model Name]_v[X.Y]_[YYYY-MM-DD]
+
+## Variance Analysis
+- Report vs Budget AND vs Prior Year
+- Flag variances > 5% or > $10K (whichever is smaller)
+- For each material variance: cause, impact, and recommended action
+- Favorable variances need explanation too
+
+## Audit Trail
+- Document every journal entry with: date, amount, account, description, approver
+- Retain supporting documents for all entries > $1,000
+- Monthly reconciliation required for all balance sheet accounts
+- Never delete — mark as void with reason`,
+	},
+
+	// ──────────────────────────────────────────────
+	// NEW MCP Bundles (+7)
+	// ──────────────────────────────────────────────
+	{
+		slug: "marketing-mcp-bundle",
+		name: "Marketing Stack",
+		tagline:
+			"HubSpot, Mailchimp, and Google Analytics wired for campaign automation",
+		description:
+			"An MCP bundle connecting the core marketing tool stack. Includes HubSpot (contacts, campaigns, forms), Mailchimp (lists, campaigns, automations), and Google Analytics (pageviews, events, conversions). Pre-configured with scoped permissions so your agent can manage campaigns, pull analytics, and sync contacts without admin access.",
+		category: "mcp-bundles",
+		price: 29,
+		stripePriceId: "price_placeholder",
+		industry: "marketing",
+		difficulty: "intermediate",
+		setupTime: "10 min",
+		compatibility: ["paperclip", "claude-code", "cursor"],
+		tags: [
+			"mcp",
+			"hubspot",
+			"mailchimp",
+			"google-analytics",
+			"marketing",
+			"campaigns",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"mcp-servers.json",
+			"servers/hubspot/config.json",
+			"servers/hubspot/auth-setup.md",
+			"servers/mailchimp/config.json",
+			"servers/mailchimp/auth-setup.md",
+			"servers/google-analytics/config.json",
+			"servers/google-analytics/auth-setup.md",
+			"docker-compose.yaml",
+			"env.example",
+			"scripts/setup.sh",
+			"scripts/test-connections.sh",
+			"README.md",
+		],
+		previewCode: `// mcp-servers.json
+{
+  "mcpServers": {
+    "hubspot": {
+      "command": "npx",
+      "args": ["-y", "@mcp/hubspot-server"],
+      "env": {
+        "HUBSPOT_API_KEY": "\${HUBSPOT_API_KEY}",
+        "HUBSPOT_PORTAL_ID": "\${HUBSPOT_PORTAL_ID}"
+      }
+    },
+    "mailchimp": {
+      "command": "npx",
+      "args": ["-y", "@mcp/mailchimp-server"],
+      "env": {
+        "MAILCHIMP_API_KEY": "\${MAILCHIMP_API_KEY}",
+        "MAILCHIMP_SERVER_PREFIX": "\${MAILCHIMP_SERVER_PREFIX}"
+      }
+    },
+    "google-analytics": {
+      "command": "npx",
+      "args": ["-y", "@mcp/ga4-server"],
+      "env": {
+        "GA_PROPERTY_ID": "\${GA_PROPERTY_ID}",
+        "GA_CREDENTIALS_PATH": "./credentials/ga.json"
+      }
+    }
+  }
+}`,
+	},
+	{
+		slug: "legal-mcp-bundle",
+		name: "Legal Stack",
+		tagline: "DocuSign, Clio, and document parsing connected for legal ops",
+		description:
+			"An MCP bundle for legal operations. Includes DocuSign (send, track, and manage envelopes), Clio (matters, contacts, time entries, billing), and a PDF/DOCX document parser for contract analysis. Pre-configured with audit logging so every action is traceable for compliance.",
+		category: "mcp-bundles",
+		price: 29,
+		stripePriceId: "price_placeholder",
+		industry: "legal",
+		difficulty: "intermediate",
+		setupTime: "10 min",
+		compatibility: ["paperclip", "claude-code", "cursor"],
+		tags: ["mcp", "docusign", "clio", "legal", "contracts", "document-parsing"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"mcp-servers.json",
+			"servers/docusign/config.json",
+			"servers/docusign/auth-setup.md",
+			"servers/clio/config.json",
+			"servers/clio/auth-setup.md",
+			"servers/doc-parser/config.json",
+			"servers/doc-parser/usage.md",
+			"docker-compose.yaml",
+			"env.example",
+			"scripts/setup.sh",
+			"scripts/test-connections.sh",
+			"README.md",
+		],
+		previewCode: `// mcp-servers.json
+{
+  "mcpServers": {
+    "docusign": {
+      "command": "npx",
+      "args": ["-y", "@mcp/docusign-server"],
+      "env": {
+        "DOCUSIGN_INTEGRATION_KEY": "\${DOCUSIGN_INTEGRATION_KEY}",
+        "DOCUSIGN_ACCOUNT_ID": "\${DOCUSIGN_ACCOUNT_ID}",
+        "DOCUSIGN_BASE_URL": "\${DOCUSIGN_BASE_URL}"
+      }
+    },
+    "clio": {
+      "command": "npx",
+      "args": ["-y", "@mcp/clio-server"],
+      "env": {
+        "CLIO_API_TOKEN": "\${CLIO_API_TOKEN}",
+        "CLIO_REGION": "\${CLIO_REGION}"
+      }
+    },
+    "doc-parser": {
+      "command": "npx",
+      "args": ["-y", "@mcp/doc-parser-server"],
+      "env": {
+        "PARSER_MAX_PAGES": "500",
+        "PARSER_OCR_ENABLED": "true"
+      }
+    }
+  }
+}`,
+	},
+	{
+		slug: "customer-success-mcp-bundle",
+		name: "Customer Success Stack",
+		tagline: "Intercom, ChurnZero, and Stripe connected for retention ops",
+		description:
+			"An MCP bundle for customer success teams. Includes Intercom (conversations, contacts, tags), ChurnZero (health scores, plays, segments), and Stripe (subscriptions, invoices, payment status). Lets your agent monitor customer health, respond to tickets, and track revenue impact in one workflow.",
+		category: "mcp-bundles",
+		price: 29,
+		stripePriceId: "price_placeholder",
+		industry: "customer-success",
+		difficulty: "intermediate",
+		setupTime: "10 min",
+		compatibility: ["paperclip", "claude-code", "cursor"],
+		tags: [
+			"mcp",
+			"intercom",
+			"churnzero",
+			"stripe",
+			"customer-success",
+			"retention",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"mcp-servers.json",
+			"servers/intercom/config.json",
+			"servers/intercom/auth-setup.md",
+			"servers/churnzero/config.json",
+			"servers/churnzero/auth-setup.md",
+			"servers/stripe/config.json",
+			"servers/stripe/auth-setup.md",
+			"docker-compose.yaml",
+			"env.example",
+			"scripts/setup.sh",
+			"scripts/test-connections.sh",
+			"README.md",
+		],
+		previewCode: `// mcp-servers.json
+{
+  "mcpServers": {
+    "intercom": {
+      "command": "npx",
+      "args": ["-y", "@mcp/intercom-server"],
+      "env": {
+        "INTERCOM_ACCESS_TOKEN": "\${INTERCOM_ACCESS_TOKEN}",
+        "INTERCOM_APP_ID": "\${INTERCOM_APP_ID}"
+      }
+    },
+    "churnzero": {
+      "command": "npx",
+      "args": ["-y", "@mcp/churnzero-server"],
+      "env": {
+        "CHURNZERO_API_KEY": "\${CHURNZERO_API_KEY}",
+        "CHURNZERO_APP_URL": "\${CHURNZERO_APP_URL}"
+      }
+    },
+    "stripe": {
+      "command": "npx",
+      "args": ["-y", "@mcp/stripe-server"],
+      "env": {
+        "STRIPE_SECRET_KEY": "\${STRIPE_SECRET_KEY}"
+      }
+    }
+  }
+}`,
+	},
+	{
+		slug: "creative-mcp-bundle",
+		name: "Creative Stack",
+		tagline: "Figma, Canva, and DAM connected for design team workflows",
+		description:
+			"An MCP bundle for creative and design teams. Includes Figma (read files, components, comments), Canva (create designs, manage templates, export assets), and a DAM connector for digital asset management (upload, tag, search, version). Enables your agent to pull design specs, generate assets, and manage brand libraries.",
+		category: "mcp-bundles",
+		price: 29,
+		stripePriceId: "price_placeholder",
+		industry: "creative",
+		difficulty: "intermediate",
+		setupTime: "10 min",
+		compatibility: ["paperclip", "claude-code", "cursor"],
+		tags: ["mcp", "figma", "canva", "dam", "design", "creative", "assets"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"mcp-servers.json",
+			"servers/figma/config.json",
+			"servers/figma/auth-setup.md",
+			"servers/canva/config.json",
+			"servers/canva/auth-setup.md",
+			"servers/dam/config.json",
+			"servers/dam/auth-setup.md",
+			"docker-compose.yaml",
+			"env.example",
+			"scripts/setup.sh",
+			"scripts/test-connections.sh",
+			"README.md",
+		],
+		previewCode: `// mcp-servers.json
+{
+  "mcpServers": {
+    "figma": {
+      "command": "npx",
+      "args": ["-y", "@mcp/figma-server"],
+      "env": {
+        "FIGMA_ACCESS_TOKEN": "\${FIGMA_ACCESS_TOKEN}",
+        "FIGMA_TEAM_ID": "\${FIGMA_TEAM_ID}"
+      }
+    },
+    "canva": {
+      "command": "npx",
+      "args": ["-y", "@mcp/canva-server"],
+      "env": {
+        "CANVA_API_KEY": "\${CANVA_API_KEY}",
+        "CANVA_BRAND_ID": "\${CANVA_BRAND_ID}"
+      }
+    },
+    "dam": {
+      "command": "npx",
+      "args": ["-y", "@mcp/dam-server"],
+      "env": {
+        "DAM_PROVIDER": "cloudinary",
+        "DAM_CLOUD_NAME": "\${DAM_CLOUD_NAME}",
+        "DAM_API_KEY": "\${DAM_API_KEY}"
+      }
+    }
+  }
+}`,
+	},
+	{
+		slug: "education-mcp-bundle",
+		name: "Education Stack",
+		tagline:
+			"Canvas LMS, Google Classroom, and Notion wired for course delivery",
+		description:
+			"An MCP bundle for educators and course creators. Includes Canvas LMS (courses, assignments, grades, announcements), Google Classroom (classes, coursework, student submissions), and Notion (knowledge base, lesson plans, collaboration). Lets your agent manage courses, grade assignments, and organize educational content across platforms.",
+		category: "mcp-bundles",
+		price: 29,
+		stripePriceId: "price_placeholder",
+		industry: "education",
+		difficulty: "intermediate",
+		setupTime: "10 min",
+		compatibility: ["paperclip", "claude-code", "cursor"],
+		tags: ["mcp", "canvas", "google-classroom", "notion", "education", "lms"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"mcp-servers.json",
+			"servers/canvas-lms/config.json",
+			"servers/canvas-lms/auth-setup.md",
+			"servers/google-classroom/config.json",
+			"servers/google-classroom/auth-setup.md",
+			"servers/notion/config.json",
+			"servers/notion/auth-setup.md",
+			"docker-compose.yaml",
+			"env.example",
+			"scripts/setup.sh",
+			"scripts/test-connections.sh",
+			"README.md",
+		],
+		previewCode: `// mcp-servers.json
+{
+  "mcpServers": {
+    "canvas-lms": {
+      "command": "npx",
+      "args": ["-y", "@mcp/canvas-server"],
+      "env": {
+        "CANVAS_API_TOKEN": "\${CANVAS_API_TOKEN}",
+        "CANVAS_BASE_URL": "\${CANVAS_BASE_URL}"
+      }
+    },
+    "google-classroom": {
+      "command": "npx",
+      "args": ["-y", "@mcp/classroom-server"],
+      "env": {
+        "CLASSROOM_CREDENTIALS_PATH": "./credentials/classroom.json"
+      }
+    },
+    "notion": {
+      "command": "npx",
+      "args": ["-y", "@mcp/notion-server"],
+      "env": {
+        "NOTION_API_KEY": "\${NOTION_API_KEY}",
+        "NOTION_ROOT_PAGE_ID": "\${NOTION_ROOT_PAGE_ID}"
+      }
+    }
+  }
+}`,
+	},
+	{
+		slug: "ecommerce-mcp-bundle",
+		name: "E-commerce Stack",
+		tagline: "Shopify, Stripe, and ShipStation connected for store operations",
+		description:
+			"A premium MCP bundle for e-commerce businesses. Includes Shopify (products, orders, inventory, customers), Stripe (payments, subscriptions, refunds), and ShipStation (shipments, labels, tracking). Fully integrated so your agent can manage products, process orders, handle payments, and coordinate fulfillment in one workflow.",
+		category: "mcp-bundles",
+		price: 39,
+		stripePriceId: "price_placeholder",
+		industry: "ecommerce",
+		difficulty: "intermediate",
+		setupTime: "10 min",
+		compatibility: ["paperclip", "claude-code", "cursor"],
+		tags: [
+			"mcp",
+			"shopify",
+			"stripe",
+			"shipstation",
+			"ecommerce",
+			"fulfillment",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"mcp-servers.json",
+			"servers/shopify/config.json",
+			"servers/shopify/auth-setup.md",
+			"servers/shopify/permissions.md",
+			"servers/stripe/config.json",
+			"servers/stripe/auth-setup.md",
+			"servers/shipstation/config.json",
+			"servers/shipstation/auth-setup.md",
+			"docker-compose.yaml",
+			"env.example",
+			"scripts/setup.sh",
+			"scripts/test-connections.sh",
+			"README.md",
+		],
+		previewCode: `// mcp-servers.json
+{
+  "mcpServers": {
+    "shopify": {
+      "command": "npx",
+      "args": ["-y", "@mcp/shopify-server"],
+      "env": {
+        "SHOPIFY_STORE_URL": "\${SHOPIFY_STORE_URL}",
+        "SHOPIFY_ACCESS_TOKEN": "\${SHOPIFY_ACCESS_TOKEN}",
+        "SHOPIFY_API_VERSION": "2025-01"
+      }
+    },
+    "stripe": {
+      "command": "npx",
+      "args": ["-y", "@mcp/stripe-server"],
+      "env": {
+        "STRIPE_SECRET_KEY": "\${STRIPE_SECRET_KEY}",
+        "STRIPE_WEBHOOK_SECRET": "\${STRIPE_WEBHOOK_SECRET}"
+      }
+    },
+    "shipstation": {
+      "command": "npx",
+      "args": ["-y", "@mcp/shipstation-server"],
+      "env": {
+        "SHIPSTATION_API_KEY": "\${SHIPSTATION_API_KEY}",
+        "SHIPSTATION_API_SECRET": "\${SHIPSTATION_API_SECRET}"
+      }
+    }
+  }
+}`,
+	},
+	{
+		slug: "real-estate-mcp-bundle",
+		name: "Real Estate Stack",
+		tagline: "MLS feeds, DocuSign, and CRM connected for property transactions",
+		description:
+			"An MCP bundle for real estate professionals. Includes an MLS data connector (listings, comps, market stats), DocuSign (offers, contracts, disclosures), and a CRM connector for Follow Up Boss or KVCore (leads, contacts, pipeline). Enables your agent to pull property data, manage transactions, and nurture leads across the deal lifecycle.",
+		category: "mcp-bundles",
+		price: 29,
+		stripePriceId: "price_placeholder",
+		industry: "real-estate",
+		difficulty: "intermediate",
+		setupTime: "10 min",
+		compatibility: ["paperclip", "claude-code", "cursor"],
+		tags: ["mcp", "mls", "docusign", "crm", "real-estate", "transactions"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"mcp-servers.json",
+			"servers/mls/config.json",
+			"servers/mls/auth-setup.md",
+			"servers/docusign/config.json",
+			"servers/docusign/auth-setup.md",
+			"servers/crm/config.json",
+			"servers/crm/auth-setup.md",
+			"docker-compose.yaml",
+			"env.example",
+			"scripts/setup.sh",
+			"scripts/test-connections.sh",
+			"README.md",
+		],
+		previewCode: `// mcp-servers.json
+{
+  "mcpServers": {
+    "mls": {
+      "command": "npx",
+      "args": ["-y", "@mcp/mls-server"],
+      "env": {
+        "MLS_API_KEY": "\${MLS_API_KEY}",
+        "MLS_REGION": "\${MLS_REGION}",
+        "MLS_PROVIDER": "rets"
+      }
+    },
+    "docusign": {
+      "command": "npx",
+      "args": ["-y", "@mcp/docusign-server"],
+      "env": {
+        "DOCUSIGN_INTEGRATION_KEY": "\${DOCUSIGN_INTEGRATION_KEY}",
+        "DOCUSIGN_ACCOUNT_ID": "\${DOCUSIGN_ACCOUNT_ID}"
+      }
+    },
+    "crm": {
+      "command": "npx",
+      "args": ["-y", "@mcp/followupboss-server"],
+      "env": {
+        "FUB_API_KEY": "\${FUB_API_KEY}",
+        "FUB_SYSTEM_KEY": "\${FUB_SYSTEM_KEY}"
+      }
+    }
+  }
+}`,
+	},
+
+	// ──────────────────────────────────────────────
+	// NEW Workflow Recipes (+7)
+	// ──────────────────────────────────────────────
+	{
+		slug: "patient-intake-to-chart",
+		name: "Patient Intake to Chart",
+		tagline: "Patient workflow from intake forms to completed chart notes",
+		description:
+			"A healthcare workflow from patient intake to chart completion. Covers intake form processing, insurance verification, appointment confirmation, vitals recording, provider notes, diagnosis coding, and chart finalization. HIPAA-compliant with audit logging at every stage.",
+		category: "workflow-recipes",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "healthcare",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["workflow", "healthcare", "patient", "intake", "charting", "hipaa"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"workflow.yaml",
+			"stages/intake.md",
+			"stages/verification.md",
+			"stages/visit.md",
+			"stages/charting.md",
+			"templates/intake-form.md",
+			"templates/chart-note.md",
+			"README.md",
+		],
+		previewCode: `# workflow.yaml
+name: patient-intake-to-chart
+description: Patient workflow from intake to completed chart
+compliance: hipaa
+
+stages:
+  - id: intake
+    trigger: patient.checked-in
+    actions:
+      - collect-intake-form
+      - verify-identity
+      - scan-insurance-card
+    audit: true
+
+  - id: verify
+    trigger: intake.completed
+    actions:
+      - check-insurance-eligibility
+      - confirm-copay-amount
+      - flag-prior-auth-requirements
+
+  - id: visit
+    trigger: patient.roomed
+    actions:
+      - record-vitals
+      - document-chief-complaint
+      - provider-examination-notes
+
+  - id: chart
+    trigger: visit.completed
+    actions:
+      - assign-icd10-codes
+      - assign-cpt-codes
+      - finalize-chart-note
+      - submit-for-billing`,
+	},
+	{
+		slug: "data-to-dashboard",
+		name: "Data to Dashboard",
+		tagline:
+			"Transform raw data into interactive dashboards with automated pipelines",
+		description:
+			"A data analytics workflow from raw data ingestion to published dashboard. Covers data source connection, cleaning and transformation, metric definition, visualization selection, dashboard layout, refresh scheduling, and stakeholder distribution. Produces repeatable pipelines that keep dashboards current.",
+		category: "workflow-recipes",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "data-analytics",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"workflow",
+			"data",
+			"analytics",
+			"dashboard",
+			"visualization",
+			"pipeline",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"workflow.yaml",
+			"stages/ingest.md",
+			"stages/transform.md",
+			"stages/visualize.md",
+			"stages/publish.md",
+			"templates/metric-definition.md",
+			"templates/dashboard-layout.md",
+			"README.md",
+		],
+		previewCode: `# workflow.yaml
+name: data-to-dashboard
+description: Raw data to published dashboard pipeline
+
+stages:
+  - id: ingest
+    trigger: data.source-connected
+    actions:
+      - connect-data-sources
+      - validate-schema
+      - run-initial-load
+      - log-row-counts
+
+  - id: transform
+    trigger: data.ingested
+    actions:
+      - clean-nulls-and-duplicates
+      - apply-business-logic
+      - calculate-metrics
+      - run-data-quality-checks
+
+  - id: visualize
+    trigger: transform.validated
+    actions:
+      - select-chart-types
+      - build-dashboard-layout
+      - add-filters-and-drilldowns
+      - set-color-scheme-and-labels
+
+  - id: publish
+    trigger: dashboard.reviewed
+    actions:
+      - set-refresh-schedule
+      - configure-access-permissions
+      - send-stakeholder-notification
+      - create-alert-thresholds`,
+	},
+	{
+		slug: "brief-to-creative",
+		name: "Brief to Creative",
+		tagline:
+			"Creative workflow from brief to final deliverables across formats",
+		description:
+			"A creative production workflow from brief intake to final asset delivery. Covers brief parsing, mood board assembly, concept development, design iteration, copy integration, format adaptation, stakeholder review, and asset export. Supports multi-format output for web, social, print, and video.",
+		category: "workflow-recipes",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "creative",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["workflow", "creative", "design", "brief", "assets", "production"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"workflow.yaml",
+			"stages/brief-intake.md",
+			"stages/concept.md",
+			"stages/production.md",
+			"stages/delivery.md",
+			"templates/creative-brief.md",
+			"templates/feedback-form.md",
+			"README.md",
+		],
+		previewCode: `# workflow.yaml
+name: brief-to-creative
+description: Creative production from brief to delivered assets
+
+stages:
+  - id: brief
+    trigger: brief.submitted
+    actions:
+      - parse-brief-requirements
+      - identify-deliverables-and-formats
+      - set-timeline-and-milestones
+      - assign-creative-team
+
+  - id: concept
+    trigger: brief.approved
+    actions:
+      - assemble-mood-board
+      - develop-3-concepts
+      - write-concept-rationale
+      - present-to-stakeholder
+
+  - id: produce
+    trigger: concept.selected
+    actions:
+      - create-primary-design
+      - write-supporting-copy
+      - adapt-to-all-required-formats
+      - run-brand-compliance-check
+
+  - id: deliver
+    trigger: production.approved
+    actions:
+      - export-final-assets
+      - organize-by-format-and-size
+      - upload-to-dam
+      - send-delivery-confirmation`,
+	},
+	{
+		slug: "compliance-review-to-sign",
+		name: "Compliance Review to Sign",
+		tagline:
+			"Legal compliance workflow from document review to signed approval",
+		description:
+			"A legal compliance workflow from initial document review to signed-off approval. Covers regulatory framework identification, clause-by-clause analysis, risk flagging, remediation tracking, legal counsel review, approval routing, and digital signature collection. Includes audit trail for every decision.",
+		category: "workflow-recipes",
+		price: 19,
+		stripePriceId: "price_placeholder",
+		industry: "legal",
+		difficulty: "advanced",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["workflow", "legal", "compliance", "review", "signature", "audit"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"workflow.yaml",
+			"stages/intake.md",
+			"stages/analysis.md",
+			"stages/remediation.md",
+			"stages/approval.md",
+			"templates/compliance-checklist.md",
+			"templates/risk-register.md",
+			"README.md",
+		],
+		previewCode: `# workflow.yaml
+name: compliance-review-to-sign
+description: Legal compliance from review to signed approval
+
+stages:
+  - id: intake
+    trigger: document.submitted-for-review
+    actions:
+      - classify-document-type
+      - identify-applicable-regulations
+      - assign-reviewer
+      - set-review-deadline
+
+  - id: analyze
+    trigger: review.assigned
+    actions:
+      - clause-by-clause-review
+      - flag-non-compliant-sections
+      - assess-risk-level
+      - generate-findings-report
+
+  - id: remediate
+    trigger: findings.reported
+    filter: risk_items > 0
+    actions:
+      - draft-remediation-plan
+      - track-revision-status
+      - re-review-updated-sections
+      - verify-all-issues-resolved
+
+  - id: approve
+    trigger: remediation.complete
+    actions:
+      - route-to-legal-counsel
+      - collect-approver-signatures
+      - log-final-audit-trail
+      - archive-signed-document`,
+	},
+	{
+		slug: "enrollment-to-course",
+		name: "Enrollment to Course",
+		tagline: "Student workflow from enrollment to first lesson completion",
+		description:
+			"An education workflow from student enrollment to course completion. Covers application processing, prerequisite verification, course assignment, welcome onboarding, first lesson delivery, progress tracking, and completion certification. Designed for online course platforms and LMS systems.",
+		category: "workflow-recipes",
+		price: 9,
+		stripePriceId: "price_placeholder",
+		industry: "education",
+		difficulty: "beginner",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"workflow",
+			"education",
+			"enrollment",
+			"courses",
+			"lms",
+			"onboarding",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"workflow.yaml",
+			"stages/enrollment.md",
+			"stages/onboarding.md",
+			"stages/learning.md",
+			"stages/completion.md",
+			"templates/welcome-email.md",
+			"templates/certificate.md",
+			"README.md",
+		],
+		previewCode: `# workflow.yaml
+name: enrollment-to-course
+description: Student journey from enrollment to course completion
+
+stages:
+  - id: enroll
+    trigger: application.submitted
+    actions:
+      - verify-prerequisites
+      - process-payment
+      - assign-to-cohort
+      - create-student-profile
+
+  - id: onboard
+    trigger: enrollment.confirmed
+    actions:
+      - send-welcome-email
+      - grant-lms-access
+      - schedule-orientation
+      - assign-study-buddy
+
+  - id: learn
+    trigger: orientation.completed
+    actions:
+      - unlock-first-module
+      - track-lesson-progress
+      - send-weekly-reminders
+      - flag-at-risk-students
+
+  - id: complete
+    trigger: final-assessment.passed
+    actions:
+      - calculate-final-grade
+      - generate-certificate
+      - request-feedback-survey
+      - recommend-next-course`,
+	},
+	{
+		slug: "listing-to-sale",
+		name: "Listing to Sale",
+		tagline: "E-commerce workflow from product listing to completed sale",
+		description:
+			"An e-commerce workflow from product listing to completed sale. Covers product listing creation, inventory sync, pricing optimization, customer inquiry handling, order processing, payment capture, fulfillment coordination, and post-purchase follow-up. Designed for multi-channel sellers.",
+		category: "workflow-recipes",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "ecommerce",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"workflow",
+			"ecommerce",
+			"listing",
+			"orders",
+			"fulfillment",
+			"sales",
+		],
+		featured: false,
+		isNew: true,
+		contents: [
+			"workflow.yaml",
+			"stages/listing.md",
+			"stages/selling.md",
+			"stages/fulfillment.md",
+			"stages/post-purchase.md",
+			"templates/product-listing.md",
+			"templates/shipping-notification.md",
+			"README.md",
+		],
+		previewCode: `# workflow.yaml
+name: listing-to-sale
+description: E-commerce product listing to completed sale
+
+stages:
+  - id: list
+    trigger: product.created
+    actions:
+      - optimize-title-and-description
+      - set-competitive-price
+      - upload-product-images
+      - sync-inventory-across-channels
+
+  - id: sell
+    trigger: order.placed
+    actions:
+      - verify-payment
+      - check-inventory-availability
+      - send-order-confirmation
+      - generate-pick-list
+
+  - id: fulfill
+    trigger: order.confirmed
+    actions:
+      - create-shipping-label
+      - update-tracking-number
+      - send-shipping-notification
+      - deduct-inventory
+
+  - id: follow-up
+    trigger: delivery.confirmed
+    actions:
+      - send-review-request
+      - check-customer-satisfaction
+      - offer-related-products
+      - update-customer-lifetime-value`,
+	},
+	{
+		slug: "lead-to-listing",
+		name: "Lead to Listing",
+		tagline:
+			"Real estate workflow from lead capture to signed listing agreement",
+		description:
+			"A real estate workflow from lead capture to signed listing agreement. Covers lead qualification, property valuation, listing presentation preparation, CMA delivery, pricing strategy discussion, listing agreement execution, and MLS submission. Designed for listing agents working seller leads.",
+		category: "workflow-recipes",
+		price: 14,
+		stripePriceId: "price_placeholder",
+		industry: "real-estate",
+		difficulty: "intermediate",
+		setupTime: "5 min",
+		compatibility: ["paperclip", "claude-code"],
+		tags: ["workflow", "real-estate", "listing", "leads", "cma", "sellers"],
+		featured: false,
+		isNew: true,
+		contents: [
+			"workflow.yaml",
+			"stages/lead-capture.md",
+			"stages/valuation.md",
+			"stages/presentation.md",
+			"stages/listing.md",
+			"templates/listing-presentation.md",
+			"templates/cma-report.md",
+			"README.md",
+		],
+		previewCode: `# workflow.yaml
+name: lead-to-listing
+description: Real estate lead to signed listing agreement
+
+stages:
+  - id: capture
+    trigger: seller-lead.received
+    actions:
+      - qualify-seller-motivation
+      - research-property-details
+      - schedule-listing-appointment
+      - send-pre-appointment-packet
+
+  - id: valuate
+    trigger: appointment.scheduled
+    actions:
+      - pull-comparable-sales
+      - analyze-market-conditions
+      - calculate-estimated-value
+      - prepare-cma-report
+
+  - id: present
+    trigger: cma.completed
+    actions:
+      - build-listing-presentation
+      - highlight-marketing-plan
+      - discuss-pricing-strategy
+      - address-seller-concerns
+
+  - id: list
+    trigger: listing-agreement.signed
+    actions:
+      - schedule-photography
+      - create-mls-listing
+      - launch-marketing-campaign
+      - set-showing-schedule`,
+	},
 ];

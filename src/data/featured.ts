@@ -16,6 +16,9 @@ export const newSlugs = [
 	"finance-mcp-bundle",
 	"lead-to-close",
 	"data-analytics-bureau",
+	"ecommerce-mcp-bundle",
+	"discovery-coach",
+	"real-estate-market-analyzer",
 ] as const;
 
 export const trendingSlugs = [

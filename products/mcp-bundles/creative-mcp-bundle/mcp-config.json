@@ -1,0 +1,51 @@
+{
+  "mcpServers": {
+    "figma": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-figma"],
+      "env": {
+        "FIGMA_ACCESS_TOKEN": "${FIGMA_ACCESS_TOKEN}",
+        "FIGMA_TEAM_ID": "${FIGMA_TEAM_ID:-}"
+      },
+      "description": "Read files, components, styles, comments, and export assets from Figma design files"
+    },
+    "cloudinary": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-cloudinary"],
+      "env": {
+        "CLOUDINARY_CLOUD_NAME": "${CLOUDINARY_CLOUD_NAME}",
+        "CLOUDINARY_API_KEY": "${CLOUDINARY_API_KEY}",
+        "CLOUDINARY_API_SECRET": "${CLOUDINARY_API_SECRET}"
+      },
+      "description": "Upload, transform, organize, and deliver images and videos via Cloudinary asset management"
+    },
+    "aws-s3-assets": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-s3"],
+      "env": {
+        "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+        "AWS_REGION": "${AWS_REGION:-us-east-1}",
+        "S3_BUCKET_NAME": "${S3_BUCKET_NAME}"
+      },
+      "description": "Store, retrieve, and organize brand assets, design exports, and media files in AWS S3"
+    },
+    "mux-video": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-mux"],
+      "env": {
+        "MUX_TOKEN_ID": "${MUX_TOKEN_ID}",
+        "MUX_TOKEN_SECRET": "${MUX_TOKEN_SECRET}"
+      },
+      "description": "Upload, transcode, stream, and analyze video content via Mux video infrastructure"
+    },
+    "brandfetch": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-brandfetch"],
+      "env": {
+        "BRANDFETCH_API_KEY": "${BRANDFETCH_API_KEY}"
+      },
+      "description": "Retrieve brand logos, colors, fonts, and brand guidelines from any company via Brandfetch"
+    }
+  }
+}

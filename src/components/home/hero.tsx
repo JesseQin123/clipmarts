@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 
 const stats: { value: string; label: string }[] = [
-	{ value: "54", label: "Products" },
+	{ value: "92", label: "Products" },
 	{ value: "5", label: "Categories" },
 	{ value: "14", label: "Industries" },
 	{ value: "<5 min", label: "Avg Setup" },
@@ -18,7 +18,7 @@ export function Hero() {
 					{/* Left side */}
 					<div>
 						<Badge variant="secondary">
-							54 Products / 14 Industries / Ready to Deploy
+							92 Products / 14 Industries / Ready to Deploy
 						</Badge>
 
 						<h1 className="mt-6 text-4xl font-bold leading-none tracking-tighter md:text-5xl lg:text-6xl">

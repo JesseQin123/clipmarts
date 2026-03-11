@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "canvas-lms": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-canvas-lms"],
+      "env": {
+        "CANVAS_API_URL": "${CANVAS_API_URL}",
+        "CANVAS_ACCESS_TOKEN": "${CANVAS_ACCESS_TOKEN}"
+      },
+      "description": "Manage courses, assignments, grades, enrollments, and announcements in Canvas LMS"
+    },
+    "google-classroom": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-google-classroom"],
+      "env": {
+        "GOOGLE_CLASSROOM_CREDENTIALS": "${GOOGLE_CLASSROOM_CREDENTIALS}",
+        "GOOGLE_CLASSROOM_TOKEN": "${GOOGLE_CLASSROOM_TOKEN}"
+      },
+      "description": "Create coursework, manage rosters, post announcements, and read submissions in Google Classroom"
+    },
+    "turnitin": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-turnitin"],
+      "env": {
+        "TURNITIN_API_KEY": "${TURNITIN_API_KEY}",
+        "TURNITIN_API_URL": "${TURNITIN_API_URL:-https://api.turnitin.com/api/v1}"
+      },
+      "description": "Submit papers for plagiarism detection, retrieve similarity reports, and manage submission inboxes"
+    },
+    "assessment-tools": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-assessment"],
+      "env": {
+        "ASSESSMENT_API_KEY": "${ASSESSMENT_API_KEY}",
+        "ASSESSMENT_INSTITUTION_ID": "${ASSESSMENT_INSTITUTION_ID}"
+      },
+      "description": "Create quizzes, grade rubrics, generate item banks, and run psychometric analysis on assessments"
+    },
+    "powerschool-sis": {
+      "command": "npx",
+      "args": ["-y", "@mcp/server-powerschool"],
+      "env": {
+        "POWERSCHOOL_API_URL": "${POWERSCHOOL_API_URL}",
+        "POWERSCHOOL_CLIENT_ID": "${POWERSCHOOL_CLIENT_ID}",
+        "POWERSCHOOL_CLIENT_SECRET": "${POWERSCHOOL_CLIENT_SECRET}"
+      },
+      "description": "Query student records, attendance, demographics, schedules, and transcripts from PowerSchool SIS"
+    }
+  }
+}

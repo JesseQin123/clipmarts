@@ -48,10 +48,11 @@ function sortProducts(
 		case "newest":
 			return sorted.sort(
 				(a, b) =>
-					new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+					new Date(b.createdAt ?? 0).getTime() -
+					new Date(a.createdAt ?? 0).getTime(),
 			);
 		case "most-downloaded":
-			return sorted.sort((a, b) => b.downloads - a.downloads);
+			return sorted.sort((a, b) => (b.downloads ?? 0) - (a.downloads ?? 0));
 	}
 }
 
