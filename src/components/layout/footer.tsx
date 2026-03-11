@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { NewsletterForm } from "@/components/shared/newsletter-form";
 
 const productLinks = [
 	{ label: "Company Templates", href: "/category/company-templates" },
@@ -25,6 +26,11 @@ function Footer() {
 	return (
 		<footer className="border-t border-emerald-400/20">
 			<Container className="py-12 md:py-16">
+				<div className="mb-10 flex flex-col gap-4 border-b border-border pb-10 sm:flex-row sm:items-center sm:justify-between">
+					<h3 className="text-sm font-medium">Stay in the loop</h3>
+					<NewsletterForm variant="inline" />
+				</div>
+
 				<div className="grid grid-cols-1 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr]">
 					<div className="space-y-4">
 						<Link

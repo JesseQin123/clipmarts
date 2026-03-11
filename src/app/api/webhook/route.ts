@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { getDownloadUrl } from "@/lib/downloads";
+import { addToAudience, sendPurchaseEmail } from "@/lib/email";
+import { getProductBySlug } from "@/lib/products";
 import { getStripe } from "@/lib/stripe";
 
 export async function POST(request: Request) {
@@ -22,11 +25,25 @@ export async function POST(request: Request) {
 
 	if (event.type === "checkout.session.completed") {
 		const session = event.data.object;
-		console.log(
-			"[checkout.session.completed]",
-			session.metadata?.productSlug,
-			session.customer_email,
-		);
+		const slug = session.metadata?.productSlug;
+		const email = session.customer_email;
+
+		if (slug && email) {
+			const product = getProductBySlug(slug);
+			const downloadUrl = getDownloadUrl(slug);
+
+			try {
+				await sendPurchaseEmail({
+					to: email,
+					productName: product?.name ?? slug,
+					productSlug: slug,
+					downloadUrl,
+				});
+				await addToAudience(email, ["customer", `product:${slug}`]);
+			} catch (err) {
+				console.error("[webhook] Email/audience error:", err);
+			}
+		}
 	}
 
 	return NextResponse.json({ received: true });

@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 	const session = await getStripe().checkout.sessions.create({
 		mode: "payment",
 		line_items: [{ price: product.stripePriceId, quantity: 1 }],
-		success_url: `${baseUrl}/product/${slug}?success=true`,
+		success_url: `${baseUrl}/product/${slug}/success?session_id={CHECKOUT_SESSION_ID}`,
 		cancel_url: `${baseUrl}/product/${slug}`,
 		metadata: { productSlug: slug },
 	});

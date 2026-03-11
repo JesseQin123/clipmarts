@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { NewsletterForm } from "@/components/shared/newsletter-form";
 
 export function CtaBanner() {
 	return (
@@ -19,6 +20,7 @@ export function CtaBanner() {
 					>
 						Browse Marketplace
 					</Link>
+					<NewsletterForm variant="stacked" />
 				</div>
 			</Container>
 		</section>

@@ -1,9 +1,17 @@
 "use client";
 
 import { Download, Loader2, ShoppingCart } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 
 interface BuyButtonProps {
 	product: {
@@ -11,6 +19,100 @@ interface BuyButtonProps {
 		price: number;
 		name: string;
 	};
+}
+
+function FreeDownloadButton({ product }: BuyButtonProps) {
+	const [email, setEmail] = useState("");
+	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState("");
+
+	async function handleDownload(e: React.FormEvent) {
+		e.preventDefault();
+		setLoading(true);
+		setError("");
+
+		try {
+			const res = await fetch("/api/download/free", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ slug: product.slug, email }),
+			});
+			const data = (await res.json()) as {
+				downloadUrl?: string;
+				error?: string;
+			};
+
+			if (!res.ok || data.error) {
+				setError(data.error ?? "Something went wrong");
+				return;
+			}
+
+			if (data.downloadUrl) {
+				window.location.href = data.downloadUrl;
+			}
+		} catch {
+			setError("Something went wrong. Please try again.");
+		} finally {
+			setLoading(false);
+		}
+	}
+
+	return (
+		<div className="mt-6">
+			<Dialog>
+				<DialogTrigger
+					render={
+						<Button
+							variant="outline"
+							size="lg"
+							className="w-full transition active:scale-[0.98]"
+						/>
+					}
+				>
+					<Download data-icon="inline-start" />
+					Download Free
+				</DialogTrigger>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Download {product.name}</DialogTitle>
+						<DialogDescription>
+							Enter your email to get the download link.
+						</DialogDescription>
+					</DialogHeader>
+					<form onSubmit={handleDownload} className="space-y-4">
+						<Input
+							type="email"
+							placeholder="you@example.com"
+							value={email}
+							onChange={(e) => setEmail(e.target.value)}
+							required
+						/>
+						{error && <p className="text-sm text-red-400">{error}</p>}
+						<Button
+							type="submit"
+							disabled={loading}
+							className="w-full bg-emerald-400 text-zinc-950 hover:bg-emerald-300"
+						>
+							{loading ? (
+								<>
+									<Loader2
+										className="size-4 animate-spin"
+										data-icon="inline-start"
+									/>
+									Sending...
+								</>
+							) : (
+								<>
+									<Download data-icon="inline-start" />
+									Get Download
+								</>
+							)}
+						</Button>
+					</form>
+				</DialogContent>
+			</Dialog>
+		</div>
+	);
 }
 
 function BuyButton({ product }: BuyButtonProps) {
@@ -34,19 +136,7 @@ function BuyButton({ product }: BuyButtonProps) {
 	}
 
 	if (product.price === 0) {
-		return (
-			<div className="mt-6">
-				<Button
-					variant="outline"
-					size="lg"
-					className="w-full active:scale-[0.98] transition"
-					render={<Link href="#download" />}
-				>
-					<Download data-icon="inline-start" />
-					Download Free
-				</Button>
-			</div>
-		);
+		return <FreeDownloadButton product={product} />;
 	}
 
 	return (
