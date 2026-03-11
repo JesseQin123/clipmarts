@@ -1,0 +1,76 @@
+# Compliance Review Workflow
+# Weekly HIPAA compliance audit and operations review
+
+name: compliance-review
+description: Systematic HIPAA compliance audit covering access logs, PHI handling, consent records, and training status
+version: "1.0"
+
+trigger:
+  event: cron
+  schedule: "0 6 * * MON"
+
+steps:
+  - id: audit-access-logs
+    agent: compliance-auditor
+    action: audit-access-logs
+    input:
+      lookback_days: 7
+    timeout: 15m
+    output: access_audit
+
+  - id: audit-phi-handling
+    agent: compliance-auditor
+    action: audit-phi-handling
+    input:
+      lookback_days: 7
+    timeout: 10m
+    output: phi_audit
+    parallel_with: audit-access-logs
+
+  - id: check-consent-records
+    agent: compliance-auditor
+    action: check-consent-records
+    input:
+      check_expiring: true
+      expiration_window_days: 30
+    timeout: 10m
+    output: consent_audit
+
+  - id: check-training-status
+    agent: compliance-auditor
+    action: check-training-status
+    input:
+      include_overdue: true
+    timeout: 5m
+    output: training_audit
+    parallel_with: check-consent-records
+
+  - id: compile-findings
+    agent: compliance-auditor
+    action: compile-audit-report
+    input:
+      access: "{{ steps.audit-access-logs.output }}"
+      phi: "{{ steps.audit-phi-handling.output }}"
+      consent: "{{ steps.check-consent-records.output }}"
+      training: "{{ steps.check-training-status.output }}"
+    timeout: 10m
+    output: compliance_report
+
+  - id: manager-review
+    agent: clinic-manager
+    action: review-compliance
+    input: "{{ steps.compile-findings.output }}"
+    timeout: 30m
+    output: review_notes
+
+  - id: distribute
+    type: notification
+    message: "Weekly HIPAA compliance report: {{ steps.compile-findings.output.overall_status }}"
+    notify: [clinic-manager, compliance-auditor]
+    attachments:
+      - "{{ steps.compile-findings.output }}"
+
+error_handling:
+  max_retries: 1
+  escalate_to: clinic-manager
+  notify_on_failure: true

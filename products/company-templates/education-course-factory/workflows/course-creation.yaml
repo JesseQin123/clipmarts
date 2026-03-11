@@ -1,0 +1,99 @@
+# Course Creation Workflow
+# End-to-end course production from request to published course
+
+name: course-creation
+description: Complete course creation pipeline from curriculum design through lesson planning, assessment creation, formatting, and publishing
+version: "1.0"
+
+trigger:
+  event: course-requested
+  source: stakeholder
+
+steps:
+  - id: design-curriculum
+    agent: curriculum-designer
+    action: design-curriculum
+    input: "{{ trigger.course_request }}"
+    timeout: 30m
+    output: curriculum
+    on_failure: notify-course-manager
+
+  - id: curriculum-review
+    agent: course-manager
+    action: review-curriculum
+    input: "{{ steps.design-curriculum.output }}"
+    timeout: 2h
+    output: curriculum_approval
+
+  - id: approval-gate
+    type: condition
+    check: "{{ steps.curriculum-review.output.approved }}"
+    if_true: plan-lessons
+    if_false: revise-curriculum
+
+  - id: revise-curriculum
+    agent: curriculum-designer
+    action: revise-curriculum
+    input:
+      curriculum: "{{ steps.design-curriculum.output }}"
+      notes: "{{ steps.curriculum-review.output.notes }}"
+    timeout: 20m
+    next: curriculum-review
+
+  - id: plan-lessons
+    agent: lesson-planner
+    action: plan-lessons
+    input: "{{ steps.design-curriculum.output }}"
+    timeout: 45m
+    output: lesson_plans
+
+  - id: generate-assessments
+    agent: quiz-generator
+    action: generate-quiz
+    input:
+      lessons: "{{ steps.plan-lessons.output }}"
+      objectives: "{{ steps.design-curriculum.output.objectives }}"
+    timeout: 30m
+    output: assessments
+
+  - id: format-content
+    agent: content-formatter
+    action: format-for-lms
+    input:
+      lessons: "{{ steps.plan-lessons.output }}"
+      assessments: "{{ steps.generate-assessments.output }}"
+      platform: "{{ trigger.course_request.target_platform }}"
+    timeout: 20m
+    output: formatted_course
+
+  - id: final-review
+    agent: course-manager
+    action: review-course
+    input: "{{ steps.format-content.output }}"
+    timeout: 4h
+    output: final_approval
+
+  - id: publish-gate
+    type: condition
+    check: "{{ steps.final-review.output.approved }}"
+    if_true: publish
+    if_false: revise-content
+
+  - id: revise-content
+    agent: lesson-planner
+    action: revise-lessons
+    input:
+      lessons: "{{ steps.plan-lessons.output }}"
+      notes: "{{ steps.final-review.output.notes }}"
+    timeout: 30m
+    next: format-content
+
+  - id: publish
+    type: notification
+    message: "Course published: {{ trigger.course_request.title }} on {{ trigger.course_request.target_platform }}"
+    notify: [course-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: course-manager
+  notify_on_failure: true

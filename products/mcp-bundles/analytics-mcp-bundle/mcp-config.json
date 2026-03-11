@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "bigquery": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-bigquery"],
+      "env": {
+        "BIGQUERY_PROJECT_ID": "${BIGQUERY_PROJECT_ID}",
+        "BIGQUERY_CREDENTIALS_PATH": "${BIGQUERY_CREDENTIALS_PATH}"
+      },
+      "description": "Run SQL queries, list datasets and tables, and read results from Google BigQuery"
+    },
+    "dbt": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-dbt"],
+      "env": {
+        "DBT_API_KEY": "${DBT_API_KEY}",
+        "DBT_ACCOUNT_ID": "${DBT_ACCOUNT_ID}"
+      },
+      "description": "Trigger dbt runs, check job status, and browse model documentation via dbt Cloud API"
+    },
+    "metabase": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-metabase"],
+      "env": {
+        "METABASE_URL": "${METABASE_URL}",
+        "METABASE_API_KEY": "${METABASE_API_KEY}"
+      },
+      "description": "Read dashboards, run saved questions, and create ad-hoc queries in Metabase"
+    }
+  }
+}

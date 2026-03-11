@@ -1,0 +1,69 @@
+# Renewal Cycle Workflow
+# Proactive renewal management from early engagement through close
+
+name: renewal-cycle
+description: Manage the renewal lifecycle from early identification through outreach, negotiation, and close
+version: "1.0"
+
+trigger:
+  event: cron
+  schedule: "0 8 1 * *"
+
+steps:
+  - id: scan-renewals
+    agent: renewal-tracker
+    action: review-renewals
+    input:
+      window_days: 90
+    timeout: 10m
+    output: renewal_pipeline
+
+  - id: score-renewal-health
+    agent: health-scorer
+    action: batch-score
+    input:
+      accounts: "{{ steps.scan-renewals.output.approaching_renewals }}"
+    timeout: 10m
+    output: health_data
+
+  - id: assess-churn-risk
+    agent: churn-predictor
+    action: batch-predict
+    input:
+      accounts: "{{ steps.scan-renewals.output.approaching_renewals }}"
+      health: "{{ steps.score-renewal-health.output }}"
+    timeout: 10m
+    output: risk_data
+
+  - id: plan-renewal-outreach
+    agent: outreach-planner
+    action: plan-renewal-outreach
+    input:
+      renewals: "{{ steps.scan-renewals.output }}"
+      health: "{{ steps.score-renewal-health.output }}"
+      risk: "{{ steps.assess-churn-risk.output }}"
+    timeout: 15m
+    output: outreach_plan
+
+  - id: manager-review
+    agent: cs-manager
+    action: review-renewal-pipeline
+    input:
+      pipeline: "{{ steps.scan-renewals.output }}"
+      outreach: "{{ steps.plan-renewal-outreach.output }}"
+      risk: "{{ steps.assess-churn-risk.output }}"
+    timeout: 2h
+    output: review_notes
+
+  - id: distribute
+    type: notification
+    message: "Monthly renewal review: {{ steps.scan-renewals.output.total_renewals }} renewals in next 90 days, ${{ steps.scan-renewals.output.pipeline_value }} pipeline value"
+    notify: [cs-manager]
+    attachments:
+      - "{{ steps.plan-renewal-outreach.output }}"
+      - "{{ steps.review_notes.output }}"
+
+error_handling:
+  max_retries: 1
+  escalate_to: cs-manager
+  notify_on_failure: true

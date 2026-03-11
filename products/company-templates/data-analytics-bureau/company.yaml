@@ -1,0 +1,122 @@
+# Data Analytics Bureau — Paperclip Company Template
+# 8 agents running a full-stack data analytics operation
+# ClipMarts.com
+
+name: data-analytics-bureau
+version: "1.0"
+description: Full data analytics pipeline with collection, schema analysis, queries, visualizations, reports, anomaly detection, and pipeline monitoring
+
+settings:
+  timezone: UTC
+  approval_required: true          # reports require analytics-manager sign-off
+  output_dir: ./output
+  log_level: info
+
+agents:
+  - id: data-collector
+    role: "Ingest data from APIs, databases, files, and streaming sources"
+    skills: [api-ingestion, file-parsing, stream-processing]
+    triggers:
+      - on: data-source-configured
+        action: start-collection
+      - cron: "0 */4 * * *"         # collect every 4 hours
+        action: scheduled-collection
+    output:
+      format: json
+      destination: raw-data/
+    reports_to: analytics-manager
+
+  - id: schema-analyzer
+    role: "Analyze data schemas, detect drift, and recommend transformations"
+    skills: [schema-inference, drift-detection, type-analysis]
+    upstream: [data-collector]
+    triggers:
+      - on: data-collected
+        action: analyze-schema
+    output:
+      format: json
+      destination: schemas/
+
+  - id: query-builder
+    role: "Generate and optimize SQL/NoSQL queries for data analysis tasks"
+    skills: [sql-generation, query-optimization, join-planning]
+    upstream: [schema-analyzer]
+    triggers:
+      - on: analysis-requested
+        action: build-query
+    output:
+      format: json
+      destination: queries/
+    config:
+      dialects: [postgresql, bigquery, snowflake]
+
+  - id: visualization-designer
+    role: "Design data visualizations and dashboards from query results"
+    skills: [chart-design, dashboard-layout, color-theory]
+    upstream: [query-builder]
+    triggers:
+      - on: query-results-ready
+        action: design-visualization
+    output:
+      format: json
+      destination: visualizations/
+    config:
+      chart_types: [bar, line, scatter, heatmap, funnel, pie]
+      tools: [d3, plotly, matplotlib]
+
+  - id: report-writer
+    role: "Compose narrative data reports with insights, trends, and recommendations"
+    skills: [data-storytelling, insight-extraction, executive-summarization]
+    upstream: [visualization-designer]
+    triggers:
+      - on: visualization-ready
+        action: write-report
+    output:
+      format: markdown
+      destination: reports/
+
+  - id: anomaly-detector
+    role: "Monitor data streams for anomalies, outliers, and unexpected patterns"
+    skills: [statistical-analysis, outlier-detection, pattern-recognition]
+    triggers:
+      - on: data-collected
+        action: detect-anomalies
+      - cron: "0 */2 * * *"         # check every 2 hours
+        action: scheduled-anomaly-scan
+    output:
+      format: json
+      destination: anomalies/
+    config:
+      methods: [z-score, isolation-forest, rolling-average]
+      sensitivity: medium
+
+  - id: pipeline-monitor
+    role: "Monitor data pipeline health, track job success rates, and alert on failures"
+    skills: [pipeline-monitoring, job-tracking, alerting]
+    triggers:
+      - cron: "*/15 * * * *"        # check every 15 minutes
+        action: monitor-pipeline
+    output:
+      format: json
+      destination: monitoring/
+    config:
+      alert_on: [job-failure, latency-spike, data-gap]
+
+  - id: analytics-manager
+    role: "Oversee analytics operations, approve reports, and manage data strategy"
+    skills: [data-strategy, report-review, stakeholder-management]
+    triggers:
+      - on: report-ready
+        action: review-report
+      - on: anomaly-critical
+        action: investigate-anomaly
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: data-to-insight
+    file: workflows/data-to-insight.yaml
+  - id: anomaly-alert
+    file: workflows/anomaly-alert.yaml

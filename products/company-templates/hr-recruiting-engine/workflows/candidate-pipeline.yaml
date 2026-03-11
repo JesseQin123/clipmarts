@@ -1,0 +1,60 @@
+# Candidate Pipeline Workflow
+# Weekly recruiting pipeline review and optimization
+
+name: candidate-pipeline
+description: Monitor recruiting funnel health, identify bottlenecks, and optimize pipeline velocity
+version: "1.0"
+
+trigger:
+  event: cron
+  schedule: "0 9 * * MON"
+
+steps:
+  - id: gather-pipeline-data
+    type: action
+    action: collect-pipeline-metrics
+    input:
+      lookback_days: 7
+      include_all_requisitions: true
+    timeout: 5m
+    output: pipeline_data
+
+  - id: screen-pending
+    agent: resume-screener
+    action: batch-screen
+    input:
+      unscreened: "{{ steps.gather-pipeline-data.output.pending_applications }}"
+    timeout: 20m
+    output: screening_batch
+
+  - id: check-stalled-candidates
+    agent: interview-scheduler
+    action: check-stalled
+    input:
+      candidates: "{{ steps.gather-pipeline-data.output.in_progress }}"
+      stall_threshold_days: 5
+    timeout: 10m
+    output: stalled_candidates
+    parallel_with: screen-pending
+
+  - id: generate-report
+    agent: hr-manager
+    action: review-pipeline
+    input:
+      metrics: "{{ steps.gather-pipeline-data.output }}"
+      new_screened: "{{ steps.screen-pending.output }}"
+      stalled: "{{ steps.check-stalled-candidates.output }}"
+    timeout: 15m
+    output: pipeline_report
+
+  - id: distribute
+    type: notification
+    message: "Weekly recruiting report: {{ steps.gather-pipeline-data.output.open_requisitions }} open roles, {{ steps.gather-pipeline-data.output.total_candidates }} active candidates"
+    notify: [hr-manager]
+    attachments:
+      - "{{ steps.generate-report.output }}"
+
+error_handling:
+  max_retries: 1
+  escalate_to: hr-manager
+  notify_on_failure: true

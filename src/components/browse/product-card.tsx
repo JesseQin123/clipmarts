@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 import type { Product } from "@/types/product";
 
 const categoryLabels: Record<Product["category"], string> = {
-	"company-templates": "Company Template",
-	"agent-skills": "Agent Skill",
-	"claude-configs": "CLAUDE.md Config",
-	"mcp-bundles": "MCP Bundle",
-	"workflow-recipes": "Workflow Recipe",
+	"company-templates": "Company Templates",
+	"agent-skills": "Agent Skills",
+	"claude-configs": "CLAUDE.md Configs",
+	"mcp-bundles": "MCP Bundles",
+	"workflow-recipes": "Workflow Recipes",
 };
 
 interface ProductCardProps {

@@ -1,0 +1,94 @@
+# Contract Review Workflow
+# End-to-end contract review from upload to approved redline
+
+name: contract-review
+description: Full contract review pipeline with clause extraction, compliance check, and manager approval
+version: "1.0"
+
+trigger:
+  event: contract-uploaded
+  source: intake
+
+steps:
+  - id: initial-review
+    agent: contract-reviewer
+    action: review-contract
+    input: "{{ trigger.contract }}"
+    timeout: 20m
+    output: review_result
+    on_failure: notify-manager
+
+  - id: extract-clauses
+    agent: clause-extractor
+    action: extract-clauses
+    input: "{{ trigger.contract }}"
+    timeout: 15m
+    output: clause_data
+    parallel_with: initial-review
+
+  - id: research-issues
+    agent: case-researcher
+    action: research-case
+    input:
+      flagged_issues: "{{ steps.initial-review.output.high_risk_items }}"
+      jurisdiction: "{{ trigger.contract.jurisdiction }}"
+    timeout: 20m
+    output: research_memo
+    condition: "{{ steps.initial-review.output.high_risk_count > 0 }}"
+
+  - id: compliance-check
+    agent: compliance-checker
+    action: check-compliance
+    input:
+      contract: "{{ trigger.contract }}"
+      clauses: "{{ steps.extract-clauses.output }}"
+      review: "{{ steps.initial-review.output }}"
+    timeout: 15m
+    output: compliance_result
+
+  - id: track-deadlines
+    agent: deadline-tracker
+    action: register-deadlines
+    input:
+      clauses: "{{ steps.extract-clauses.output }}"
+      contract_id: "{{ trigger.contract.id }}"
+    timeout: 5m
+    output: deadline_records
+    parallel_with: compliance-check
+
+  - id: manager-approval
+    agent: legal-manager
+    action: approve-or-reject
+    input:
+      review: "{{ steps.initial-review.output }}"
+      clauses: "{{ steps.extract-clauses.output }}"
+      compliance: "{{ steps.compliance-check.output }}"
+      research: "{{ steps.research-issues.output }}"
+    timeout: 8h
+    output: approval_decision
+
+  - id: risk-gate
+    type: condition
+    check: "{{ steps.manager-approval.output.approved }}"
+    if_true: finalize
+    if_false: request-revisions
+
+  - id: request-revisions
+    agent: contract-reviewer
+    action: generate-redline
+    input:
+      contract: "{{ trigger.contract }}"
+      notes: "{{ steps.manager-approval.output.revision_notes }}"
+    timeout: 15m
+    output: redline
+    next: manager-approval
+
+  - id: finalize
+    type: notification
+    message: "Contract review complete: {{ trigger.contract.id }} — {{ steps.manager-approval.output.status }}"
+    notify: [legal-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: legal-manager
+  notify_on_failure: true

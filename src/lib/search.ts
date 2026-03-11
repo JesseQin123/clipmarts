@@ -71,6 +71,10 @@ export function filterProducts(
 		result = result.filter((p) => matchesPriceRange(p, filters.priceRange));
 	}
 
+	if (filters.industry !== "all") {
+		result = result.filter((p) => p.industry === filters.industry);
+	}
+
 	if (filters.difficulty !== "all") {
 		result = result.filter((p) => p.difficulty === filters.difficulty);
 	}

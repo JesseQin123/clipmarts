@@ -1,0 +1,75 @@
+# Assessment Cycle Workflow
+# Student submission grading, feedback, and progress tracking
+
+name: assessment-cycle
+description: Process student submissions through grading, feedback generation, and progress analysis
+version: "1.0"
+
+trigger:
+  event: submission-received
+  source: lms
+
+steps:
+  - id: classify-submission
+    type: condition
+    check: "{{ trigger.submission.question_type in ['multiple-choice', 'fill-in-blank', 'matching', 'true-false'] }}"
+    if_true: auto-grade
+    if_false: manual-grade
+
+  - id: auto-grade
+    agent: student-assessor
+    action: auto-grade
+    input: "{{ trigger.submission }}"
+    timeout: 2m
+    output: grade_result
+    next: generate-feedback
+
+  - id: manual-grade
+    agent: student-assessor
+    action: rubric-grade
+    input:
+      submission: "{{ trigger.submission }}"
+      rubric: "{{ trigger.submission.rubric }}"
+    timeout: 10m
+    output: grade_result
+    next: generate-feedback
+
+  - id: generate-feedback
+    agent: student-assessor
+    action: generate-feedback
+    input:
+      submission: "{{ trigger.submission }}"
+      grade: "{{ steps.auto-grade.output || steps.manual-grade.output }}"
+    timeout: 5m
+    output: feedback
+
+  - id: update-progress
+    agent: student-assessor
+    action: update-progress
+    input:
+      student_id: "{{ trigger.submission.student_id }}"
+      grade: "{{ steps.auto-grade.output || steps.manual-grade.output }}"
+      module_id: "{{ trigger.submission.module_id }}"
+    timeout: 2m
+    output: progress_update
+
+  - id: at-risk-check
+    type: condition
+    check: "{{ steps.update-progress.output.at_risk }}"
+    if_true: alert-manager
+    if_false: complete
+
+  - id: alert-manager
+    type: notification
+    message: "At-risk student: {{ trigger.submission.student_id }} — score {{ steps.update-progress.output.cumulative_score }}"
+    notify: [course-manager]
+
+  - id: complete
+    type: notification
+    message: "Submission graded: {{ trigger.submission.student_id }} — {{ trigger.submission.assessment_id }}"
+    notify: []
+
+error_handling:
+  max_retries: 1
+  escalate_to: course-manager
+  notify_on_failure: true

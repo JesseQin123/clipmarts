@@ -13,6 +13,7 @@ import type { FilterState } from "@/types/product";
 const defaultFilters: FilterState = {
 	query: "",
 	category: "all",
+	industry: "all",
 	priceRange: "all",
 	difficulty: "all",
 	sort: "popular",

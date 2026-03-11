@@ -1,5 +1,21 @@
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 
+export type Industry =
+	| "marketing"
+	| "sales"
+	| "engineering"
+	| "operations"
+	| "finance"
+	| "legal"
+	| "hr"
+	| "healthcare"
+	| "education"
+	| "creative"
+	| "data-analytics"
+	| "customer-success"
+	| "real-estate"
+	| "ecommerce";
+
 export type CategorySlug =
 	| "company-templates"
 	| "agent-skills"
@@ -18,6 +34,7 @@ export interface Product {
 	difficulty: Difficulty;
 	setupTime: string;
 	agentCount?: number;
+	industry?: Industry;
 	compatibility: string[];
 	tags: string[];
 	contents: string[];
@@ -42,6 +59,7 @@ export type PriceRange = "all" | "free" | "under-20" | "20-50" | "50-plus";
 export interface FilterState {
 	query: string;
 	category: CategorySlug | "all";
+	industry: Industry | "all";
 	priceRange: PriceRange;
 	difficulty: Difficulty | "all";
 	sort: SortOption;

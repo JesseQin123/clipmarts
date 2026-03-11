@@ -1,0 +1,100 @@
+# Data-to-Insight Workflow
+# End-to-end analytics pipeline from data collection to published report
+
+name: data-to-insight
+description: Complete analytics pipeline from data ingestion through schema analysis, querying, visualization, and report delivery
+version: "1.0"
+
+trigger:
+  event: analysis-requested
+  source: stakeholder
+
+steps:
+  - id: collect-data
+    agent: data-collector
+    action: targeted-collection
+    input:
+      sources: "{{ trigger.request.data_sources }}"
+      date_range: "{{ trigger.request.date_range }}"
+    timeout: 20m
+    output: raw_data
+    on_failure: notify-analytics-manager
+
+  - id: analyze-schema
+    agent: schema-analyzer
+    action: analyze-schema
+    input: "{{ steps.collect-data.output }}"
+    timeout: 10m
+    output: schema_profile
+
+  - id: build-queries
+    agent: query-builder
+    action: build-query
+    input:
+      schema: "{{ steps.analyze-schema.output }}"
+      questions: "{{ trigger.request.analysis_questions }}"
+      dialect: "{{ trigger.request.database_dialect }}"
+    timeout: 15m
+    output: query_results
+
+  - id: check-anomalies
+    agent: anomaly-detector
+    action: detect-anomalies
+    input: "{{ steps.build-queries.output }}"
+    timeout: 10m
+    output: anomaly_findings
+    parallel_with: build-queries
+
+  - id: design-charts
+    agent: visualization-designer
+    action: design-visualization
+    input:
+      data: "{{ steps.build-queries.output }}"
+      anomalies: "{{ steps.check-anomalies.output }}"
+    timeout: 15m
+    output: visualizations
+
+  - id: write-report
+    agent: report-writer
+    action: write-report
+    input:
+      data: "{{ steps.build-queries.output }}"
+      charts: "{{ steps.design-charts.output }}"
+      anomalies: "{{ steps.check-anomalies.output }}"
+      audience: "{{ trigger.request.audience }}"
+    timeout: 20m
+    output: draft_report
+
+  - id: manager-review
+    agent: analytics-manager
+    action: review-report
+    input: "{{ steps.write-report.output }}"
+    timeout: 4h
+    output: review_result
+
+  - id: approval-gate
+    type: condition
+    check: "{{ steps.manager-review.output.approved }}"
+    if_true: distribute
+    if_false: revise-report
+
+  - id: revise-report
+    agent: report-writer
+    action: revise-report
+    input:
+      draft: "{{ steps.write-report.output }}"
+      notes: "{{ steps.manager-review.output.notes }}"
+    timeout: 15m
+    next: manager-review
+
+  - id: distribute
+    type: notification
+    message: "Analytics report ready: {{ trigger.request.title }}"
+    notify: [analytics-manager]
+    attachments:
+      - "{{ steps.write-report.output }}"
+
+error_handling:
+  max_retries: 1
+  escalate_to: analytics-manager
+  notify_on_failure: true

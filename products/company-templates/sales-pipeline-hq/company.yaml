@@ -1,0 +1,127 @@
+# Sales Pipeline HQ — Paperclip Company Template
+# 8 agents running a multi-stage sales pipeline from lead to close
+# ClipMarts.com
+
+name: sales-pipeline-hq
+version: "1.0"
+description: Multi-agent sales operation with lead scoring, outreach, follow-ups, meetings, deals, analytics, and CRM sync
+
+settings:
+  timezone: America/Chicago
+  approval_required: true          # deals over threshold need manager sign-off
+  output_dir: ./output
+  log_level: info
+
+agents:
+  - id: lead-scorer
+    role: "Score and qualify inbound leads based on firmographic and behavioral data"
+    skills: [lead-scoring, data-enrichment, icp-matching]
+    triggers:
+      - on: lead-created
+        action: score-lead
+    output:
+      format: json
+      destination: leads/scored/
+    reports_to: sales-manager
+
+  - id: outreach-writer
+    role: "Draft personalized cold and warm outreach emails for qualified leads"
+    skills: [email-copywriting, personalization, a-b-testing]
+    upstream: [lead-scorer]
+    triggers:
+      - on: lead-qualified
+        action: draft-outreach
+    output:
+      format: markdown
+      destination: outreach/drafts/
+    config:
+      max_variants: 3
+      tone: professional-casual
+
+  - id: follow-up-manager
+    role: "Track reply status and send timed follow-up sequences"
+    skills: [sequence-management, reply-detection, timing-optimization]
+    upstream: [outreach-writer]
+    triggers:
+      - cron: "0 9 * * 1-5"         # check every weekday at 9am
+        action: process-follow-ups
+    output:
+      format: markdown
+      destination: outreach/follow-ups/
+    config:
+      max_follow_ups: 4
+      cadence_days: [2, 4, 7, 14]
+
+  - id: meeting-booker
+    role: "Schedule discovery and demo calls when prospects engage"
+    skills: [calendar-management, availability-matching, meeting-prep]
+    upstream: [follow-up-manager]
+    triggers:
+      - on: positive-reply
+        action: book-meeting
+    output:
+      format: json
+      destination: meetings/
+    config:
+      meeting_types: [discovery, demo, negotiation]
+      buffer_minutes: 15
+
+  - id: deal-tracker
+    role: "Track deal stages, probability, and expected close dates"
+    skills: [deal-management, forecasting, stage-tracking]
+    upstream: [meeting-booker]
+    triggers:
+      - on: meeting-completed
+        action: update-deal
+      - on: deal-stage-change
+        action: recalculate-forecast
+    output:
+      format: json
+      destination: deals/
+
+  - id: pipeline-reporter
+    role: "Generate pipeline snapshots, conversion metrics, and revenue forecasts"
+    skills: [analytics, reporting, data-visualization]
+    triggers:
+      - cron: "0 8 * * FRI"         # weekly report every Friday 8am
+        action: generate-pipeline-report
+    output:
+      format: markdown
+      destination: reports/
+    config:
+      metrics: [pipeline-value, conversion-rate, avg-deal-size, velocity]
+      lookback_days: 7
+
+  - id: crm-syncer
+    role: "Synchronize all pipeline activity with the external CRM system"
+    skills: [api-integration, data-mapping, conflict-resolution]
+    triggers:
+      - cron: "*/30 * * * *"        # sync every 30 minutes
+        action: sync-to-crm
+    output:
+      format: json
+      destination: sync-logs/
+    config:
+      crm: salesforce                # or hubspot, pipedrive
+      sync_mode: bidirectional
+
+  - id: sales-manager
+    role: "Oversee pipeline health, approve high-value deals, and coach the team"
+    skills: [deal-review, coaching, escalation-handling]
+    triggers:
+      - on: deal-over-threshold
+        action: review-deal
+      - on: pipeline-stalled
+        action: intervene
+    output:
+      format: markdown
+      destination: management/
+    config:
+      approval_threshold: 50000
+    reports_to: null                 # top of chain
+
+workflows:
+  - id: lead-to-close
+    file: workflows/lead-to-close.yaml
+  - id: weekly-pipeline-review
+    file: workflows/weekly-pipeline-review.yaml

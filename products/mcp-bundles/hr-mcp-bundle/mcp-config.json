@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "greenhouse": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-greenhouse"],
+      "env": {
+        "GREENHOUSE_API_KEY": "${GREENHOUSE_API_KEY}"
+      },
+      "description": "Manage job postings, candidates, interviews, scorecards, and offers in Greenhouse ATS"
+    },
+    "bamboohr": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-bamboohr"],
+      "env": {
+        "BAMBOOHR_API_KEY": "${BAMBOOHR_API_KEY}",
+        "BAMBOOHR_SUBDOMAIN": "${BAMBOOHR_SUBDOMAIN}"
+      },
+      "description": "Access employee directory, time-off requests, onboarding tasks, and reports in BambooHR"
+    },
+    "slack": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-slack"],
+      "env": {
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+        "SLACK_TEAM_ID": "${SLACK_TEAM_ID}"
+      },
+      "description": "Send messages, manage channels, read conversations, and post updates in Slack"
+    }
+  }
+}

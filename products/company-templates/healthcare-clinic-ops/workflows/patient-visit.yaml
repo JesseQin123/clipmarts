@@ -1,0 +1,91 @@
+# Patient Visit Workflow
+# End-to-end patient visit from check-in through billing
+
+name: patient-visit
+description: Complete patient visit lifecycle from check-in through intake, charting, billing, referrals, and follow-up
+version: "1.0"
+
+trigger:
+  event: patient-checked-in
+  source: front-desk
+
+steps:
+  - id: process-intake
+    agent: patient-intake
+    action: process-intake
+    input: "{{ trigger.patient }}"
+    timeout: 10m
+    output: intake_data
+    on_failure: notify-clinic-manager
+
+  - id: verify-insurance
+    agent: patient-intake
+    action: verify-insurance
+    input: "{{ trigger.patient.insurance }}"
+    timeout: 5m
+    output: insurance_status
+    parallel_with: process-intake
+
+  - id: summarize-chart
+    agent: chart-summarizer
+    action: summarize-chart
+    input:
+      patient: "{{ trigger.patient }}"
+      intake: "{{ steps.process-intake.output }}"
+    timeout: 10m
+    output: chart_summary
+
+  - id: provider-visit
+    type: manual
+    description: "Provider conducts examination and documents visit"
+    input: "{{ steps.summarize-chart.output }}"
+    timeout: 60m
+    output: visit_notes
+
+  - id: code-visit
+    agent: billing-coder
+    action: code-visit
+    input:
+      visit_notes: "{{ steps.provider-visit.output }}"
+      insurance: "{{ steps.verify-insurance.output }}"
+    timeout: 10m
+    output: billing_codes
+
+  - id: process-prescriptions
+    agent: prescription-tracker
+    action: process-prescription
+    input: "{{ steps.provider-visit.output.prescriptions }}"
+    timeout: 5m
+    output: prescription_status
+    condition: "{{ steps.provider-visit.output.has_prescriptions }}"
+    parallel_with: code-visit
+
+  - id: process-referrals
+    agent: referral-coordinator
+    action: process-referral
+    input: "{{ steps.provider-visit.output.referrals }}"
+    timeout: 10m
+    output: referral_status
+    condition: "{{ steps.provider-visit.output.has_referrals }}"
+    parallel_with: code-visit
+
+  - id: send-follow-up
+    agent: patient-communicator
+    action: send-follow-up
+    input:
+      patient: "{{ trigger.patient }}"
+      visit_notes: "{{ steps.provider-visit.output }}"
+      prescriptions: "{{ steps.process-prescriptions.output }}"
+      referrals: "{{ steps.process-referrals.output }}"
+    timeout: 5m
+    output: communication_record
+
+  - id: confirm
+    type: notification
+    message: "Visit complete: {{ trigger.patient.name }} — {{ steps.billing-codes.output.primary_diagnosis }}"
+    notify: [clinic-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: clinic-manager
+  notify_on_failure: true

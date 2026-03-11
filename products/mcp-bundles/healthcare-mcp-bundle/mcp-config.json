@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "fhir": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fhir"],
+      "env": {
+        "FHIR_BASE_URL": "${FHIR_BASE_URL}",
+        "FHIR_CLIENT_ID": "${FHIR_CLIENT_ID}",
+        "FHIR_CLIENT_SECRET": "${FHIR_CLIENT_SECRET}"
+      },
+      "description": "Read and write EHR data via FHIR R4 API — patients, observations, medications, conditions"
+    },
+    "appointment-scheduler": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-appointment-scheduler"],
+      "env": {
+        "SCHEDULER_API_KEY": "${SCHEDULER_API_KEY}"
+      },
+      "description": "Manage patient appointments, check provider availability, send reminders"
+    },
+    "secure-messaging": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-secure-messaging"],
+      "env": {
+        "MESSAGING_API_KEY": "${MESSAGING_API_KEY}"
+      },
+      "description": "HIPAA-compliant messaging between providers, staff, and patients"
+    }
+  }
+}

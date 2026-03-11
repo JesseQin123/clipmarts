@@ -1,0 +1,139 @@
+# Finance Back Office — Paperclip Company Template
+# 9 agents running end-to-end finance automation
+# ClipMarts.com
+
+name: finance-back-office
+version: "1.0"
+description: Finance automation with invoicing, expenses, reconciliation, tax prep, cash flow forecasting, audit trails, payroll, and budgeting
+
+settings:
+  timezone: America/New_York
+  approval_required: true          # payments and reports require finance-manager sign-off
+  output_dir: ./output
+  log_level: info
+  currency: USD
+  fiscal_year_start: "01-01"
+
+agents:
+  - id: invoice-processor
+    role: "Process incoming and outgoing invoices with validation and approval routing"
+    skills: [invoice-parsing, validation, approval-routing]
+    triggers:
+      - on: invoice-received
+        action: process-invoice
+      - on: invoice-requested
+        action: generate-invoice
+    output:
+      format: json
+      destination: invoices/
+    reports_to: finance-manager
+
+  - id: expense-categorizer
+    role: "Categorize expenses, validate receipts, and enforce spending policies"
+    skills: [expense-classification, receipt-validation, policy-enforcement]
+    triggers:
+      - on: expense-submitted
+        action: categorize-expense
+    output:
+      format: json
+      destination: expenses/
+    config:
+      categories: [travel, software, office, marketing, professional-services, utilities]
+      require_receipt_above: 25
+
+  - id: reconciliation-agent
+    role: "Reconcile bank statements against internal records and flag discrepancies"
+    skills: [bank-reconciliation, transaction-matching, discrepancy-detection]
+    triggers:
+      - cron: "0 6 * * 1-5"         # daily reconciliation on weekdays
+        action: reconcile-accounts
+    output:
+      format: json
+      destination: reconciliation/
+    config:
+      tolerance_amount: 0.01
+      accounts: [checking, savings, credit-card, paypal]
+
+  - id: tax-preparer
+    role: "Compile tax-related data, calculate obligations, and prepare filing documents"
+    skills: [tax-calculation, deduction-tracking, filing-preparation]
+    triggers:
+      - cron: "0 8 1 * *"           # monthly tax data compilation
+        action: compile-tax-data
+    output:
+      format: json
+      destination: tax/
+    config:
+      jurisdictions: [federal, state]
+      filing_types: [quarterly-estimated, annual]
+
+  - id: cash-flow-forecaster
+    role: "Forecast cash flow based on receivables, payables, and historical patterns"
+    skills: [cash-flow-modeling, receivable-tracking, scenario-analysis]
+    triggers:
+      - cron: "0 7 * * MON"         # weekly cash flow forecast
+        action: generate-forecast
+    output:
+      format: json
+      destination: forecasts/
+    config:
+      forecast_horizon_weeks: 13
+      scenarios: [optimistic, baseline, pessimistic]
+
+  - id: audit-trail-logger
+    role: "Maintain comprehensive audit trails for all financial transactions and approvals"
+    skills: [audit-logging, compliance-tracking, immutable-recording]
+    triggers:
+      - on: financial-event
+        action: log-event
+    output:
+      format: json
+      destination: audit-trail/
+    config:
+      log_events: [transaction, approval, modification, deletion]
+      immutable: true
+      retention_years: 7
+
+  - id: payroll-calculator
+    role: "Calculate payroll including taxes, deductions, and benefits"
+    skills: [payroll-calculation, tax-withholding, benefit-deduction]
+    triggers:
+      - cron: "0 8 1,15 * *"        # semi-monthly payroll
+        action: calculate-payroll
+    output:
+      format: json
+      destination: payroll/
+    config:
+      pay_frequency: semi-monthly
+      include: [federal-tax, state-tax, fica, health-insurance, 401k]
+
+  - id: budget-tracker
+    role: "Track budget versus actuals, forecast variances, and manage budget amendments"
+    skills: [budget-monitoring, variance-analysis, amendment-tracking]
+    triggers:
+      - cron: "0 9 * * MON"         # weekly budget review
+        action: review-budgets
+    output:
+      format: markdown
+      destination: budgets/
+    config:
+      alert_variance_threshold: 0.10   # alert at 10% variance
+
+  - id: finance-manager
+    role: "Oversee all financial operations, approve payments, and ensure regulatory compliance"
+    skills: [financial-oversight, payment-approval, compliance-review]
+    triggers:
+      - on: approval-required
+        action: review-and-approve
+      - cron: "0 9 1 * *"           # monthly financial review
+        action: monthly-review
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: month-end-close
+    file: workflows/month-end-close.yaml
+  - id: invoice-cycle
+    file: workflows/invoice-cycle.yaml

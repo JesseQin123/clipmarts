@@ -1,0 +1,116 @@
+# Month-End Close Workflow
+# Automated month-end financial close process
+
+name: month-end-close
+description: Comprehensive month-end close including reconciliation, expense review, tax prep, and financial reporting
+version: "1.0"
+
+trigger:
+  event: cron
+  schedule: "0 6 1 * *"
+
+steps:
+  - id: reconcile-all-accounts
+    agent: reconciliation-agent
+    action: reconcile-accounts
+    input:
+      period: previous-month
+      accounts: all
+    timeout: 30m
+    output: reconciliation_results
+    on_failure: notify-finance-manager
+
+  - id: finalize-expenses
+    agent: expense-categorizer
+    action: finalize-period
+    input:
+      period: previous-month
+    timeout: 15m
+    output: expense_summary
+    parallel_with: reconcile-all-accounts
+
+  - id: reconciliation-gate
+    type: condition
+    check: "{{ steps.reconcile-all-accounts.output.unmatched_count == 0 }}"
+    if_true: compile-tax-data
+    if_false: investigate-discrepancies
+
+  - id: investigate-discrepancies
+    agent: finance-manager
+    action: review-discrepancies
+    input: "{{ steps.reconcile-all-accounts.output.unmatched }}"
+    timeout: 4h
+    output: resolution
+    next: compile-tax-data
+
+  - id: compile-tax-data
+    agent: tax-preparer
+    action: compile-tax-data
+    input:
+      period: previous-month
+      expenses: "{{ steps.finalize-expenses.output }}"
+    timeout: 20m
+    output: tax_data
+
+  - id: calculate-payroll-summary
+    agent: payroll-calculator
+    action: period-summary
+    input:
+      period: previous-month
+    timeout: 10m
+    output: payroll_summary
+    parallel_with: compile-tax-data
+
+  - id: update-budget-actuals
+    agent: budget-tracker
+    action: close-period
+    input:
+      period: previous-month
+      expenses: "{{ steps.finalize-expenses.output }}"
+      payroll: "{{ steps.calculate-payroll-summary.output }}"
+    timeout: 15m
+    output: budget_report
+
+  - id: forecast-cash-flow
+    agent: cash-flow-forecaster
+    action: generate-forecast
+    input:
+      current_balances: "{{ steps.reconcile-all-accounts.output.balances }}"
+    timeout: 15m
+    output: cash_forecast
+    parallel_with: update-budget-actuals
+
+  - id: log-close-event
+    agent: audit-trail-logger
+    action: log-event
+    input:
+      type: month-end-close
+      period: previous-month
+      results:
+        reconciliation: "{{ steps.reconcile-all-accounts.output.status }}"
+        expenses: "{{ steps.finalize-expenses.output.total }}"
+    timeout: 5m
+    output: audit_record
+
+  - id: manager-review
+    agent: finance-manager
+    action: monthly-review
+    input:
+      reconciliation: "{{ steps.reconcile-all-accounts.output }}"
+      expenses: "{{ steps.finalize-expenses.output }}"
+      tax: "{{ steps.compile-tax-data.output }}"
+      payroll: "{{ steps.calculate-payroll-summary.output }}"
+      budget: "{{ steps.update-budget-actuals.output }}"
+      forecast: "{{ steps.forecast-cash-flow.output }}"
+    timeout: 8h
+    output: close_approval
+
+  - id: confirm
+    type: notification
+    message: "Month-end close complete for {{ steps.reconcile-all-accounts.output.period }}"
+    notify: [finance-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: finance-manager
+  notify_on_failure: true

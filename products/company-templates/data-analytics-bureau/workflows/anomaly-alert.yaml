@@ -1,0 +1,70 @@
+# Anomaly Alert Workflow
+# Real-time anomaly detection with investigation and notification
+
+name: anomaly-alert
+description: Detect data anomalies, classify severity, investigate critical findings, and alert stakeholders
+version: "1.0"
+
+trigger:
+  event: data-collected
+  source: data-collector
+
+steps:
+  - id: detect-anomalies
+    agent: anomaly-detector
+    action: detect-anomalies
+    input: "{{ trigger.data }}"
+    timeout: 5m
+    output: anomaly_results
+
+  - id: severity-gate
+    type: condition
+    check: "{{ steps.detect-anomalies.output.has_critical }}"
+    if_true: investigate
+    if_false: log-results
+
+  - id: log-results
+    type: action
+    action: log-anomaly-results
+    input: "{{ steps.detect-anomalies.output }}"
+    terminate: true
+
+  - id: investigate
+    agent: analytics-manager
+    action: investigate-anomaly
+    input:
+      anomalies: "{{ steps.detect-anomalies.output.critical }}"
+      context: "{{ trigger.data.source }}"
+    timeout: 30m
+    output: investigation
+
+  - id: check-pipeline-health
+    agent: pipeline-monitor
+    action: check-source-health
+    input:
+      source: "{{ trigger.data.source }}"
+    timeout: 5m
+    output: pipeline_status
+    parallel_with: investigate
+
+  - id: build-context-query
+    agent: query-builder
+    action: build-query
+    input:
+      question: "Show historical values for anomalous metrics"
+      anomalies: "{{ steps.detect-anomalies.output.critical }}"
+    timeout: 10m
+    output: context_data
+
+  - id: alert
+    type: notification
+    message: "CRITICAL anomaly detected in {{ trigger.data.source }}: {{ steps.detect-anomalies.output.summary }}"
+    notify: [analytics-manager]
+    attachments:
+      - "{{ steps.investigate.output }}"
+      - "{{ steps.context-data.output }}"
+
+error_handling:
+  max_retries: 1
+  escalate_to: analytics-manager
+  notify_on_failure: true

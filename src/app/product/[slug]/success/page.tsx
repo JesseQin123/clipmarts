@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/container";
 import { getDownloadUrl } from "@/lib/downloads";
 import { getProductBySlug } from "@/lib/products";
 import { getStripe } from "@/lib/stripe";
+import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,20 @@ export default async function SuccessPage({ params, searchParams }: PageProps) {
 
 	if (!valid) {
 		redirect(`/product/${slug}`);
+	}
+
+	// Associate purchase with logged-in user if authenticated
+	const supabase = await createClient();
+	const {
+		data: { user },
+	} = await supabase.auth.getUser();
+
+	if (user) {
+		await supabase
+			.from("purchases")
+			.update({ user_id: user.id })
+			.eq("stripe_session_id", session_id)
+			.is("user_id", null);
 	}
 
 	const downloadUrl = getDownloadUrl(slug);

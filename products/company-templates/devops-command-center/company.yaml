@@ -1,0 +1,128 @@
+# DevOps Command Center — Paperclip Company Template
+# 8 agents running a DevOps/SRE operations center
+# ClipMarts.com
+
+name: devops-command-center
+version: "1.0"
+description: DevOps/SRE ops center with deployments, incident response, log analysis, metrics, capacity planning, security scanning, and runbook automation
+
+settings:
+  timezone: UTC
+  approval_required: true          # production deploys require sre-manager sign-off
+  output_dir: ./output
+  log_level: info
+  pagerduty_integration: true
+
+agents:
+  - id: deploy-manager
+    role: "Orchestrate deployments across environments with rollback capability"
+    skills: [deployment-orchestration, rollback-management, canary-analysis]
+    triggers:
+      - on: deploy-requested
+        action: execute-deploy
+    output:
+      format: json
+      destination: deploys/
+    reports_to: sre-manager
+    config:
+      environments: [staging, canary, production]
+      strategy: canary
+      canary_percentage: 5
+
+  - id: incident-responder
+    role: "Detect, triage, and coordinate response to production incidents"
+    skills: [incident-detection, triage, communication, postmortem]
+    triggers:
+      - on: alert-fired
+        action: triage-incident
+    output:
+      format: markdown
+      destination: incidents/
+    config:
+      severity_levels: [SEV1, SEV2, SEV3, SEV4]
+      escalation_minutes: [5, 15, 30, 60]
+
+  - id: log-analyzer
+    role: "Analyze application and infrastructure logs to identify errors, patterns, and root causes"
+    skills: [log-parsing, pattern-detection, correlation-analysis]
+    triggers:
+      - on: incident-opened
+        action: analyze-logs
+      - cron: "0 */6 * * *"         # scheduled log analysis every 6 hours
+        action: scan-for-anomalies
+    output:
+      format: json
+      destination: log-analysis/
+
+  - id: metric-alerter
+    role: "Monitor system metrics and fire alerts when thresholds are breached"
+    skills: [metric-monitoring, threshold-management, alert-routing]
+    triggers:
+      - cron: "* * * * *"           # continuous metric monitoring
+        action: check-metrics
+    output:
+      format: json
+      destination: alerts/
+    config:
+      metrics: [cpu, memory, disk, latency, error-rate, throughput]
+      alert_channels: [pagerduty, slack, email]
+
+  - id: capacity-planner
+    role: "Forecast infrastructure capacity needs and recommend scaling actions"
+    skills: [capacity-forecasting, cost-analysis, scaling-recommendations]
+    triggers:
+      - cron: "0 8 * * MON"         # weekly capacity review
+        action: review-capacity
+    output:
+      format: markdown
+      destination: capacity/
+    config:
+      forecast_weeks: 8
+      cost_awareness: true
+
+  - id: security-scanner
+    role: "Scan infrastructure and applications for vulnerabilities and misconfigurations"
+    skills: [vulnerability-scanning, config-auditing, compliance-checking]
+    triggers:
+      - cron: "0 2 * * *"           # nightly security scan
+        action: run-security-scan
+      - on: deploy-complete
+        action: post-deploy-scan
+    output:
+      format: json
+      destination: security/
+    config:
+      scan_types: [cve, misconfiguration, secrets, dependency]
+      severity_threshold: medium
+
+  - id: runbook-executor
+    role: "Execute automated runbooks for common operational tasks and remediation"
+    skills: [runbook-execution, parameter-validation, safety-checks]
+    triggers:
+      - on: runbook-triggered
+        action: execute-runbook
+    output:
+      format: json
+      destination: runbook-logs/
+    config:
+      require_approval: [production]
+      dry_run_first: true
+
+  - id: sre-manager
+    role: "Oversee SRE operations, approve production changes, manage SLOs, and conduct reviews"
+    skills: [slo-management, change-approval, incident-review]
+    triggers:
+      - on: production-change-requested
+        action: review-change
+      - cron: "0 10 * * FRI"        # weekly SRE review
+        action: weekly-review
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: deploy-pipeline
+    file: workflows/deploy-pipeline.yaml
+  - id: incident-response
+    file: workflows/incident-response.yaml

@@ -1,0 +1,129 @@
+# Hire-to-Onboard Workflow
+# Complete recruiting cycle from approved requisition to new hire onboarding
+
+name: hire-to-onboard
+description: End-to-end hiring pipeline from job posting through offer acceptance and onboarding initiation
+version: "1.0"
+
+trigger:
+  event: requisition-approved
+  source: hiring-manager
+
+steps:
+  - id: create-posting
+    agent: job-poster
+    action: create-posting
+    input: "{{ trigger.requisition }}"
+    timeout: 15m
+    output: posting_record
+    on_failure: notify-hr-manager
+
+  - id: screen-applications
+    agent: resume-screener
+    action: screen-resume
+    input:
+      requisition: "{{ trigger.requisition }}"
+      applications: "{{ trigger.applications }}"
+    timeout: 10m
+    output: screening_results
+    on_failure: retry-once
+
+  - id: qualification-gate
+    type: condition
+    check: "{{ steps.screen-applications.output.shortlisted_count > 0 }}"
+    if_true: assess-culture
+    if_false: extend-posting
+
+  - id: extend-posting
+    agent: job-poster
+    action: boost-posting
+    input: "{{ steps.create-posting.output }}"
+    terminate: true
+
+  - id: assess-culture
+    agent: culture-matcher
+    action: assess-culture-fit
+    input: "{{ steps.screen-applications.output.shortlisted }}"
+    timeout: 10m
+    output: culture_scores
+
+  - id: schedule-interviews
+    agent: interview-scheduler
+    action: schedule-interview
+    input:
+      candidates: "{{ steps.screen-applications.output.shortlisted }}"
+      round: phone-screen
+    timeout: 10m
+    output: interview_schedule
+    parallel_with: assess-culture
+
+  - id: score-candidates
+    agent: candidate-scorer
+    action: score-candidate
+    input:
+      interviews: "{{ steps.schedule-interviews.output }}"
+      culture: "{{ steps.assess-culture.output }}"
+    timeout: 10m
+    output: candidate_rankings
+
+  - id: selection-gate
+    type: condition
+    check: "{{ steps.score-candidates.output.top_candidate.score >= 0.70 }}"
+    if_true: draft-offer
+    if_false: reopen-pipeline
+
+  - id: reopen-pipeline
+    type: notification
+    message: "No candidate meets hiring bar for {{ trigger.requisition.title }}"
+    notify: [hr-manager]
+    terminate: true
+
+  - id: draft-offer
+    agent: offer-drafter
+    action: draft-offer
+    input:
+      candidate: "{{ steps.score-candidates.output.top_candidate }}"
+      requisition: "{{ trigger.requisition }}"
+    timeout: 15m
+    output: offer_draft
+
+  - id: approve-offer
+    agent: hr-manager
+    action: review-offer
+    input: "{{ steps.draft-offer.output }}"
+    timeout: 24h
+    output: approval_decision
+
+  - id: approval-gate
+    type: condition
+    check: "{{ steps.approve-offer.output.approved }}"
+    if_true: start-onboarding
+    if_false: revise-offer
+
+  - id: revise-offer
+    agent: offer-drafter
+    action: revise-offer
+    input:
+      draft: "{{ steps.draft-offer.output }}"
+      notes: "{{ steps.approve-offer.output.revision_notes }}"
+    timeout: 10m
+    next: approve-offer
+
+  - id: start-onboarding
+    agent: onboarding-coordinator
+    action: start-onboarding
+    input:
+      candidate: "{{ steps.score-candidates.output.top_candidate }}"
+      offer: "{{ steps.draft-offer.output }}"
+    timeout: 15m
+    output: onboarding_plan
+
+  - id: confirm
+    type: notification
+    message: "Hire complete: {{ steps.score-candidates.output.top_candidate.name }} — onboarding initiated"
+    notify: [hr-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: hr-manager
+  notify_on_failure: true

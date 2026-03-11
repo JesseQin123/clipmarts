@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "quickbooks": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-quickbooks"],
+      "env": {
+        "QUICKBOOKS_CLIENT_ID": "${QUICKBOOKS_CLIENT_ID}",
+        "QUICKBOOKS_CLIENT_SECRET": "${QUICKBOOKS_CLIENT_SECRET}"
+      },
+      "description": "Create invoices, track expenses, pull reports, and manage accounts in QuickBooks Online"
+    },
+    "plaid": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-plaid"],
+      "env": {
+        "PLAID_CLIENT_ID": "${PLAID_CLIENT_ID}",
+        "PLAID_SECRET": "${PLAID_SECRET}"
+      },
+      "description": "Connect bank accounts, pull transaction data, and check balances via Plaid"
+    },
+    "google-sheets": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-google-sheets"],
+      "env": {
+        "GOOGLE_SHEETS_CREDENTIALS_PATH": "${GOOGLE_SHEETS_CREDENTIALS_PATH}"
+      },
+      "description": "Read and write spreadsheet data for financial models and reporting"
+    }
+  }
+}

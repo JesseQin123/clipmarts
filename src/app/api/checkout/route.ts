@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getProductBySlug } from "@/lib/products";
 import { getStripe } from "@/lib/stripe";
+import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
 	const body = (await request.json()) as { slug?: string };
@@ -27,12 +28,22 @@ export async function POST(request: Request) {
 
 	const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://clipmarts.com";
 
+	// Pre-fill email if user is authenticated
+	const supabase = await createClient();
+	const {
+		data: { user },
+	} = await supabase.auth.getUser();
+
 	const session = await getStripe().checkout.sessions.create({
 		mode: "payment",
 		line_items: [{ price: product.stripePriceId, quantity: 1 }],
 		success_url: `${baseUrl}/product/${slug}/success?session_id={CHECKOUT_SESSION_ID}`,
 		cancel_url: `${baseUrl}/product/${slug}`,
-		metadata: { productSlug: slug },
+		metadata: {
+			productSlug: slug,
+			...(user?.id && { userId: user.id }),
+		},
+		...(user?.email && { customer_email: user.email }),
 	});
 
 	return NextResponse.json({ url: session.url });

@@ -1,0 +1,165 @@
+# Deploy Pipeline Workflow
+# Multi-stage deployment from staging through canary to production
+
+name: deploy-pipeline
+description: Automated deployment pipeline with staging validation, canary analysis, security scan, and production rollout
+version: "1.0"
+
+trigger:
+  event: deploy-requested
+  source: ci-cd
+
+steps:
+  - id: pre-deploy-scan
+    agent: security-scanner
+    action: pre-deploy-scan
+    input:
+      artifact: "{{ trigger.artifact }}"
+      version: "{{ trigger.version }}"
+    timeout: 15m
+    output: security_results
+    on_failure: block-deploy
+
+  - id: security-gate
+    type: condition
+    check: "{{ steps.pre-deploy-scan.output.critical_count == 0 }}"
+    if_true: deploy-staging
+    if_false: block-on-vulnerabilities
+
+  - id: block-on-vulnerabilities
+    type: notification
+    message: "Deploy blocked: {{ steps.pre-deploy-scan.output.critical_count }} critical vulnerabilities in {{ trigger.version }}"
+    notify: [sre-manager]
+    terminate: true
+
+  - id: deploy-staging
+    agent: deploy-manager
+    action: deploy-to-environment
+    input:
+      artifact: "{{ trigger.artifact }}"
+      version: "{{ trigger.version }}"
+      environment: staging
+    timeout: 15m
+    output: staging_result
+
+  - id: staging-health-check
+    agent: metric-alerter
+    action: check-deploy-health
+    input:
+      environment: staging
+      baseline_minutes: 5
+    timeout: 10m
+    output: staging_health
+
+  - id: staging-gate
+    type: condition
+    check: "{{ steps.staging-health-check.output.healthy }}"
+    if_true: request-approval
+    if_false: rollback-staging
+
+  - id: rollback-staging
+    agent: deploy-manager
+    action: rollback
+    input:
+      environment: staging
+    timeout: 10m
+    output: rollback_result
+    terminate: true
+
+  - id: request-approval
+    agent: sre-manager
+    action: review-change
+    input:
+      version: "{{ trigger.version }}"
+      staging_health: "{{ steps.staging-health-check.output }}"
+      security: "{{ steps.pre-deploy-scan.output }}"
+    timeout: 4h
+    output: approval
+
+  - id: approval-gate
+    type: condition
+    check: "{{ steps.request-approval.output.approved }}"
+    if_true: deploy-canary
+    if_false: cancel-deploy
+
+  - id: cancel-deploy
+    type: notification
+    message: "Deploy rejected by SRE manager: {{ steps.request-approval.output.reason }}"
+    notify: [sre-manager]
+    terminate: true
+
+  - id: deploy-canary
+    agent: deploy-manager
+    action: deploy-to-environment
+    input:
+      artifact: "{{ trigger.artifact }}"
+      version: "{{ trigger.version }}"
+      environment: canary
+      percentage: 5
+    timeout: 15m
+    output: canary_result
+
+  - id: canary-bake
+    agent: metric-alerter
+    action: canary-analysis
+    input:
+      environment: canary
+      bake_time_minutes: 15
+    timeout: 20m
+    output: canary_health
+
+  - id: canary-gate
+    type: condition
+    check: "{{ steps.canary-bake.output.healthy }}"
+    if_true: deploy-production
+    if_false: rollback-canary
+
+  - id: rollback-canary
+    agent: deploy-manager
+    action: rollback
+    input:
+      environment: canary
+    timeout: 10m
+    output: canary_rollback
+    terminate: true
+
+  - id: deploy-production
+    agent: deploy-manager
+    action: deploy-to-environment
+    input:
+      artifact: "{{ trigger.artifact }}"
+      version: "{{ trigger.version }}"
+      environment: production
+      strategy: rolling
+    timeout: 30m
+    output: production_result
+
+  - id: post-deploy-scan
+    agent: security-scanner
+    action: post-deploy-scan
+    input:
+      environment: production
+      version: "{{ trigger.version }}"
+    timeout: 15m
+    output: post_deploy_security
+
+  - id: log-analysis
+    agent: log-analyzer
+    action: post-deploy-check
+    input:
+      environment: production
+      lookback_minutes: 15
+    timeout: 10m
+    output: log_check
+    parallel_with: post-deploy-scan
+
+  - id: confirm
+    type: notification
+    message: "Deploy complete: {{ trigger.version }} to production — all checks passed"
+    notify: [sre-manager, deploy-manager]
+
+error_handling:
+  max_retries: 0
+  escalate_to: sre-manager
+  notify_on_failure: true
+  auto_rollback: true

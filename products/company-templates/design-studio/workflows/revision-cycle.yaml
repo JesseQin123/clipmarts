@@ -1,0 +1,96 @@
+# Revision Cycle Workflow
+# Process client feedback and iterate on deliverables
+
+name: revision-cycle
+description: Handle client revision requests, update assets and copy, and re-submit for approval
+version: "1.0"
+
+trigger:
+  event: revision-requested
+  source: feedback-collector
+
+steps:
+  - id: analyze-feedback
+    agent: feedback-collector
+    action: prioritize-revisions
+    input: "{{ trigger.feedback }}"
+    timeout: 5m
+    output: prioritized_revisions
+
+  - id: round-check
+    type: condition
+    check: "{{ steps.analyze-feedback.output.revision_round <= 3 }}"
+    if_true: apply-revisions
+    if_false: escalate
+
+  - id: escalate
+    agent: studio-manager
+    action: handle-revision-limit
+    input: "{{ steps.analyze-feedback.output }}"
+    timeout: 2h
+    output: escalation_result
+    terminate: true
+
+  - id: apply-revisions
+    agent: asset-generator
+    action: revise-assets
+    input:
+      assets: "{{ trigger.feedback.deliverable }}"
+      revisions: "{{ steps.analyze-feedback.output.asset_revisions }}"
+    timeout: 20m
+    output: revised_assets
+
+  - id: revise-copy
+    agent: copy-writer
+    action: revise-copy
+    input:
+      copy: "{{ trigger.feedback.copy }}"
+      revisions: "{{ steps.analyze-feedback.output.copy_revisions }}"
+    timeout: 15m
+    output: revised_copy
+    parallel_with: apply-revisions
+    condition: "{{ steps.analyze-feedback.output.has_copy_revisions }}"
+
+  - id: quality-review
+    agent: studio-manager
+    action: review-deliverable
+    input:
+      assets: "{{ steps.apply-revisions.output }}"
+      copy: "{{ steps.revise-copy.output }}"
+    timeout: 4h
+    output: quality_decision
+
+  - id: quality-gate
+    type: condition
+    check: "{{ steps.quality-review.output.approved }}"
+    if_true: re-share
+    if_false: internal-revision
+
+  - id: internal-revision
+    agent: asset-generator
+    action: revise-assets
+    input:
+      assets: "{{ steps.apply-revisions.output }}"
+      notes: "{{ steps.quality-review.output.notes }}"
+    timeout: 15m
+    next: quality-review
+
+  - id: re-share
+    agent: feedback-collector
+    action: collect-feedback
+    input:
+      assets: "{{ steps.apply-revisions.output }}"
+      copy: "{{ steps.revise-copy.output }}"
+      round: "{{ steps.analyze-feedback.output.revision_round }}"
+    timeout: 48h
+    output: new_feedback
+
+  - id: confirm
+    type: notification
+    message: "Revision round {{ steps.analyze-feedback.output.revision_round }} complete for {{ trigger.feedback.project_name }}"
+    notify: [studio-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: studio-manager
+  notify_on_failure: true

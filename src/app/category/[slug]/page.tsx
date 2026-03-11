@@ -67,11 +67,25 @@ export default async function CategoryPage({
 				{products.length} {products.length === 1 ? "product" : "products"}
 			</Badge>
 
-			<div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-				{products.map((product) => (
-					<ProductCard key={product.slug} product={product} />
-				))}
-			</div>
+			{products.length === 0 ? (
+				<div className="mt-10 rounded-xl border border-white/10 bg-card p-12 text-center">
+					<p className="text-lg font-medium text-muted-foreground">
+						No products in this category yet.
+					</p>
+					<a
+						href="/browse"
+						className="mt-3 inline-block text-sm text-emerald-400 underline underline-offset-4 hover:text-emerald-300"
+					>
+						Browse all products
+					</a>
+				</div>
+			) : (
+				<div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+					{products.map((product) => (
+						<ProductCard key={product.slug} product={product} />
+					))}
+				</div>
+			)}
 		</Container>
 	);
 }

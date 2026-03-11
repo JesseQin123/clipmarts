@@ -1,0 +1,137 @@
+# Healthcare Clinic Ops — Paperclip Company Template
+# 9 agents running HIPAA-aware clinic operations
+# ClipMarts.com
+
+name: healthcare-clinic-ops
+version: "1.0"
+description: HIPAA-aware clinic operations with scheduling, intake, charting, billing, referrals, prescriptions, and compliance
+
+settings:
+  timezone: America/New_York
+  approval_required: true          # clinical actions require provider sign-off
+  output_dir: ./output
+  log_level: info
+  hipaa_mode: true                 # all data encrypted, audit-logged, minimum necessary
+  phi_encryption: AES-256
+
+agents:
+  - id: appointment-scheduler
+    role: "Manage patient appointments, waitlists, and provider calendars"
+    skills: [scheduling, availability-matching, reminder-sending]
+    triggers:
+      - on: appointment-requested
+        action: schedule-appointment
+      - cron: "0 7 * * 1-5"         # daily schedule prep at 7am
+        action: prepare-daily-schedule
+    output:
+      format: json
+      destination: appointments/
+    reports_to: clinic-manager
+
+  - id: patient-intake
+    role: "Collect and process patient intake forms, insurance, and consent documents"
+    skills: [form-processing, insurance-verification, consent-management]
+    triggers:
+      - on: patient-checked-in
+        action: process-intake
+    output:
+      format: json
+      destination: intake/
+    config:
+      required_forms: [demographics, insurance, consent, medical-history]
+
+  - id: chart-summarizer
+    role: "Summarize patient charts, visit notes, and medical history for provider review"
+    skills: [chart-review, clinical-summarization, history-compilation]
+    upstream: [patient-intake]
+    triggers:
+      - on: intake-complete
+        action: summarize-chart
+    output:
+      format: markdown
+      destination: charts/
+    config:
+      summary_sections: [chief-complaint, history, medications, allergies, recent-labs]
+
+  - id: billing-coder
+    role: "Assign diagnostic and procedure codes and generate billing claims"
+    skills: [icd-coding, cpt-coding, claim-generation]
+    triggers:
+      - on: visit-complete
+        action: code-visit
+    output:
+      format: json
+      destination: billing/
+    config:
+      code_systems: [ICD-10, CPT, HCPCS]
+
+  - id: referral-coordinator
+    role: "Process specialist referrals, obtain authorizations, and track referral status"
+    skills: [referral-processing, authorization-management, provider-matching]
+    triggers:
+      - on: referral-ordered
+        action: process-referral
+    output:
+      format: json
+      destination: referrals/
+
+  - id: prescription-tracker
+    role: "Track prescriptions, refill requests, and medication interactions"
+    skills: [prescription-management, interaction-checking, refill-processing]
+    triggers:
+      - on: prescription-ordered
+        action: process-prescription
+      - on: refill-requested
+        action: process-refill
+    output:
+      format: json
+      destination: prescriptions/
+    config:
+      interaction_check: true
+      formulary_check: true
+
+  - id: compliance-auditor
+    role: "Monitor HIPAA compliance, audit access logs, and ensure regulatory adherence"
+    skills: [hipaa-auditing, access-monitoring, incident-reporting]
+    triggers:
+      - cron: "0 6 * * MON"         # weekly compliance sweep
+        action: run-compliance-audit
+    output:
+      format: markdown
+      destination: compliance/
+    config:
+      audit_areas: [access-logs, phi-handling, consent-records, training-status]
+
+  - id: patient-communicator
+    role: "Send appointment reminders, follow-up instructions, and patient education materials"
+    skills: [patient-messaging, reminder-scheduling, education-delivery]
+    triggers:
+      - on: appointment-scheduled
+        action: send-reminder
+      - on: visit-complete
+        action: send-follow-up
+    output:
+      format: markdown
+      destination: communications/
+    config:
+      channels: [sms, email, patient-portal]
+      reminder_hours: [48, 24, 2]
+
+  - id: clinic-manager
+    role: "Oversee clinic operations, approve clinical workflows, and manage capacity"
+    skills: [operations-management, capacity-planning, quality-review]
+    triggers:
+      - cron: "0 8 * * MON"         # weekly ops review
+        action: review-operations
+      - on: escalation
+        action: handle-escalation
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: patient-visit
+    file: workflows/patient-visit.yaml
+  - id: compliance-review
+    file: workflows/compliance-review.yaml

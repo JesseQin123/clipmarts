@@ -1,0 +1,59 @@
+# Weekly Pipeline Review Workflow
+# Automated pipeline analysis and reporting every Friday
+
+name: weekly-pipeline-review
+description: Generate comprehensive pipeline analytics, flag at-risk deals, and sync all data to CRM
+version: "1.0"
+
+trigger:
+  event: cron
+  schedule: "0 8 * * FRI"
+
+steps:
+  - id: sync-latest-data
+    agent: crm-syncer
+    action: sync-to-crm
+    input:
+      mode: pull-latest
+    timeout: 10m
+    output: sync_result
+
+  - id: generate-report
+    agent: pipeline-reporter
+    action: generate-pipeline-report
+    input:
+      lookback_days: 7
+      include_forecasts: true
+    timeout: 15m
+    output: weekly_report
+
+  - id: identify-at-risk
+    agent: deal-tracker
+    action: flag-stalled-deals
+    input:
+      stall_threshold_days: 7
+    timeout: 5m
+    output: at_risk_deals
+    parallel_with: generate-report
+
+  - id: manager-review
+    agent: sales-manager
+    action: review-pipeline
+    input:
+      report: "{{ steps.generate-report.output }}"
+      at_risk: "{{ steps.identify-at-risk.output }}"
+    timeout: 30m
+    output: review_notes
+
+  - id: distribute-report
+    type: notification
+    message: "Weekly pipeline review ready: {{ steps.generate-report.output.report_url }}"
+    notify: [sales-manager, deal-tracker]
+    attachments:
+      - "{{ steps.generate-report.output }}"
+      - "{{ steps.manager-review.output }}"
+
+error_handling:
+  max_retries: 1
+  escalate_to: sales-manager
+  notify_on_failure: true

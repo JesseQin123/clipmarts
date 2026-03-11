@@ -1,0 +1,95 @@
+# Design Studio — Paperclip Company Template
+# 6 agents running creative design automation
+# ClipMarts.com
+
+name: design-studio
+version: "1.0"
+description: Creative design automation with brief interpretation, moodboards, asset generation, copywriting, feedback, and revision management
+
+settings:
+  timezone: America/Los_Angeles
+  approval_required: true          # deliverables require studio-manager sign-off
+  output_dir: ./output
+  log_level: info
+
+agents:
+  - id: brief-interpreter
+    role: "Parse creative briefs into structured design requirements and constraints"
+    skills: [brief-analysis, requirement-extraction, scope-definition]
+    triggers:
+      - on: brief-submitted
+        action: interpret-brief
+    output:
+      format: json
+      destination: briefs/interpreted/
+    reports_to: studio-manager
+
+  - id: moodboard-creator
+    role: "Curate visual moodboards with color palettes, typography, and style references"
+    skills: [visual-research, palette-generation, style-curation]
+    upstream: [brief-interpreter]
+    triggers:
+      - on: brief-interpreted
+        action: create-moodboard
+    output:
+      format: markdown
+      destination: moodboards/
+    config:
+      reference_sources: [dribbble, behance, pinterest, brand-archive]
+
+  - id: asset-generator
+    role: "Generate design assets including graphics, layouts, and visual compositions"
+    skills: [image-prompting, layout-design, format-adaptation]
+    upstream: [moodboard-creator]
+    triggers:
+      - on: moodboard-approved
+        action: generate-assets
+    output:
+      format: yaml
+      destination: assets/
+    config:
+      output_formats: [png, svg, pdf, figma]
+      resolutions: [web-1x, web-2x, print-300dpi]
+
+  - id: copy-writer
+    role: "Write marketing copy, taglines, and text content for design deliverables"
+    skills: [copywriting, brand-voice, headline-writing]
+    upstream: [brief-interpreter]
+    triggers:
+      - on: brief-interpreted
+        action: write-copy
+    output:
+      format: markdown
+      destination: copy/
+
+  - id: feedback-collector
+    role: "Collect stakeholder feedback, organize revision requests, and track approval status"
+    skills: [feedback-management, revision-tracking, stakeholder-communication]
+    upstream: [asset-generator, copy-writer]
+    triggers:
+      - on: deliverable-shared
+        action: collect-feedback
+    output:
+      format: json
+      destination: feedback/
+    config:
+      max_revision_rounds: 3
+
+  - id: studio-manager
+    role: "Oversee creative pipeline, approve deliverables, and manage project timelines"
+    skills: [project-management, creative-direction, quality-assurance]
+    triggers:
+      - on: deliverable-ready
+        action: review-deliverable
+      - cron: "0 9 * * MON"         # weekly project review
+        action: review-pipeline
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: brief-to-delivery
+    file: workflows/brief-to-delivery.yaml
+  - id: revision-cycle
+    file: workflows/revision-cycle.yaml

@@ -1,0 +1,121 @@
+# HR Recruiting Engine — Paperclip Company Template
+# 8 agents running end-to-end recruiting and onboarding
+# ClipMarts.com
+
+name: hr-recruiting-engine
+version: "1.0"
+description: End-to-end recruiting pipeline with job posting, resume screening, interview scheduling, candidate scoring, offer drafting, and onboarding
+
+settings:
+  timezone: America/Los_Angeles
+  approval_required: true          # offers require hr-manager sign-off
+  output_dir: ./output
+  log_level: info
+  eeoc_compliant: true             # all processes must be bias-aware
+
+agents:
+  - id: job-poster
+    role: "Create and distribute job postings across multiple platforms"
+    skills: [job-description-writing, platform-distribution, seo-optimization]
+    triggers:
+      - on: requisition-approved
+        action: create-posting
+    output:
+      format: markdown
+      destination: postings/
+    reports_to: hr-manager
+
+  - id: resume-screener
+    role: "Screen incoming resumes against job requirements and rank candidates"
+    skills: [resume-parsing, requirement-matching, bias-detection]
+    triggers:
+      - on: application-received
+        action: screen-resume
+    output:
+      format: json
+      destination: screening/
+    config:
+      min_match_score: 0.6
+      bias_check: true
+
+  - id: interview-scheduler
+    role: "Coordinate interview schedules between candidates and hiring panels"
+    skills: [calendar-management, availability-matching, communication]
+    upstream: [resume-screener]
+    triggers:
+      - on: candidate-shortlisted
+        action: schedule-interview
+    output:
+      format: json
+      destination: interviews/
+    config:
+      interview_rounds: [phone-screen, technical, culture-fit, final]
+      buffer_minutes: 15
+
+  - id: candidate-scorer
+    role: "Aggregate interview feedback and produce composite candidate scores"
+    skills: [feedback-aggregation, rubric-scoring, comparative-analysis]
+    upstream: [interview-scheduler]
+    triggers:
+      - on: interview-complete
+        action: score-candidate
+    output:
+      format: json
+      destination: scores/
+
+  - id: offer-drafter
+    role: "Draft offer letters with compensation details and terms"
+    skills: [offer-composition, compensation-benchmarking, template-management]
+    upstream: [candidate-scorer]
+    triggers:
+      - on: candidate-selected
+        action: draft-offer
+    output:
+      format: markdown
+      destination: offers/
+    config:
+      require_approval: true
+
+  - id: onboarding-coordinator
+    role: "Manage new hire onboarding from offer acceptance through first 90 days"
+    skills: [checklist-management, system-provisioning, orientation-scheduling]
+    upstream: [offer-drafter]
+    triggers:
+      - on: offer-accepted
+        action: start-onboarding
+    output:
+      format: markdown
+      destination: onboarding/
+    config:
+      onboarding_days: 90
+      checkpoints: [day-1, day-7, day-30, day-60, day-90]
+
+  - id: culture-matcher
+    role: "Evaluate candidate culture fit based on values alignment and team dynamics"
+    skills: [values-assessment, team-compatibility, sentiment-analysis]
+    upstream: [resume-screener]
+    triggers:
+      - on: candidate-shortlisted
+        action: assess-culture-fit
+    output:
+      format: json
+      destination: culture-assessments/
+
+  - id: hr-manager
+    role: "Oversee the recruiting pipeline, approve offers, and ensure compliance"
+    skills: [pipeline-oversight, offer-approval, compliance-monitoring]
+    triggers:
+      - on: offer-drafted
+        action: review-offer
+      - cron: "0 9 * * MON"         # weekly pipeline review
+        action: review-pipeline
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: hire-to-onboard
+    file: workflows/hire-to-onboard.yaml
+  - id: candidate-pipeline
+    file: workflows/candidate-pipeline.yaml

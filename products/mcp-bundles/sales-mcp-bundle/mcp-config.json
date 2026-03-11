@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "hubspot": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-hubspot"],
+      "env": {
+        "HUBSPOT_API_KEY": "${HUBSPOT_API_KEY}"
+      },
+      "description": "Manage contacts, companies, deals, and pipelines via the HubSpot CRM API"
+    },
+    "calendly": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-calendly"],
+      "env": {
+        "CALENDLY_TOKEN": "${CALENDLY_TOKEN}"
+      },
+      "description": "Schedule meetings, check availability, and manage event types on Calendly"
+    },
+    "email-outreach": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-email-outreach"],
+      "env": {
+        "SENDGRID_API_KEY": "${SENDGRID_API_KEY}"
+      },
+      "description": "Send, schedule, and track outreach emails via SendGrid"
+    }
+  }
+}

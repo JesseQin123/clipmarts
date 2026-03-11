@@ -1,15 +1,44 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
+import { LogIn, LogOut, Menu, User } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Button } from "@/components/ui/button";
+import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 function Header() {
+	const router = useRouter();
 	const [mobileOpen, setMobileOpen] = useState(false);
+	const [user, setUser] = useState<SupabaseUser | null>(null);
+
+	useEffect(() => {
+		const supabase = createClient();
+		if (!supabase) return;
+
+		supabase.auth.getUser().then(({ data }) => {
+			setUser(data.user);
+		});
+
+		const {
+			data: { subscription },
+		} = supabase.auth.onAuthStateChange((_event, session) => {
+			setUser(session?.user ?? null);
+		});
+
+		return () => subscription.unsubscribe();
+	}, []);
+
+	async function handleSignOut() {
+		const supabase = createClient();
+		if (!supabase) return;
+		await supabase.auth.signOut();
+		router.refresh();
+	}
 
 	return (
 		<>
@@ -41,6 +70,35 @@ function Header() {
 						>
 							About
 						</Link>
+
+						{user ? (
+							<div className="flex items-center gap-3">
+								<span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+									<User className="size-3.5" />
+									{user.email?.split("@")[0]}
+								</span>
+								<Button
+									variant="ghost"
+									size="sm"
+									onClick={handleSignOut}
+									className="gap-1.5 text-muted-foreground hover:text-foreground"
+								>
+									<LogOut className="size-3.5" />
+									Sign out
+								</Button>
+							</div>
+						) : (
+							<Link href="/auth/sign-in">
+								<Button
+									variant="ghost"
+									size="sm"
+									className="gap-1.5 text-muted-foreground hover:text-foreground"
+								>
+									<LogIn className="size-3.5" />
+									Sign in
+								</Button>
+							</Link>
+						)}
 					</nav>
 
 					<Button

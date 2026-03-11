@@ -1,0 +1,136 @@
+# Incident Response Workflow
+# Structured incident response from alert to postmortem
+
+name: incident-response
+description: Coordinated incident response with triage, investigation, remediation, and postmortem
+version: "1.0"
+
+trigger:
+  event: alert-fired
+  source: metric-alerter
+
+steps:
+  - id: triage-incident
+    agent: incident-responder
+    action: triage-incident
+    input:
+      alert: "{{ trigger.alert }}"
+      metrics: "{{ trigger.metrics }}"
+    timeout: 5m
+    output: triage_result
+    on_failure: escalate-immediately
+
+  - id: severity-gate
+    type: condition
+    check: "{{ steps.triage-incident.output.severity in ['SEV1', 'SEV2'] }}"
+    if_true: full-investigation
+    if_false: standard-investigation
+
+  - id: standard-investigation
+    agent: log-analyzer
+    action: analyze-logs
+    input:
+      service: "{{ steps.triage-incident.output.affected_service }}"
+      time_range: "{{ steps.triage-incident.output.alert_window }}"
+    timeout: 15m
+    output: log_findings
+    next: determine-remediation
+
+  - id: full-investigation
+    agent: log-analyzer
+    action: deep-analysis
+    input:
+      service: "{{ steps.triage-incident.output.affected_service }}"
+      time_range: "{{ steps.triage-incident.output.alert_window }}"
+      correlate_services: true
+    timeout: 15m
+    output: log_findings
+
+  - id: notify-stakeholders
+    agent: incident-responder
+    action: send-status-update
+    input:
+      severity: "{{ steps.triage-incident.output.severity }}"
+      status: investigating
+      summary: "{{ steps.triage-incident.output.summary }}"
+    timeout: 2m
+    output: notification_record
+    parallel_with: full-investigation
+
+  - id: determine-remediation
+    agent: incident-responder
+    action: recommend-remediation
+    input:
+      triage: "{{ steps.triage-incident.output }}"
+      logs: "{{ steps.full-investigation.output || steps.standard-investigation.output }}"
+    timeout: 5m
+    output: remediation_plan
+
+  - id: auto-remediation-gate
+    type: condition
+    check: "{{ steps.determine-remediation.output.has_runbook }}"
+    if_true: execute-runbook
+    if_false: manual-remediation
+
+  - id: execute-runbook
+    agent: runbook-executor
+    action: execute-runbook
+    input:
+      runbook: "{{ steps.determine-remediation.output.runbook }}"
+      parameters: "{{ steps.determine-remediation.output.parameters }}"
+    timeout: 30m
+    output: runbook_result
+    next: verify-resolution
+
+  - id: manual-remediation
+    type: notification
+    message: "Manual intervention required: {{ steps.determine-remediation.output.instructions }}"
+    notify: [sre-manager]
+    next: verify-resolution
+
+  - id: verify-resolution
+    agent: metric-alerter
+    action: verify-recovery
+    input:
+      service: "{{ steps.triage-incident.output.affected_service }}"
+      check_duration_minutes: 10
+    timeout: 15m
+    output: resolution_check
+
+  - id: resolution-gate
+    type: condition
+    check: "{{ steps.resolution-check.output.recovered }}"
+    if_true: close-incident
+    if_false: escalate-to-sre
+
+  - id: escalate-to-sre
+    agent: sre-manager
+    action: handle-escalation
+    input:
+      incident: "{{ steps.triage-incident.output }}"
+      remediation_attempted: "{{ steps.determine-remediation.output }}"
+    timeout: 2h
+    output: escalation_result
+
+  - id: close-incident
+    agent: incident-responder
+    action: close-and-postmortem
+    input:
+      triage: "{{ steps.triage-incident.output }}"
+      investigation: "{{ steps.full-investigation.output || steps.standard-investigation.output }}"
+      remediation: "{{ steps.determine-remediation.output }}"
+      resolution: "{{ steps.resolution-check.output }}"
+    timeout: 30m
+    output: postmortem
+
+  - id: confirm
+    type: notification
+    message: "Incident resolved: {{ steps.triage-incident.output.incident_id }} — {{ steps.triage-incident.output.severity }}"
+    notify: [sre-manager, incident-responder]
+    attachments:
+      - "{{ steps.close-incident.output }}"
+
+error_handling:
+  max_retries: 0
+  escalate_to: sre-manager
+  notify_on_failure: true

@@ -1,0 +1,106 @@
+# Invoice Cycle Workflow
+# Process incoming invoices from receipt through payment
+
+name: invoice-cycle
+description: End-to-end invoice processing from receipt through validation, approval, payment scheduling, and reconciliation
+version: "1.0"
+
+trigger:
+  event: invoice-received
+  source: vendor
+
+steps:
+  - id: parse-invoice
+    agent: invoice-processor
+    action: process-invoice
+    input: "{{ trigger.invoice }}"
+    timeout: 10m
+    output: parsed_invoice
+    on_failure: notify-finance-manager
+
+  - id: categorize-expense
+    agent: expense-categorizer
+    action: categorize-expense
+    input:
+      amount: "{{ steps.parse-invoice.output.amount }}"
+      vendor: "{{ steps.parse-invoice.output.vendor }}"
+      description: "{{ steps.parse-invoice.output.line_items }}"
+    timeout: 5m
+    output: categorized
+
+  - id: check-budget
+    agent: budget-tracker
+    action: check-availability
+    input:
+      category: "{{ steps.categorize-expense.output.category }}"
+      department: "{{ steps.categorize-expense.output.department }}"
+      amount: "{{ steps.parse-invoice.output.amount }}"
+    timeout: 5m
+    output: budget_check
+    parallel_with: categorize-expense
+
+  - id: approval-routing
+    agent: invoice-processor
+    action: route-for-approval
+    input:
+      invoice: "{{ steps.parse-invoice.output }}"
+      budget_status: "{{ steps.check-budget.output }}"
+    timeout: 5m
+    output: routing_decision
+
+  - id: amount-gate
+    type: condition
+    check: "{{ steps.routing_decision.output.auto_approved }}"
+    if_true: schedule-payment
+    if_false: manager-approval
+
+  - id: manager-approval
+    agent: finance-manager
+    action: review-and-approve
+    input:
+      invoice: "{{ steps.parse-invoice.output }}"
+      category: "{{ steps.categorize-expense.output }}"
+      budget: "{{ steps.check-budget.output }}"
+    timeout: 24h
+    output: approval
+
+  - id: approval-gate
+    type: condition
+    check: "{{ steps.manager-approval.output.approved }}"
+    if_true: schedule-payment
+    if_false: reject-invoice
+
+  - id: reject-invoice
+    type: notification
+    message: "Invoice rejected: {{ steps.parse-invoice.output.vendor }} — {{ steps.manager-approval.output.reason }}"
+    notify: [finance-manager]
+    terminate: true
+
+  - id: schedule-payment
+    type: action
+    action: schedule-payment
+    input:
+      invoice: "{{ steps.parse-invoice.output }}"
+      pay_date: "{{ steps.parse-invoice.output.due_date }}"
+    output: payment_record
+
+  - id: log-event
+    agent: audit-trail-logger
+    action: log-event
+    input:
+      type: invoice-processed
+      invoice: "{{ steps.parse-invoice.output }}"
+      approval: "{{ steps.manager-approval.output || 'auto-approved' }}"
+      payment: "{{ steps.schedule-payment.output }}"
+    timeout: 5m
+    output: audit_record
+
+  - id: confirm
+    type: notification
+    message: "Invoice processed: {{ steps.parse-invoice.output.vendor }} — ${{ steps.parse-invoice.output.amount }} scheduled for {{ steps.schedule-payment.output.pay_date }}"
+    notify: [finance-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: finance-manager
+  notify_on_failure: true

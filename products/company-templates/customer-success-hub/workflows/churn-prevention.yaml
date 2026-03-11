@@ -1,0 +1,89 @@
+# Churn Prevention Workflow
+# Proactive intervention pipeline for at-risk customers
+
+name: churn-prevention
+description: Detect churn risk, plan intervention, and execute proactive outreach to retain at-risk customers
+version: "1.0"
+
+trigger:
+  event: health-scores-updated
+  source: health-scorer
+
+steps:
+  - id: predict-churn
+    agent: churn-predictor
+    action: predict-churn
+    input: "{{ trigger.health_scores }}"
+    timeout: 10m
+    output: churn_predictions
+
+  - id: risk-gate
+    type: condition
+    check: "{{ steps.predict-churn.output.has_high_risk }}"
+    if_true: analyze-tickets
+    if_false: log-results
+
+  - id: log-results
+    type: action
+    action: log-predictions
+    input: "{{ steps.predict-churn.output }}"
+    terminate: true
+
+  - id: analyze-tickets
+    agent: ticket-analyzer
+    action: analyze-account-tickets
+    input:
+      accounts: "{{ steps.predict-churn.output.high_risk_accounts }}"
+    timeout: 10m
+    output: ticket_context
+
+  - id: collect-feedback
+    agent: feedback-collector
+    action: get-account-feedback
+    input:
+      accounts: "{{ steps.predict-churn.output.high_risk_accounts }}"
+    timeout: 5m
+    output: feedback_context
+    parallel_with: analyze-tickets
+
+  - id: plan-intervention
+    agent: outreach-planner
+    action: plan-intervention
+    input:
+      at_risk: "{{ steps.predict-churn.output.high_risk_accounts }}"
+      tickets: "{{ steps.analyze-tickets.output }}"
+      feedback: "{{ steps.collect-feedback.output }}"
+    timeout: 15m
+    output: intervention_plan
+
+  - id: approve-intervention
+    agent: cs-manager
+    action: approve-outreach
+    input: "{{ steps.plan-intervention.output }}"
+    timeout: 4h
+    output: approval
+
+  - id: approval-gate
+    type: condition
+    check: "{{ steps.approve-intervention.output.approved }}"
+    if_true: execute
+    if_false: revise-plan
+
+  - id: revise-plan
+    agent: outreach-planner
+    action: revise-plan
+    input:
+      plan: "{{ steps.plan-intervention.output }}"
+      notes: "{{ steps.approve-intervention.output.notes }}"
+    timeout: 10m
+    next: approve-intervention
+
+  - id: execute
+    type: notification
+    message: "Churn intervention approved for {{ steps.predict-churn.output.high_risk_count }} accounts"
+    notify: [cs-manager, outreach-planner]
+
+error_handling:
+  max_retries: 1
+  escalate_to: cs-manager
+  notify_on_failure: true

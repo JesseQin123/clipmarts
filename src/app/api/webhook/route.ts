@@ -1,8 +1,16 @@
+import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { getDownloadUrl } from "@/lib/downloads";
 import { addToAudience, sendPurchaseEmail } from "@/lib/email";
 import { getProductBySlug } from "@/lib/products";
 import { getStripe } from "@/lib/stripe";
+
+function getSupabaseAdmin() {
+	return createClient(
+		process.env.NEXT_PUBLIC_SUPABASE_URL!,
+		process.env.SUPABASE_SERVICE_ROLE_KEY!,
+	);
+}
 
 export async function POST(request: Request) {
 	const body = await request.text();
@@ -31,6 +39,19 @@ export async function POST(request: Request) {
 		if (slug && email) {
 			const product = getProductBySlug(slug);
 			const downloadUrl = getDownloadUrl(slug);
+
+			// Record purchase in Supabase
+			const supabase = getSupabaseAdmin();
+			const userId = session.metadata?.userId;
+			await supabase.from("purchases").insert({
+				...(userId && { user_id: userId }),
+				email,
+				product_slug: slug,
+				stripe_session_id: session.id,
+				amount_cents: session.amount_total ?? 0,
+				currency: session.currency ?? "usd",
+				status: "completed",
+			});
 
 			try {
 				await sendPurchaseEmail({

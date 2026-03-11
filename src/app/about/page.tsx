@@ -1,4 +1,4 @@
-import { Check, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { Separator } from "@/components/ui/separator";
@@ -164,8 +164,9 @@ export default function AboutPage() {
 								key={item.question}
 								className="group border-b border-white/5"
 							>
-								<summary className="cursor-pointer py-4 text-base font-medium transition-colors hover:text-emerald-400">
+								<summary className="flex cursor-pointer list-none items-center justify-between py-4 text-base font-medium transition-colors hover:text-emerald-400 [&::-webkit-details-marker]:hidden">
 									{item.question}
+									<ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
 								</summary>
 								<p className="pb-4 leading-relaxed text-muted-foreground">
 									{item.answer}

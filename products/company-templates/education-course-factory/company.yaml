@@ -1,0 +1,99 @@
+# Education Course Factory — Paperclip Company Template
+# 6 agents running an automated course creation pipeline
+# ClipMarts.com
+
+name: education-course-factory
+version: "1.0"
+description: Course creation pipeline with curriculum design, lesson planning, quiz generation, content formatting, and student assessment
+
+settings:
+  timezone: America/New_York
+  approval_required: true          # courses require course-manager review
+  output_dir: ./output
+  log_level: info
+
+agents:
+  - id: curriculum-designer
+    role: "Design course curricula with learning objectives, modules, and prerequisite mappings"
+    skills: [learning-design, objective-writing, prerequisite-mapping]
+    triggers:
+      - on: course-requested
+        action: design-curriculum
+    output:
+      format: markdown
+      destination: curricula/
+    reports_to: course-manager
+
+  - id: lesson-planner
+    role: "Create detailed lesson plans with activities, resources, and timing for each module"
+    skills: [lesson-planning, activity-design, resource-curation]
+    upstream: [curriculum-designer]
+    triggers:
+      - on: curriculum-approved
+        action: plan-lessons
+    output:
+      format: markdown
+      destination: lessons/
+    config:
+      lesson_duration: 45
+      include_activities: true
+
+  - id: quiz-generator
+    role: "Generate assessments, quizzes, and practice exercises aligned to learning objectives"
+    skills: [question-generation, rubric-design, difficulty-calibration]
+    upstream: [lesson-planner]
+    triggers:
+      - on: lesson-complete
+        action: generate-quiz
+    output:
+      format: json
+      destination: assessments/
+    config:
+      question_types: [multiple-choice, short-answer, coding-exercise, essay]
+      difficulty_levels: [beginner, intermediate, advanced]
+
+  - id: content-formatter
+    role: "Format course content for LMS platforms with proper structure and media embeds"
+    skills: [lms-formatting, media-embedding, accessibility-compliance]
+    upstream: [lesson-planner, quiz-generator]
+    triggers:
+      - on: content-ready
+        action: format-for-lms
+    output:
+      format: markdown
+      destination: formatted/
+    config:
+      lms_platforms: [canvas, moodle, teachable]
+      accessibility: WCAG-2.1-AA
+
+  - id: student-assessor
+    role: "Evaluate student submissions, provide feedback, and track learning progress"
+    skills: [submission-grading, feedback-generation, progress-tracking]
+    triggers:
+      - on: submission-received
+        action: assess-submission
+    output:
+      format: json
+      destination: grades/
+    config:
+      auto_grade: [multiple-choice, fill-in-blank]
+      manual_review: [essay, project]
+
+  - id: course-manager
+    role: "Oversee course creation pipeline, review quality, and manage publishing schedule"
+    skills: [quality-review, pipeline-management, publishing-coordination]
+    triggers:
+      - on: course-ready-for-review
+        action: review-course
+      - cron: "0 9 * * MON"         # weekly pipeline check
+        action: review-pipeline
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: course-creation
+    file: workflows/course-creation.yaml
+  - id: assessment-cycle
+    file: workflows/assessment-cycle.yaml

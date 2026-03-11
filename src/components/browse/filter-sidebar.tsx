@@ -6,6 +6,7 @@ import type {
 	CategorySlug,
 	Difficulty,
 	FilterState,
+	Industry,
 	PriceRange,
 } from "@/types/product";
 
@@ -25,6 +26,24 @@ const priceOptions: FilterItem<PriceRange>[] = [
 	{ value: "under-20", label: "Under $20" },
 	{ value: "20-50", label: "$20 - $50" },
 	{ value: "50-plus", label: "$50+" },
+];
+
+const industryOptions: FilterItem<Industry | "all">[] = [
+	{ value: "all", label: "All" },
+	{ value: "marketing", label: "Marketing" },
+	{ value: "sales", label: "Sales" },
+	{ value: "engineering", label: "Engineering" },
+	{ value: "operations", label: "Operations" },
+	{ value: "finance", label: "Finance" },
+	{ value: "legal", label: "Legal" },
+	{ value: "hr", label: "HR" },
+	{ value: "healthcare", label: "Healthcare" },
+	{ value: "education", label: "Education" },
+	{ value: "creative", label: "Creative" },
+	{ value: "data-analytics", label: "Data & Analytics" },
+	{ value: "customer-success", label: "Customer Success" },
+	{ value: "real-estate", label: "Real Estate" },
+	{ value: "ecommerce", label: "E-commerce" },
 ];
 
 const difficultyOptions: FilterItem<Difficulty | "all">[] = [
@@ -84,6 +103,12 @@ function FilterSidebar({ filters, onFilterChange }: FilterSidebarProps) {
 				items={categoryItems}
 				activeValue={filters.category}
 				onSelect={(value) => onFilterChange({ category: value })}
+			/>
+			<FilterSection
+				label="Industry"
+				items={industryOptions}
+				activeValue={filters.industry}
+				onSelect={(value) => onFilterChange({ industry: value })}
 			/>
 			<FilterSection
 				label="Price"

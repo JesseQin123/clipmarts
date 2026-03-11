@@ -1,0 +1,109 @@
+# Brief-to-Delivery Workflow
+# End-to-end creative production from brief to approved deliverable
+
+name: brief-to-delivery
+description: Complete design pipeline from creative brief through moodboard, asset creation, copy, and final approval
+version: "1.0"
+
+trigger:
+  event: brief-submitted
+  source: client
+
+steps:
+  - id: interpret-brief
+    agent: brief-interpreter
+    action: interpret-brief
+    input: "{{ trigger.brief }}"
+    timeout: 15m
+    output: structured_brief
+    on_failure: notify-studio-manager
+
+  - id: create-moodboard
+    agent: moodboard-creator
+    action: create-moodboard
+    input: "{{ steps.interpret-brief.output }}"
+    timeout: 20m
+    output: moodboard
+
+  - id: write-copy
+    agent: copy-writer
+    action: write-copy
+    input: "{{ steps.interpret-brief.output }}"
+    timeout: 20m
+    output: copy_drafts
+    parallel_with: create-moodboard
+
+  - id: moodboard-approval
+    agent: studio-manager
+    action: review-moodboard
+    input: "{{ steps.create-moodboard.output }}"
+    timeout: 4h
+    output: moodboard_decision
+
+  - id: moodboard-gate
+    type: condition
+    check: "{{ steps.moodboard-approval.output.approved }}"
+    if_true: generate-assets
+    if_false: revise-moodboard
+
+  - id: revise-moodboard
+    agent: moodboard-creator
+    action: revise-moodboard
+    input:
+      moodboard: "{{ steps.create-moodboard.output }}"
+      notes: "{{ steps.moodboard-approval.output.notes }}"
+    timeout: 15m
+    next: moodboard-approval
+
+  - id: generate-assets
+    agent: asset-generator
+    action: generate-assets
+    input:
+      brief: "{{ steps.interpret-brief.output }}"
+      moodboard: "{{ steps.create-moodboard.output }}"
+      copy: "{{ steps.write-copy.output }}"
+    timeout: 30m
+    output: design_assets
+
+  - id: quality-review
+    agent: studio-manager
+    action: review-deliverable
+    input:
+      assets: "{{ steps.generate-assets.output }}"
+      copy: "{{ steps.write-copy.output }}"
+    timeout: 4h
+    output: quality_decision
+
+  - id: quality-gate
+    type: condition
+    check: "{{ steps.quality-review.output.approved }}"
+    if_true: share-for-feedback
+    if_false: revise-assets
+
+  - id: revise-assets
+    agent: asset-generator
+    action: revise-assets
+    input:
+      assets: "{{ steps.generate-assets.output }}"
+      notes: "{{ steps.quality-review.output.notes }}"
+    timeout: 20m
+    next: quality-review
+
+  - id: share-for-feedback
+    agent: feedback-collector
+    action: collect-feedback
+    input:
+      assets: "{{ steps.generate-assets.output }}"
+      copy: "{{ steps.write-copy.output }}"
+    timeout: 48h
+    output: client_feedback
+
+  - id: confirm
+    type: notification
+    message: "Deliverable ready for client: {{ steps.interpret-brief.output.project_name }}"
+    notify: [studio-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: studio-manager
+  notify_on_failure: true

@@ -1,0 +1,76 @@
+# Compliance Audit Workflow
+# Monthly sweep of all active contracts and processes for regulatory compliance
+
+name: compliance-audit
+description: Periodic compliance audit across all active matters, contracts, and organizational policies
+version: "1.0"
+
+trigger:
+  event: cron
+  schedule: "0 6 1 * *"
+
+steps:
+  - id: gather-active-contracts
+    type: action
+    action: list-active-contracts
+    input:
+      status: [active, pending-renewal]
+    timeout: 5m
+    output: contract_list
+
+  - id: extract-all-clauses
+    agent: clause-extractor
+    action: batch-extract
+    input:
+      contracts: "{{ steps.gather-active-contracts.output }}"
+    timeout: 30m
+    output: all_clauses
+
+  - id: run-compliance-sweep
+    agent: compliance-checker
+    action: run-compliance-audit
+    input:
+      clauses: "{{ steps.extract-all-clauses.output }}"
+      frameworks: [GDPR, SOX, internal-policy]
+    timeout: 45m
+    output: audit_results
+
+  - id: research-gaps
+    agent: case-researcher
+    action: research-case
+    input:
+      compliance_gaps: "{{ steps.run-compliance-sweep.output.gaps }}"
+    timeout: 20m
+    output: gap_research
+    condition: "{{ steps.run-compliance-sweep.output.gap_count > 0 }}"
+
+  - id: check-deadlines
+    agent: deadline-tracker
+    action: audit-deadlines
+    input:
+      contracts: "{{ steps.gather-active-contracts.output }}"
+    timeout: 10m
+    output: deadline_status
+    parallel_with: run-compliance-sweep
+
+  - id: generate-audit-report
+    agent: legal-manager
+    action: compile-audit-report
+    input:
+      audit: "{{ steps.run-compliance-sweep.output }}"
+      research: "{{ steps.research-gaps.output }}"
+      deadlines: "{{ steps.check-deadlines.output }}"
+    timeout: 30m
+    output: audit_report
+
+  - id: distribute
+    type: notification
+    message: "Monthly compliance audit complete: {{ steps.run-compliance-sweep.output.pass_rate }}% pass rate"
+    notify: [legal-manager]
+    attachments:
+      - "{{ steps.generate-audit-report.output }}"
+
+error_handling:
+  max_retries: 1
+  escalate_to: legal-manager
+  notify_on_failure: true

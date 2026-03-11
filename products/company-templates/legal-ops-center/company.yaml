@@ -1,0 +1,106 @@
+# Legal Ops Center — Paperclip Company Template
+# 7 agents running AI-powered legal operations
+# ClipMarts.com
+
+name: legal-ops-center
+version: "1.0"
+description: AI legal ops with contract review, clause extraction, compliance checking, case research, deadline and billing management
+
+settings:
+  timezone: America/New_York
+  approval_required: true          # all outputs require legal-manager sign-off
+  output_dir: ./output
+  log_level: info
+  confidentiality: high            # all data treated as privileged
+
+agents:
+  - id: contract-reviewer
+    role: "Review contracts for risks, missing clauses, and non-standard terms"
+    skills: [contract-analysis, risk-assessment, redline-generation]
+    triggers:
+      - on: contract-uploaded
+        action: review-contract
+    output:
+      format: markdown
+      destination: reviews/
+    reports_to: legal-manager
+
+  - id: clause-extractor
+    role: "Extract and categorize key clauses from contracts and legal documents"
+    skills: [clause-extraction, clause-classification, template-matching]
+    upstream: [contract-reviewer]
+    triggers:
+      - on: contract-uploaded
+        action: extract-clauses
+    output:
+      format: json
+      destination: clauses/
+
+  - id: compliance-checker
+    role: "Verify documents and processes against regulatory requirements and internal policies"
+    skills: [regulatory-analysis, policy-matching, gap-detection]
+    triggers:
+      - on: review-complete
+        action: check-compliance
+      - cron: "0 6 1 * *"           # monthly compliance sweep
+        action: run-compliance-audit
+    output:
+      format: markdown
+      destination: compliance/
+
+  - id: case-researcher
+    role: "Research case law, statutes, and legal precedents relevant to active matters"
+    skills: [legal-research, citation-finding, precedent-analysis]
+    triggers:
+      - on: research-requested
+        action: research-case
+    output:
+      format: markdown
+      destination: research/
+    config:
+      databases: [westlaw, lexisnexis, courtlistener]
+
+  - id: deadline-tracker
+    role: "Track filing deadlines, statute of limitations, and contractual milestones"
+    skills: [deadline-management, calendar-integration, reminder-scheduling]
+    triggers:
+      - cron: "0 8 * * 1-5"         # daily check on weekdays
+        action: check-deadlines
+    output:
+      format: json
+      destination: deadlines/
+    config:
+      warning_days: [30, 14, 7, 3, 1]
+      escalate_at: 3                 # escalate at 3 days remaining
+
+  - id: billing-tracker
+    role: "Track billable hours, generate invoices, and monitor matter budgets"
+    skills: [time-tracking, invoice-generation, budget-monitoring]
+    triggers:
+      - cron: "0 9 * * FRI"         # weekly billing summary
+        action: generate-billing-report
+    output:
+      format: markdown
+      destination: billing/
+    config:
+      billing_increment: 0.1         # 6-minute increments
+      currency: USD
+
+  - id: legal-manager
+    role: "Oversee all legal operations, approve deliverables, and manage matter assignments"
+    skills: [matter-management, quality-review, workload-balancing]
+    triggers:
+      - on: review-complete
+        action: approve-or-reject
+      - on: deadline-critical
+        action: escalate
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: contract-review
+    file: workflows/contract-review.yaml
+  - id: compliance-audit
+    file: workflows/compliance-audit.yaml

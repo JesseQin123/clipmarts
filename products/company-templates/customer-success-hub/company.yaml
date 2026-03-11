@@ -1,0 +1,111 @@
+# Customer Success Hub — Paperclip Company Template
+# 7 agents running proactive customer success operations
+# ClipMarts.com
+
+name: customer-success-hub
+version: "1.0"
+description: Proactive customer success with health scoring, churn prediction, outreach, ticket analysis, renewals, and feedback collection
+
+settings:
+  timezone: America/New_York
+  approval_required: true          # outreach campaigns require cs-manager approval
+  output_dir: ./output
+  log_level: info
+
+agents:
+  - id: health-scorer
+    role: "Calculate customer health scores from product usage, support, and engagement data"
+    skills: [health-scoring, usage-analysis, engagement-tracking]
+    triggers:
+      - cron: "0 6 * * *"           # daily health score refresh
+        action: refresh-health-scores
+    output:
+      format: json
+      destination: health-scores/
+    reports_to: cs-manager
+
+  - id: churn-predictor
+    role: "Predict churn risk using health scores, behavioral patterns, and historical data"
+    skills: [churn-modeling, risk-assessment, trend-analysis]
+    upstream: [health-scorer]
+    triggers:
+      - on: health-scores-updated
+        action: predict-churn
+    output:
+      format: json
+      destination: churn-predictions/
+    config:
+      risk_levels: [low, medium, high, critical]
+      prediction_window_days: 90
+
+  - id: outreach-planner
+    role: "Design and schedule proactive outreach campaigns based on customer segments"
+    skills: [campaign-design, segmentation, message-personalization]
+    upstream: [churn-predictor, health-scorer]
+    triggers:
+      - on: churn-risk-high
+        action: plan-intervention
+      - cron: "0 9 * * MON"         # weekly outreach planning
+        action: plan-weekly-outreach
+    output:
+      format: markdown
+      destination: outreach/
+
+  - id: ticket-analyzer
+    role: "Analyze support ticket trends, sentiment, and resolution quality"
+    skills: [ticket-analysis, sentiment-scoring, trend-detection]
+    triggers:
+      - cron: "0 7 * * 1-5"         # daily ticket analysis on weekdays
+        action: analyze-tickets
+    output:
+      format: json
+      destination: ticket-analysis/
+    config:
+      sentiment_model: compound
+      categories: [bug, feature-request, how-to, billing, complaint]
+
+  - id: renewal-tracker
+    role: "Track contract renewal dates and manage the renewal pipeline"
+    skills: [renewal-management, contract-tracking, forecast-generation]
+    triggers:
+      - cron: "0 8 1 * *"           # monthly renewal pipeline review
+        action: review-renewals
+    output:
+      format: json
+      destination: renewals/
+    config:
+      warning_days: [90, 60, 30, 14]
+      auto_renew_eligible: true
+
+  - id: feedback-collector
+    role: "Collect, categorize, and analyze customer feedback from multiple channels"
+    skills: [survey-management, feedback-categorization, insight-extraction]
+    triggers:
+      - on: feedback-received
+        action: process-feedback
+      - cron: "0 10 1 * *"          # monthly feedback summary
+        action: compile-feedback-report
+    output:
+      format: json
+      destination: feedback/
+    config:
+      channels: [nps-survey, csat-survey, in-app, email, call-notes]
+
+  - id: cs-manager
+    role: "Oversee customer success operations, approve outreach, and manage escalations"
+    skills: [portfolio-management, escalation-handling, strategy-planning]
+    triggers:
+      - on: escalation
+        action: handle-escalation
+      - cron: "0 9 * * FRI"         # weekly CS review
+        action: review-portfolio
+    output:
+      format: markdown
+      destination: management/
+    reports_to: null                  # top of chain
+
+workflows:
+  - id: churn-prevention
+    file: workflows/churn-prevention.yaml
+  - id: renewal-cycle
+    file: workflows/renewal-cycle.yaml

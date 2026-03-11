@@ -1,0 +1,112 @@
+# Lead-to-Close Workflow
+# Full sales cycle from inbound lead to closed deal
+
+name: lead-to-close
+description: End-to-end sales pipeline from lead scoring through outreach, meetings, and deal closure
+version: "1.0"
+
+trigger:
+  event: lead-created
+  source: inbound
+
+steps:
+  - id: score-lead
+    agent: lead-scorer
+    action: score-lead
+    input: "{{ trigger.lead }}"
+    timeout: 5m
+    output: scored_lead
+    on_failure: log-and-skip
+
+  - id: qualification-gate
+    type: condition
+    check: "{{ steps.score-lead.output.score >= 60 }}"
+    if_true: draft-outreach
+    if_false: archive-lead
+
+  - id: archive-lead
+    type: action
+    action: move-to-archive
+    input: "{{ steps.score-lead.output }}"
+    terminate: true
+
+  - id: draft-outreach
+    agent: outreach-writer
+    action: draft-outreach
+    input:
+      lead: "{{ steps.score-lead.output }}"
+    timeout: 10m
+    output: outreach_draft
+
+  - id: send-outreach
+    type: action
+    action: send-email
+    input: "{{ steps.draft-outreach.output.selected_variant }}"
+    output: sent_record
+
+  - id: follow-up-sequence
+    agent: follow-up-manager
+    action: process-follow-ups
+    input: "{{ steps.send-outreach.output }}"
+    timeout: 15m
+    output: follow_up_result
+
+  - id: reply-gate
+    type: condition
+    check: "{{ steps.follow-up-sequence.output.positive_reply }}"
+    if_true: book-meeting
+    if_false: mark-cold
+
+  - id: mark-cold
+    type: action
+    action: mark-lead-cold
+    input: "{{ steps.score-lead.output }}"
+    terminate: true
+
+  - id: book-meeting
+    agent: meeting-booker
+    action: book-meeting
+    input:
+      lead: "{{ steps.score-lead.output }}"
+      reply: "{{ steps.follow-up-sequence.output }}"
+    timeout: 10m
+    output: meeting_record
+
+  - id: update-deal
+    agent: deal-tracker
+    action: update-deal
+    input:
+      lead: "{{ steps.score-lead.output }}"
+      meeting: "{{ steps.book-meeting.output }}"
+    timeout: 5m
+    output: deal_record
+
+  - id: high-value-gate
+    type: condition
+    check: "{{ steps.update-deal.output.value >= 50000 }}"
+    if_true: manager-review
+    if_false: sync-crm
+
+  - id: manager-review
+    agent: sales-manager
+    action: review-deal
+    input: "{{ steps.update-deal.output }}"
+    timeout: 4h
+    output: review_result
+
+  - id: sync-crm
+    agent: crm-syncer
+    action: sync-to-crm
+    input: "{{ steps.update-deal.output }}"
+    timeout: 5m
+    output: sync_result
+
+  - id: confirm
+    type: notification
+    message: "Deal updated: {{ steps.update-deal.output.deal_id }} — stage: {{ steps.update-deal.output.stage }}"
+    notify: [sales-manager]
+
+error_handling:
+  max_retries: 1
+  escalate_to: sales-manager
+  notify_on_failure: true
