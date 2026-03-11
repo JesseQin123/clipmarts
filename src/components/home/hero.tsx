@@ -108,10 +108,7 @@ export function Hero() {
 						<Badge variant="secondary">18+ Products / Ready to Deploy</Badge>
 
 						<h1 className="mt-6 text-4xl font-bold leading-none tracking-tighter md:text-5xl lg:text-6xl">
-							The AI Agent Marketplace{" "}
-							<span className="text-muted-foreground">
-								They Haven&apos;t Built Yet
-							</span>
+							The AI Agent Marketplace They Haven&apos;t Built Yet
 						</h1>
 
 						<p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-muted-foreground">

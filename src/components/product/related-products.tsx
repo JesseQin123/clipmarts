@@ -4,6 +4,14 @@ import { Badge } from "@/components/ui/badge";
 import { getProductsByCategory } from "@/lib/products";
 import type { Product } from "@/types/product";
 
+const categoryLabels: Record<string, string> = {
+	"company-templates": "Company Template",
+	"agent-skills": "Agent Skill",
+	"claude-configs": "CLAUDE.md Config",
+	"mcp-bundles": "MCP Bundle",
+	"workflow-recipes": "Workflow Recipe",
+};
+
 function RelatedProducts({ product }: { product: Product }) {
 	const related = getProductsByCategory(product.category)
 		.filter((p) => p.slug !== product.slug)
@@ -21,11 +29,11 @@ function RelatedProducts({ product }: { product: Product }) {
 					<Link
 						key={p.slug}
 						href={`/product/${p.slug}`}
-						className="group rounded-lg border border-white/5 bg-card p-5 transition-colors hover:border-emerald-400/20"
+						className="group rounded-lg border border-white/10 bg-card p-5 transition-all hover:border-emerald-400/30 active:scale-[0.99]"
 					>
 						<div className="flex items-start justify-between">
 							<Badge variant="secondary" className="text-xs">
-								{p.category}
+								{categoryLabels[p.category] ?? p.category}
 							</Badge>
 							<PriceTag price={p.price} />
 						</div>

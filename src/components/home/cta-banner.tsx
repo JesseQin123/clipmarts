@@ -3,7 +3,7 @@ import { Container } from "@/components/layout/container";
 
 export function CtaBanner() {
 	return (
-		<section className="py-24 md:py-32">
+		<section className="py-16 md:py-24">
 			<Container>
 				<div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-12 md:p-16">
 					<h2 className="text-3xl font-bold tracking-tighter md:text-4xl">

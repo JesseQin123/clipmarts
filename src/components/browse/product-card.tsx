@@ -23,16 +23,13 @@ function ProductCard({ product }: ProductCardProps) {
 			href={`/product/${product.slug}`}
 			className={cn(
 				"group relative block rounded-xl bg-card",
-				"border border-white/5 hover:border-emerald-400/20",
+				"border border-white/10 hover:border-emerald-400/30",
 				"transition-all duration-200 overflow-hidden",
 				"active:scale-[0.98]",
 			)}
 		>
 			{product.isNew && (
-				<Badge
-					variant="default"
-					className="absolute top-3 right-3 z-10 text-xs"
-				>
+				<Badge className="absolute right-3 top-3 z-10 border-emerald-400/30 bg-emerald-400/10 text-xs text-emerald-400">
 					New
 				</Badge>
 			)}
@@ -54,18 +51,18 @@ function ProductCard({ product }: ProductCardProps) {
 				</p>
 
 				<div className="mt-4 flex gap-4 border-t border-white/5 pt-4 text-xs text-muted-foreground">
-					{product.agentCount && (
-						<span className="flex items-center gap-1">
-							<Users className="size-3.5" />
+					{product.agentCount != null && (
+						<span className="flex items-center gap-1.5">
+							<Users className="size-4" strokeWidth={1.5} />
 							{product.agentCount} agents
 						</span>
 					)}
-					<span className="flex items-center gap-1">
-						<Clock className="size-3.5" />
+					<span className="flex items-center gap-1.5">
+						<Clock className="size-4" strokeWidth={1.5} />
 						{product.setupTime}
 					</span>
-					<span className="flex items-center gap-1">
-						<Signal className="size-3.5" />
+					<span className="flex items-center gap-1.5">
+						<Signal className="size-4" strokeWidth={1.5} />
 						{product.difficulty}
 					</span>
 				</div>
