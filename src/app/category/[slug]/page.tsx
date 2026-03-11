@@ -6,6 +6,10 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { categories, getCategoryBySlug } from "@/data/categories";
 import { getProductsByCategory } from "@/lib/products";
+import {
+	generateBreadcrumbSchema,
+	generateCollectionPageSchema,
+} from "@/lib/schema";
 
 export function generateStaticParams() {
 	return categories.map((c) => ({ slug: c.slug }));
@@ -25,7 +29,10 @@ export async function generateMetadata({
 
 	return {
 		title: category.name,
-		description: category.description,
+		description: `${category.tagline}. ${category.description}`,
+		alternates: {
+			canonical: `https://clipmarts.com/category/${slug}`,
+		},
 	};
 }
 
@@ -43,8 +50,28 @@ export default async function CategoryPage({
 
 	const products = getProductsByCategory(category.slug);
 
+	const breadcrumbItems = [
+		{ name: "Home", url: "https://clipmarts.com" },
+		{ name: "Categories", url: "https://clipmarts.com/browse" },
+		{ name: category.name },
+	];
+
 	return (
 		<Container className="py-12 md:py-16">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(
+						generateCollectionPageSchema(category, products),
+					),
+				}}
+			/>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(generateBreadcrumbSchema(breadcrumbItems)),
+				}}
+			/>
 			<Breadcrumbs
 				items={[
 					{ label: "Home", href: "/" },

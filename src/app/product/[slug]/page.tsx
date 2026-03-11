@@ -11,6 +11,7 @@ import { ProductPreview } from "@/components/product/product-preview";
 import { RelatedProducts } from "@/components/product/related-products";
 import { Badge } from "@/components/ui/badge";
 import { getAllSlugs, getProductBySlug } from "@/lib/products";
+import { generateBreadcrumbSchema, generateProductSchema } from "@/lib/schema";
 
 interface PageProps {
 	params: Promise<{ slug: string }>;
@@ -42,12 +43,51 @@ export default async function ProductPage({ params }: PageProps) {
 	const product = getProductBySlug(slug);
 	if (!product) notFound();
 
+	const categoryName = product.category
+		.split("-")
+		.map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+		.join(" ");
+
+	const breadcrumbItems = [
+		{ name: "Home", url: "https://clipmarts.com" },
+		{
+			name: categoryName,
+			url: `https://clipmarts.com/category/${product.category}`,
+		},
+		{ name: product.name },
+	];
+
 	return (
 		<Container className="py-12 md:py-16">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(generateProductSchema(product)),
+				}}
+			/>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(generateBreadcrumbSchema(breadcrumbItems)),
+				}}
+			/>
 			<div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_380px]">
 				{/* Main content */}
 				<div>
 					<ProductHero product={product} />
+
+					{/* GEO: Self-contained description block for AI citability */}
+					{product.description && (
+						<section className="mt-8">
+							<h2 className="text-xl font-semibold tracking-tight">
+								What is {product.name}?
+							</h2>
+							<p className="mt-3 max-w-[65ch] leading-relaxed text-muted-foreground">
+								{product.description}
+							</p>
+						</section>
+					)}
+
 					<ProductMeta product={product} />
 					<OrgChartPreview product={product} />
 					<ProductContents contents={product.contents} />
