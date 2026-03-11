@@ -17,3 +17,21 @@ export const newSlugs = [
 	"lead-to-close",
 	"data-analytics-bureau",
 ] as const;
+
+export const trendingSlugs = [
+	"dev-shop",
+	"solopreneur-starter",
+	"tdd-master",
+	"research-analyst",
+	"developer-mcp-bundle",
+	"one-person-agency",
+] as const;
+
+export const highlightedSlugs = [
+	"ecommerce-ops",
+	"content-marketing-agency",
+	"debug-detective",
+	"enterprise-dev",
+	"productivity-mcp-bundle",
+	"lead-to-close",
+] as const;

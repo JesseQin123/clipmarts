@@ -1,5 +1,10 @@
 import { categories } from "@/data/categories";
-import { featuredSlugs, newSlugs } from "@/data/featured";
+import {
+	featuredSlugs,
+	highlightedSlugs,
+	newSlugs,
+	trendingSlugs,
+} from "@/data/featured";
 import { products } from "@/data/products";
 import type { CategorySlug, Product } from "@/types/product";
 

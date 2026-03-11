@@ -46,10 +46,12 @@ function sortProducts(
 		case "price-high":
 			return sorted.sort((a, b) => b.price - a.price);
 		case "newest":
-			return sorted.sort((a, b) => {
-				if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
-				return 0;
-			});
+			return sorted.sort(
+				(a, b) =>
+					new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+			);
+		case "most-downloaded":
+			return sorted.sort((a, b) => b.downloads - a.downloads);
 	}
 }
 

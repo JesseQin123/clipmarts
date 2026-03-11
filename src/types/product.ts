@@ -41,6 +41,10 @@ export interface Product {
 	previewCode: string;
 	featured: boolean;
 	isNew: boolean;
+	avatar: string;
+	author: string;
+	createdAt: string;
+	downloads: number;
 }
 
 export interface Category {
@@ -52,7 +56,12 @@ export interface Category {
 	productCount?: number;
 }
 
-export type SortOption = "popular" | "price-low" | "price-high" | "newest";
+export type SortOption =
+	| "popular"
+	| "price-low"
+	| "price-high"
+	| "newest"
+	| "most-downloaded";
 
 export type PriceRange = "all" | "free" | "under-20" | "20-50" | "50-plus";
 
