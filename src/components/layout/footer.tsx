@@ -15,6 +15,7 @@ const companyLinks = [
 	{ label: "Marketplace", href: "/browse" },
 	{ label: "Pricing", href: "/pricing" },
 	{ label: "FAQ", href: "/about#faq" },
+	{ label: "Contact", href: "/contact" },
 ];
 
 const legalLinks = [

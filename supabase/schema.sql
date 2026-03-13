@@ -93,3 +93,22 @@ alter table public.subscribers enable row level security;
 create policy "Service can insert subscribers"
   on public.subscribers for insert
   with check (true);
+
+-- ─── Contact messages ───
+create table if not exists public.contact_messages (
+  id uuid default gen_random_uuid() primary key,
+  name text not null,
+  email text not null,
+  reason text not null,
+  order_email text,
+  stripe_session_id_hint text,
+  message text not null,
+  status text not null default 'new',
+  created_at timestamptz default now() not null
+);
+
+alter table public.contact_messages enable row level security;
+
+create policy "Service can insert contact messages"
+  on public.contact_messages for insert
+  with check (true);

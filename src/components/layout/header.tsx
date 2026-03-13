@@ -1,7 +1,7 @@
 "use client";
 
 import type { User as SupabaseUser } from "@supabase/supabase-js";
-import { LogIn, LogOut, Menu, User } from "lucide-react";
+import { LayoutDashboard, LogIn, LogOut, Menu, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -98,6 +98,16 @@ function Header() {
 									<User className="size-3.5" />
 									{user.email?.split("@")[0]}
 								</span>
+								<Link href="/dashboard">
+									<Button
+										variant="ghost"
+										size="sm"
+										className="gap-1.5 text-muted-foreground hover:text-foreground"
+									>
+										<LayoutDashboard className="size-3.5" />
+										Dashboard
+									</Button>
+								</Link>
 								<Button
 									variant="ghost"
 									size="sm"
