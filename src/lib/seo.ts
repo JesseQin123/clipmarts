@@ -16,14 +16,6 @@ export function generateProductMetadata(product: Product): Metadata {
 			url: `${BASE_URL}/product/${product.slug}`,
 			siteName: "ClipMarts",
 			type: "website",
-			images: [
-				{
-					url: `${BASE_URL}/og/product/${product.slug}.png`,
-					width: 1200,
-					height: 630,
-					alt: product.name,
-				},
-			],
 		},
 		twitter: {
 			card: "summary_large_image",
@@ -49,14 +41,6 @@ export function generateCategoryMetadata(category: Category): Metadata {
 			url: `${BASE_URL}/category/${category.slug}`,
 			siteName: "ClipMarts",
 			type: "website",
-			images: [
-				{
-					url: `${BASE_URL}/og/category/${category.slug}.png`,
-					width: 1200,
-					height: 630,
-					alt: category.name,
-				},
-			],
 		},
 		twitter: {
 			card: "summary_large_image",

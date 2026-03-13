@@ -36,9 +36,32 @@ export function generateWebSiteSchema() {
 }
 
 export function generateProductSchema(product: Product) {
+	const additionalProperties: Array<{
+		"@type": string;
+		name: string;
+		value: string | number;
+	}> = [];
+	if (product.agentCount) {
+		additionalProperties.push({
+			"@type": "PropertyValue",
+			name: "Agent Count",
+			value: product.agentCount,
+		});
+	}
+	if (product.industry) {
+		additionalProperties.push({
+			"@type": "PropertyValue",
+			name: "Industry",
+			value: product.industry
+				.split("-")
+				.map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+				.join(" "),
+		});
+	}
+
 	return {
 		"@context": "https://schema.org",
-		"@type": "Product",
+		"@type": ["Product", "SoftwareApplication"],
 		name: product.name,
 		description: product.description || product.tagline,
 		url: `${BASE_URL}/product/${product.slug}`,
@@ -61,13 +84,26 @@ export function generateProductSchema(product: Product) {
 				name: "ClipMarts",
 			},
 		},
-		...(product.agentCount && {
-			additionalProperty: {
-				"@type": "PropertyValue",
-				name: "Agent Count",
-				value: product.agentCount,
-			},
+		...(additionalProperties.length > 0 && {
+			additionalProperty: additionalProperties,
 		}),
+	};
+}
+
+export function generateFAQSchema(
+	items: { question: string; answer: string }[],
+) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: items.map((item) => ({
+			"@type": "Question",
+			name: item.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: item.answer,
+			},
+		})),
 	};
 }
 
