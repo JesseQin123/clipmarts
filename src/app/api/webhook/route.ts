@@ -1,14 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import { getDownloadUrl } from "@/lib/downloads";
-import { addToAudience, sendPurchaseEmail } from "@/lib/email";
-import { getProductBySlug } from "@/lib/products";
 import { getStripe } from "@/lib/stripe";
 
 function getSupabaseAdmin() {
 	return createClient(
 		process.env.NEXT_PUBLIC_SUPABASE_URL!,
-		process.env.SUPABASE_SERVICE_ROLE_KEY!,
+		process.env.SUPABASE_SECRET_KEY!,
 	);
 }
 
@@ -37,9 +34,6 @@ export async function POST(request: Request) {
 		const email = session.customer_email;
 
 		if (slug && email) {
-			const product = getProductBySlug(slug);
-			const downloadUrl = getDownloadUrl(slug);
-
 			// Record purchase in Supabase
 			const supabase = getSupabaseAdmin();
 			const userId = session.metadata?.userId;
@@ -52,18 +46,6 @@ export async function POST(request: Request) {
 				currency: session.currency ?? "usd",
 				status: "completed",
 			});
-
-			try {
-				await sendPurchaseEmail({
-					to: email,
-					productName: product?.name ?? slug,
-					productSlug: slug,
-					downloadUrl,
-				});
-				await addToAudience(email, ["customer", `product:${slug}`]);
-			} catch (err) {
-				console.error("[webhook] Email/audience error:", err);
-			}
 		}
 	}
 

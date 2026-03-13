@@ -80,3 +80,16 @@ alter table public.products enable row level security;
 create policy "Anyone can read active products"
   on public.products for select
   using (is_active = true);
+
+-- ─── Newsletter subscribers ───
+create table if not exists public.subscribers (
+  id uuid default gen_random_uuid() primary key,
+  email text unique not null,
+  created_at timestamptz default now() not null
+);
+
+alter table public.subscribers enable row level security;
+
+create policy "Service can insert subscribers"
+  on public.subscribers for insert
+  with check (true);

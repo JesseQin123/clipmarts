@@ -1,5 +1,12 @@
+import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import { addToAudience } from "@/lib/email";
+
+function getSupabaseAdmin() {
+	return createClient(
+		process.env.NEXT_PUBLIC_SUPABASE_URL!,
+		process.env.SUPABASE_SECRET_KEY!,
+	);
+}
 
 export async function POST(request: Request) {
 	const body = (await request.json()) as { email?: string };
@@ -12,14 +19,14 @@ export async function POST(request: Request) {
 		);
 	}
 
-	try {
-		await addToAudience(email, ["newsletter"]);
-	} catch (err) {
-		const message = err instanceof Error ? err.message : String(err);
-		if (message.includes("already exists")) {
-			return NextResponse.json({ error: "You're already subscribed!" });
-		}
-		console.error("[newsletter] Error:", err);
+	const supabase = getSupabaseAdmin();
+	const { error } = await supabase.from("subscribers").upsert(
+		{ email },
+		{ onConflict: "email" },
+	);
+
+	if (error) {
+		console.error("[newsletter] Error:", error);
 		return NextResponse.json(
 			{ error: "Something went wrong. Please try again." },
 			{ status: 500 },

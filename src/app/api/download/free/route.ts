@@ -1,13 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { getDownloadUrl } from "@/lib/downloads";
-import { addToAudience, sendFreeDownloadEmail } from "@/lib/email";
 import { getProductBySlug } from "@/lib/products";
 
 function getSupabaseAdmin() {
 	return createClient(
 		process.env.NEXT_PUBLIC_SUPABASE_URL!,
-		process.env.SUPABASE_SERVICE_ROLE_KEY!,
+		process.env.SUPABASE_SECRET_KEY!,
 	);
 }
 
@@ -48,17 +47,6 @@ export async function POST(request: Request) {
 		currency: "usd",
 		status: "completed",
 	});
-
-	try {
-		await addToAudience(email, ["free-download", `product:${slug}`]);
-		await sendFreeDownloadEmail({
-			to: email,
-			productName: product.name,
-			downloadUrl,
-		});
-	} catch (err) {
-		console.error("[free-download] Email error:", err);
-	}
 
 	return NextResponse.json({ downloadUrl });
 }

@@ -5,7 +5,7 @@ export async function middleware(request: NextRequest) {
 	// Supabase env vars not configured — pass through for now
 	if (
 		!process.env.NEXT_PUBLIC_SUPABASE_URL ||
-		!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+		!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 	) {
 		return NextResponse.next();
 	}
