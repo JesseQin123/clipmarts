@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 		template: "%s | ClipMarts",
 	},
 	description:
-		"ClipMarts is a curated marketplace for AI agent infrastructure. Browse 54 production-ready company templates, agent skills, CLAUDE.md configs, MCP bundles, and workflow recipes for Paperclip and Claude Code.",
+		"The third-party marketplace for Paperclip AI agent companies. Browse 54+ production-ready company templates, agent skills, CLAUDE.md configs, MCP server bundles, and workflow recipes.",
 	keywords: [
 		"clipmart",
 		"paperclip marketplace",
@@ -36,9 +36,15 @@ export const metadata: Metadata = {
 		type: "website",
 		locale: "en_US",
 		siteName: "ClipMarts",
-		title: "ClipMarts - AI Agent Marketplace",
+		title: "ClipMarts - The Marketplace for Paperclip AI Agents",
 		description:
-			"ClipMarts is a curated marketplace for AI agent infrastructure. Browse 54 production-ready company templates, agent skills, CLAUDE.md configs, MCP bundles, and workflow recipes for Paperclip and Claude Code.",
+			"The third-party marketplace for Paperclip AI agent companies. Browse 54+ production-ready company templates, agent skills, CLAUDE.md configs, MCP server bundles, and workflow recipes.",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "ClipMarts - The Marketplace for Paperclip AI Agents",
+		description:
+			"The third-party marketplace for Paperclip AI agent companies. Browse 54+ company templates, agent skills, CLAUDE.md configs, MCP bundles, and workflow recipes.",
 	},
 };
 
