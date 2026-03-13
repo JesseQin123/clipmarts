@@ -2,9 +2,15 @@ import { Check, ChevronDown, X } from "lucide-react";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { Separator } from "@/components/ui/separator";
+import { generateFAQSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
 	title: "About",
+	description:
+		"Learn how ClipMarts works — a curated marketplace for AI agent company templates, skills, CLAUDE.md configs, MCP bundles, and workflow recipes for Paperclip.",
+	alternates: {
+		canonical: "https://clipmarts.com/about",
+	},
 };
 
 const steps = [
@@ -74,8 +80,14 @@ const faqItems = [
 ];
 
 export default function AboutPage() {
+	const faqSchema = generateFAQSchema(faqItems);
+
 	return (
 		<Container className="py-12 md:py-16">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+			/>
 			<div className="space-y-24">
 				{/* Section 1: What is ClipMarts? */}
 				<section>

@@ -6,6 +6,9 @@ export const metadata: Metadata = {
 	title: "Contact Us",
 	description:
 		"Get in touch with ClipMarts support. We're here to help with product questions, payment issues, and more.",
+	alternates: {
+		canonical: "https://clipmarts.com/contact",
+	},
 };
 
 export default function ContactPage() {

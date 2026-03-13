@@ -1,0 +1,218 @@
+# ClipMarts — AI Agent Marketplace
+
+> ClipMarts is a curated third-party marketplace for AI agent infrastructure. It offers 92 production-ready products across 5 categories — company templates for Paperclip, agent skills, CLAUDE.md configurations, MCP server bundles, and workflow recipes. Prices range from free to $99, and average setup time is under 5 minutes.
+
+## About
+
+ClipMarts is an independent marketplace that launched while Paperclip's official marketplace remains "coming soon." Every product is hand-reviewed for quality, security, and compatibility before listing. Products are plain-text configuration files (YAML, Markdown, JSON) that drop directly into Paperclip or Claude Code projects.
+
+## Key Facts
+
+- 92 products across 5 categories (as of March 2026)
+- Prices: Free to $99
+- Average setup time: under 5 minutes
+- All products are YAML, Markdown, or JSON configuration files
+- Compatible with Paperclip (paperclip.ing) and Claude Code
+- Independent marketplace — not affiliated with Paperclip, OpenClaw, or Anthropic
+- Secure payments via Stripe Checkout
+- 14-day refund policy, no questions asked
+
+## Full Product Catalog
+
+### Company Templates (16 products)
+
+- [Content Marketing Agency](https://clipmarts.com/product/content-marketing-agency): Eight agents that run a full content pipeline from brief to publish ($79) — Industry: Marketing, 8 agents, intermediate, Setup: 10 min
+- [AI Development Shop](https://clipmarts.com/product/dev-shop): Nine agents that triage issues, write code, review PRs, and ship ($79) — Industry: Engineering, 9 agents, advanced, Setup: 15 min
+- [E-commerce Operations HQ](https://clipmarts.com/product/ecommerce-ops): Ten agents managing inventory, support, and fulfillment around the clock ($79) — Industry: Ecommerce, 10 agents, advanced, Setup: 20 min
+- [YouTube Content Factory](https://clipmarts.com/product/youtube-factory): Six agents that research, script, and schedule your video pipeline ($79) — Industry: Creative, 6 agents, intermediate, Setup: 10 min
+- [Crypto Trading Desk](https://clipmarts.com/product/crypto-trading-desk): Twelve agents monitoring markets, running signals, and managing risk ($79) — Industry: Finance, 12 agents, advanced, Setup: 25 min
+- [Real Estate Lead Engine](https://clipmarts.com/product/real-estate-leads): Seven agents that find leads, qualify them, and book showings ($29) — Industry: Real Estate, 7 agents, intermediate, Setup: 10 min
+- [Sales Pipeline HQ](https://clipmarts.com/product/sales-pipeline-hq): Eight agents that score leads, write outreach, and close deals on autopilot ($79) — Industry: Sales, 8 agents, intermediate, Setup: 15 min
+- [Legal Ops Center](https://clipmarts.com/product/legal-ops-center): Seven agents handling contracts, compliance, and case research ($79) — Industry: Legal, 7 agents, advanced, Setup: 20 min
+- [HR Recruiting Engine](https://clipmarts.com/product/hr-recruiting-engine): Eight agents that post jobs, screen resumes, and onboard new hires ($79) — Industry: Hr, 8 agents, intermediate, Setup: 15 min
+- [Healthcare Clinic Ops](https://clipmarts.com/product/healthcare-clinic-ops): Nine agents running appointments, billing, and compliance for clinics ($79) — Industry: Healthcare, 9 agents, advanced, Setup: 25 min
+- [Education Course Factory](https://clipmarts.com/product/education-course-factory): Six agents that design curricula, build lessons, and generate assessments ($79) — Industry: Education, 6 agents, intermediate, Setup: 10 min
+- [Data Analytics Bureau](https://clipmarts.com/product/data-analytics-bureau): Eight agents collecting, analyzing, and reporting on your data ($79) — Industry: Data Analytics, 8 agents, advanced, Setup: 20 min
+- [Customer Success Hub](https://clipmarts.com/product/customer-success-hub): Seven agents scoring health, predicting churn, and driving renewals ($79) — Industry: Customer Success, 7 agents, intermediate, Setup: 15 min
+- [Design Studio](https://clipmarts.com/product/design-studio): Six agents that interpret briefs, create assets, and manage revisions ($79) — Industry: Creative, 6 agents, beginner, Setup: 10 min
+- [Finance Back Office](https://clipmarts.com/product/finance-back-office): Nine agents handling invoices, payroll, reconciliation, and tax prep ($79) — Industry: Finance, 9 agents, advanced, Setup: 20 min
+- [DevOps Command Center](https://clipmarts.com/product/devops-command-center): Eight agents managing deploys, incidents, and infrastructure health ($79) — Industry: Engineering, 8 agents, advanced, Setup: 20 min
+
+### Agent Skills (31 products)
+
+- [TDD Master Skill](https://clipmarts.com/product/tdd-master): Write the test first, every time, without being told ($9) — Industry: Engineering, intermediate, Setup: 2 min
+- [Debug Detective](https://clipmarts.com/product/debug-detective): Systematic bug isolation instead of random print statements (Free) — Industry: Engineering, beginner, Setup: 1 min
+- [Code Review Pro](https://clipmarts.com/product/code-review-pro): Catch real bugs, skip the nitpicks ($9) — Industry: Engineering, intermediate, Setup: 2 min
+- [Research Analyst](https://clipmarts.com/product/research-analyst): Deep research with sources, not hallucinated summaries ($9) — beginner, Setup: 2 min
+- [Content Writer](https://clipmarts.com/product/content-writer): Long-form articles that read like a human wrote them ($9) — Industry: Marketing, beginner, Setup: 1 min
+- [Data Pipeline Analyst](https://clipmarts.com/product/data-pipeline-analyst): Turn messy CSVs into clean, queryable datasets with validation ($29) — Industry: Data Analytics, advanced, Setup: 3 min
+- [Cold Outreach Writer](https://clipmarts.com/product/cold-outreach-writer): Personalized cold emails and LinkedIn messages with high reply rates ($9) — Industry: Sales, intermediate, Setup: 2 min
+- [Contract Reviewer](https://clipmarts.com/product/contract-reviewer): Clause-level contract analysis with structured risk assessment ($29) — Industry: Legal, advanced, Setup: 3 min
+- [SQL Query Builder](https://clipmarts.com/product/sql-query-builder): Natural language to optimized SQL with safety checks ($9) — Industry: Data Analytics, beginner, Setup: 1 min
+- [Patient Note Summarizer](https://clipmarts.com/product/patient-note-summarizer): Clinical notes to structured summaries with HIPAA-aware processing ($9) — Industry: Healthcare, intermediate, Setup: 2 min
+- [Lesson Plan Builder](https://clipmarts.com/product/lesson-plan-builder): Structured lesson plans with objectives, activities, and assessments ($9) — Industry: Education, beginner, Setup: 1 min
+- [Financial Modeler](https://clipmarts.com/product/financial-modeler): Revenue projections, sensitivity analysis, and scenario planning ($29) — Industry: Finance, advanced, Setup: 3 min
+- [Incident Responder](https://clipmarts.com/product/incident-responder): Structured incident response from detection to post-mortem ($9) — Industry: Engineering, intermediate, Setup: 2 min
+- [Customer Health Scorer](https://clipmarts.com/product/customer-health-scorer): Score customer health from usage, tickets, and engagement signals ($9) — Industry: Customer Success, intermediate, Setup: 2 min
+- [SEO Auditor](https://clipmarts.com/product/seo-auditor): Audit websites for SEO issues with a prioritized fix list ($9) — Industry: Marketing, beginner, Setup: 1 min
+- [API Integration Builder](https://clipmarts.com/product/api-integration-builder): Build API integrations with auth, error handling, and webhooks (Free) — Industry: Engineering, intermediate, Setup: 2 min
+- [Growth Hacker](https://clipmarts.com/product/growth-hacker): Run rapid experiments across channels to find what scales ($9) — Industry: Marketing, intermediate, Setup: 5 min
+- [PPC Campaign Strategist](https://clipmarts.com/product/ppc-campaign-strategist): Build and optimize paid search campaigns that convert ($29) — Industry: Marketing, advanced, Setup: 5 min
+- [Discovery Coach](https://clipmarts.com/product/discovery-coach): Run discovery calls that uncover real pain and budget ($9) — Industry: Sales, intermediate, Setup: 5 min
+- [Deal Strategist](https://clipmarts.com/product/deal-strategist): Navigate complex deals from proposal to signed contract ($29) — Industry: Sales, advanced, Setup: 5 min
+- [UI Designer](https://clipmarts.com/product/ui-designer): Generate polished UI specs with spacing, color, and type systems ($9) — Industry: Creative, intermediate, Setup: 5 min
+- [UX Researcher](https://clipmarts.com/product/ux-researcher): Plan studies, write scripts, and synthesize user insights ($9) — Industry: Creative, intermediate, Setup: 5 min
+- [Sprint Prioritizer](https://clipmarts.com/product/sprint-prioritizer): Stack-rank your backlog by impact, effort, and dependencies ($9) — Industry: Operations, beginner, Setup: 5 min
+- [Feedback Synthesizer](https://clipmarts.com/product/feedback-synthesizer): Turn scattered user feedback into prioritized product insights ($9) — Industry: Operations, beginner, Setup: 5 min
+- [Accessibility Auditor](https://clipmarts.com/product/accessibility-auditor): Catch WCAG violations before they reach production ($9) — Industry: Engineering, intermediate, Setup: 5 min
+- [Performance Benchmarker](https://clipmarts.com/product/performance-benchmarker): Profile, measure, and optimize app performance systematically ($9) — Industry: Engineering, intermediate, Setup: 5 min
+- [E-commerce Listing Optimizer](https://clipmarts.com/product/ecommerce-listing-optimizer): Write product listings that rank and convert on any marketplace ($9) — Industry: Ecommerce, intermediate, Setup: 5 min
+- [Real Estate Market Analyzer](https://clipmarts.com/product/real-estate-market-analyzer): Pull comps, analyze trends, and generate market reports ($9) — Industry: Real Estate, intermediate, Setup: 5 min
+- [Support Responder](https://clipmarts.com/product/support-responder): Draft empathetic, accurate support replies in your brand voice ($9) — Industry: Customer Success, beginner, Setup: 5 min
+- [Executive Summary Writer](https://clipmarts.com/product/executive-summary-writer): Distill complex data into one-page executive briefs ($9) — Industry: Operations, beginner, Setup: 5 min
+- [Ad Creative Strategist](https://clipmarts.com/product/ad-creative-strategist): Generate ad concepts, hooks, and copy variants that perform ($9) — Industry: Marketing, intermediate, Setup: 5 min
+
+### CLAUDE.md Configs (16 products)
+
+- [Solopreneur Starter](https://clipmarts.com/product/solopreneur-starter): A CLAUDE.md for solo devs who ship fast and fix later (Free) — beginner, Setup: 1 min
+- [Enterprise Dev Config](https://clipmarts.com/product/enterprise-dev): Guard rails for teams that need PR reviews and audit trails ($9) — Industry: Engineering, advanced, Setup: 5 min
+- [Content Creator Config](https://clipmarts.com/product/content-creator-config): A CLAUDE.md tuned for writing, editing, and publishing workflows (Free) — Industry: Creative, beginner, Setup: 1 min
+- [Data Science Config](https://clipmarts.com/product/data-science-config): A CLAUDE.md for data science workflows with experiment tracking ($9) — Industry: Data Analytics, intermediate, Setup: 3 min
+- [Legal Writing Config](https://clipmarts.com/product/legal-writing-config): A CLAUDE.md for legal document drafting with precision standards ($9) — Industry: Legal, intermediate, Setup: 3 min
+- [DevOps/SRE Config](https://clipmarts.com/product/devops-sre-config): A CLAUDE.md for DevOps teams with incident and change management (Free) — Industry: Engineering, intermediate, Setup: 3 min
+- [Healthcare Compliance Config](https://clipmarts.com/product/healthcare-compliance-config): A CLAUDE.md for healthcare development with HIPAA requirements ($9) — Industry: Healthcare, advanced, Setup: 5 min
+- [Sales Team Config](https://clipmarts.com/product/sales-config): A CLAUDE.md that keeps your agent focused on pipeline and revenue ($9) — Industry: Sales, intermediate, Setup: 2 min
+- [Marketing Team Config](https://clipmarts.com/product/marketing-config): A CLAUDE.md for brand-consistent, metrics-driven marketing work ($9) — Industry: Marketing, intermediate, Setup: 2 min
+- [HR Team Config](https://clipmarts.com/product/hr-config): A CLAUDE.md for inclusive, policy-compliant HR communications (Free) — beginner, Setup: 2 min
+- [Customer Success Config](https://clipmarts.com/product/customer-success-config): A CLAUDE.md for proactive, retention-focused customer management ($9) — Industry: Customer Success, intermediate, Setup: 2 min
+- [E-commerce Config](https://clipmarts.com/product/ecommerce-config): A CLAUDE.md tuned for product catalogs, orders, and conversion ($9) — Industry: Ecommerce, intermediate, Setup: 2 min
+- [Real Estate Config](https://clipmarts.com/product/real-estate-config): A CLAUDE.md for property listings, comps, and client communications ($9) — Industry: Real Estate, intermediate, Setup: 2 min
+- [Operations Config](https://clipmarts.com/product/operations-config): A CLAUDE.md for process documentation, SOPs, and project tracking (Free) — Industry: Operations, beginner, Setup: 2 min
+- [Education Config](https://clipmarts.com/product/education-config): A CLAUDE.md for course design, lesson planning, and student comms (Free) — Industry: Education, beginner, Setup: 2 min
+- [Finance Team Config](https://clipmarts.com/product/finance-config): A CLAUDE.md for financial modeling, reporting, and compliance ($9) — Industry: Finance, intermediate, Setup: 2 min
+
+### MCP Bundles (15 products)
+
+- [Productivity Stack](https://clipmarts.com/product/productivity-mcp-bundle): Slack, Gmail, and Google Calendar wired together in one config ($29) — Industry: Operations, intermediate, Setup: 10 min
+- [Developer Stack](https://clipmarts.com/product/developer-mcp-bundle): GitHub, Linear, and Sentry connected so your agent can ship code ($29) — Industry: Engineering, intermediate, Setup: 10 min
+- [Research Stack](https://clipmarts.com/product/research-mcp-bundle): Web search, PDF parsing, and database queries in a single bundle ($29) — beginner, Setup: 5 min
+- [Sales Stack](https://clipmarts.com/product/sales-mcp-bundle): HubSpot, Calendly, and email wired for CRM-driven outreach ($29) — Industry: Sales, intermediate, Setup: 10 min
+- [Finance Stack](https://clipmarts.com/product/finance-mcp-bundle): QuickBooks, Plaid, and Google Sheets for financial data access ($29) — Industry: Finance, intermediate, Setup: 10 min
+- [Healthcare Stack](https://clipmarts.com/product/healthcare-mcp-bundle): EHR connector, appointment scheduler, and secure messaging ($29) — Industry: Healthcare, advanced, Setup: 15 min
+- [Analytics Stack](https://clipmarts.com/product/analytics-mcp-bundle): BigQuery, dbt, and Metabase for warehouse-to-dashboard analytics ($29) — Industry: Data Analytics, intermediate, Setup: 10 min
+- [HR Stack](https://clipmarts.com/product/hr-mcp-bundle): Greenhouse, BambooHR, and Slack for recruiting and people ops ($29) — Industry: Hr, intermediate, Setup: 10 min
+- [Marketing Stack](https://clipmarts.com/product/marketing-mcp-bundle): HubSpot, Mailchimp, and Google Analytics wired for campaign automation ($29) — Industry: Marketing, intermediate, Setup: 10 min
+- [Legal Stack](https://clipmarts.com/product/legal-mcp-bundle): DocuSign, Clio, and document parsing connected for legal ops ($29) — Industry: Legal, intermediate, Setup: 10 min
+- [Customer Success Stack](https://clipmarts.com/product/customer-success-mcp-bundle): Intercom, ChurnZero, and Stripe connected for retention ops ($29) — Industry: Customer Success, intermediate, Setup: 10 min
+- [Creative Stack](https://clipmarts.com/product/creative-mcp-bundle): Figma, Canva, and DAM connected for design team workflows ($29) — Industry: Creative, intermediate, Setup: 10 min
+- [Education Stack](https://clipmarts.com/product/education-mcp-bundle): Canvas LMS, Google Classroom, and Notion wired for course delivery ($29) — Industry: Education, intermediate, Setup: 10 min
+- [E-commerce Stack](https://clipmarts.com/product/ecommerce-mcp-bundle): Shopify, Stripe, and ShipStation connected for store operations ($29) — Industry: Ecommerce, intermediate, Setup: 10 min
+- [Real Estate Stack](https://clipmarts.com/product/real-estate-mcp-bundle): MLS feeds, DocuSign, and CRM connected for property transactions ($29) — Industry: Real Estate, intermediate, Setup: 10 min
+
+### Workflow Recipes (14 products)
+
+- [One-Person Agency](https://clipmarts.com/product/one-person-agency): Full client engagement automation for solo consultants (Free) — Industry: Operations, intermediate, Setup: 5 min
+- [Lead to Close](https://clipmarts.com/product/lead-to-close): End-to-end sales workflow from lead capture to deal close ($29) — Industry: Sales, intermediate, Setup: 5 min
+- [Bug to Deploy](https://clipmarts.com/product/bug-to-deploy): Bug fix workflow from report to production deploy ($9) — Industry: Engineering, intermediate, Setup: 3 min
+- [Hire to Onboard](https://clipmarts.com/product/hire-to-onboard): Full hiring workflow from job posting to day-one onboarding ($29) — Industry: Hr, intermediate, Setup: 5 min
+- [Invoice to Reconcile](https://clipmarts.com/product/invoice-to-reconcile): Invoice processing from receipt to bank reconciliation ($9) — Industry: Finance, intermediate, Setup: 3 min
+- [Ticket to Resolution](https://clipmarts.com/product/ticket-to-resolution): Support ticket workflow from creation to customer satisfaction ($9) — Industry: Customer Success, beginner, Setup: 3 min
+- [Content Calendar to Publish](https://clipmarts.com/product/content-calendar-to-publish): Content workflow from calendar planning to multi-channel distribution ($9) — Industry: Marketing, intermediate, Setup: 5 min
+- [Patient Intake to Chart](https://clipmarts.com/product/patient-intake-to-chart): Patient workflow from intake forms to completed chart notes ($9) — Industry: Healthcare, intermediate, Setup: 5 min
+- [Data to Dashboard](https://clipmarts.com/product/data-to-dashboard): Transform raw data into interactive dashboards with automated pipelines ($9) — Industry: Data Analytics, intermediate, Setup: 5 min
+- [Brief to Creative](https://clipmarts.com/product/brief-to-creative): Creative workflow from brief to final deliverables across formats ($9) — Industry: Creative, intermediate, Setup: 5 min
+- [Compliance Review to Sign](https://clipmarts.com/product/compliance-review-to-sign): Legal compliance workflow from document review to signed approval ($29) — Industry: Legal, advanced, Setup: 5 min
+- [Enrollment to Course](https://clipmarts.com/product/enrollment-to-course): Student workflow from enrollment to first lesson completion ($9) — Industry: Education, beginner, Setup: 5 min
+- [Listing to Sale](https://clipmarts.com/product/listing-to-sale): E-commerce workflow from product listing to completed sale ($9) — Industry: Ecommerce, intermediate, Setup: 5 min
+- [Lead to Listing](https://clipmarts.com/product/lead-to-listing): Real estate workflow from lead capture to signed listing agreement ($9) — Industry: Real Estate, intermediate, Setup: 5 min
+
+## Category Details
+
+### Company Templates
+
+Deploy a full AI company in 10 minutes. Pre-built multi-agent company configurations ready to drop into Paperclip. Each template includes a company manifest, agent definitions, skill assignments, and workflow triggers. Pick a vertical, run one command, and you have a working AI company.
+
+Products: Content Marketing Agency, AI Development Shop, E-commerce Operations HQ, YouTube Content Factory, Crypto Trading Desk, Real Estate Lead Engine, Sales Pipeline HQ, Legal Ops Center, HR Recruiting Engine, Healthcare Clinic Ops, Education Course Factory, Data Analytics Bureau, Customer Success Hub, Design Studio, Finance Back Office, DevOps Command Center
+
+Browse: https://clipmarts.com/category/company-templates
+
+### Agent Skills
+
+Give your agents superpowers. Individual skill files that teach your agents specific workflows. From test-driven development to deep research, each skill is a focused CLAUDE.md-style instruction set that plugs into any Paperclip agent.
+
+Products: TDD Master Skill, Debug Detective, Code Review Pro, Research Analyst, Content Writer, Data Pipeline Analyst, Cold Outreach Writer, Contract Reviewer, SQL Query Builder, Patient Note Summarizer, Lesson Plan Builder, Financial Modeler, Incident Responder, Customer Health Scorer, SEO Auditor, API Integration Builder, Growth Hacker, PPC Campaign Strategist, Discovery Coach, Deal Strategist, UI Designer, UX Researcher, Sprint Prioritizer, Feedback Synthesizer, Accessibility Auditor, Performance Benchmarker, E-commerce Listing Optimizer, Real Estate Market Analyzer, Support Responder, Executive Summary Writer, Ad Creative Strategist
+
+Browse: https://clipmarts.com/category/agent-skills
+
+### CLAUDE.md Configs
+
+Battle-tested conventions, one file. Production-grade CLAUDE.md configuration files for different workflows and team sizes. Drop one file into your repo and instantly set coding standards, tool preferences, commit conventions, and guard rails.
+
+Products: Solopreneur Starter, Enterprise Dev Config, Content Creator Config, Data Science Config, Legal Writing Config, DevOps/SRE Config, Healthcare Compliance Config, Sales Team Config, Marketing Team Config, HR Team Config, Customer Success Config, E-commerce Config, Real Estate Config, Operations Config, Education Config, Finance Team Config
+
+Browse: https://clipmarts.com/category/claude-configs
+
+### MCP Bundles
+
+Connect everything, configure nothing. Curated bundles of MCP server configurations, pre-wired to work together. Each bundle includes server definitions, auth scaffolding, and a tested docker-compose for local development. Stop copy-pasting JSON; start shipping.
+
+Products: Productivity Stack, Developer Stack, Research Stack, Sales Stack, Finance Stack, Healthcare Stack, Analytics Stack, HR Stack, Marketing Stack, Legal Stack, Customer Success Stack, Creative Stack, Education Stack, E-commerce Stack, Real Estate Stack
+
+Browse: https://clipmarts.com/category/mcp-bundles
+
+### Workflow Recipes
+
+End-to-end automation, zero glue code. Complete automation recipes that chain agents, skills, and MCP servers into repeatable workflows. Each recipe includes trigger definitions, step-by-step agent orchestration, and output routing.
+
+Products: One-Person Agency, Lead to Close, Bug to Deploy, Hire to Onboard, Invoice to Reconcile, Ticket to Resolution, Content Calendar to Publish, Patient Intake to Chart, Data to Dashboard, Brief to Creative, Compliance Review to Sign, Enrollment to Course, Listing to Sale, Lead to Listing
+
+Browse: https://clipmarts.com/category/workflow-recipes
+
+## FAQ
+
+### What is Paperclip?
+
+Paperclip (paperclip.ing) is an open-source orchestration platform for running teams of AI agents as employees — a "zero-human company" framework with 16.8K GitHub stars.
+
+### Is ClipMarts affiliated with Paperclip?
+
+No. ClipMarts is an independent, third-party marketplace. We are not affiliated with Paperclip, OpenClaw, or Anthropic.
+
+### How do I install a product?
+
+Each product includes a README with specific instructions. Generally: download the files, copy them into your project directory, and follow the quick-start guide.
+
+### Can I get a refund?
+
+Yes. If a product doesn't work as described, contact us within 14 days for a full refund. No questions asked.
+
+### Can I customize the templates?
+
+Absolutely. Every config file is plain text — YAML, Markdown, or JSON. Modify agents, skills, workflows, and settings to fit your use case.
+
+### How are products tested?
+
+Each product is deployed in a test environment, verified against its documented use case, and checked for security issues before listing.
+
+## Pricing
+
+All purchases are one-time payments. No subscriptions or recurring fees. Every purchase includes a 14-day refund guarantee.
+
+- **Free ($0)**: Open-source configs and starter templates. 9 products available.
+- **Individual ($9–$19)**: Focused skills, configs, and recipes for specific workflows. 44 products available.
+- **Professional ($29–$39)**: Pre-wired MCP bundles that connect your entire tool stack. 24 products available.
+- **Enterprise ($49–$99)**: Full company templates with multi-agent teams ready to deploy. 15 products available.
+
+## Contact
+
+- Website: https://clipmarts.com
+- About: https://clipmarts.com/about
+- Browse: https://clipmarts.com/browse
+- Contact: https://clipmarts.com/contact
+- Pricing: https://clipmarts.com/pricing
+
+## Optional
+
+- Sitemap: https://clipmarts.com/sitemap.xml
+- Robots: https://clipmarts.com/robots.txt
+- LLMs: https://clipmarts.com/llms.txt
