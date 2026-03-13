@@ -104,17 +104,14 @@ Priority: nearest warehouse to shipping address, then highest stock level, then 
 | International | 7-14 business days | Calculated at checkout | DHL Express / UPS Worldwide |
 
 ### Fulfillment SLA
-- Orders placed before 2 PM local warehouse time ship same day
-- Orders placed after 2 PM ship next business day
+- Orders before 2 PM local warehouse time: same-day ship | After 2 PM: next business day
 - Weekend orders processed Monday morning
-- Tracking number provided to customer within 4 hours of shipment
-- Shipping confirmation email with tracking link sent automatically via Klaviyo
+- Tracking number to customer within 4 hours of shipment (Klaviyo automated email)
 
 ### Shipping Restrictions
-- Hazardous materials: flag in PIM, use compliant carriers only
-- Oversized items: separate shipping calculation, no free shipping eligibility
-- PO Box addresses: USPS only, no UPS/FedEx
-- International orders: duties and taxes calculated at checkout (DDP preferred)
+- Hazardous materials: flag in PIM, compliant carriers only
+- Oversized items: separate calculation, no free shipping | PO Box: USPS only
+- International: duties and taxes calculated at checkout (DDP preferred)
 
 ## Return and Refund Policies
 
@@ -134,8 +131,7 @@ Priority: nearest warehouse to shipping address, then highest stock level, then 
 | Store credit requested | Immediate | Store credit (gift card) |
 
 ### Non-Returnable Items
-- Gift cards, final sale items, perishables, intimate apparel, custom/personalized products
-- Clearly marked on product page and in checkout flow
+Gift cards, final sale, perishables, intimate apparel, custom/personalized -- clearly marked on product page.
 
 ## Marketplace Integration Patterns
 

@@ -101,10 +101,8 @@ Every course must include: Syllabus, Start Here orientation module (welcome vide
 - Minimum contrast ratio: 4.5:1 for normal text, 3:1 for large text
 
 ### Video and Audio Accessibility
-- All videos must have synchronized captions (auto-generated + human review)
-- Caption accuracy target: 99% (review auto-captions for technical vocabulary)
-- Audio descriptions provided for visual-only content
-- Transcripts available for all audio and video content
+- All videos must have synchronized captions (auto-generated + human review, 99% accuracy target)
+- Audio descriptions for visual-only content, transcripts for all media
 - Media player must be keyboard navigable
 
 ### Course Design Accessibility

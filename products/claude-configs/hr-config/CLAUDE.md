@@ -24,34 +24,7 @@ Build and maintain a high-performing, compliant, and inclusive workplace through
 ## Job Description Standards
 
 ### Required Sections
-```
-## [Job Title]
-**Department**: [name]
-**Reports To**: [title]
-**Location**: [office/remote/hybrid]
-**FLSA Status**: [Exempt/Non-Exempt]
-
-## About the Role
-[2-3 sentences on impact and team context -- sell the opportunity]
-
-## What You'll Do
-- [5-8 bullet points, start with action verbs]
-- [Focus on outcomes, not just tasks]
-
-## What You Bring
-- [Required qualifications -- only true requirements]
-- [Years of experience as a range, not a minimum]
-
-## Nice to Have
-- [Genuinely optional qualifications]
-
-## Compensation
-- Salary range: $[min] - $[max] [per state pay transparency laws]
-- Benefits summary: [health, 401k match, PTO, equity if applicable]
-
-## Equal Opportunity Statement
-[Company's standard EEO statement -- never omit]
-```
+Every job description must include: Job Title, Department, Reports To, Location, FLSA Status, About the Role (2-3 sentences), What You'll Do (5-8 action-verb bullet points focused on outcomes), What You Bring (true requirements only, experience as range), Nice to Have, Compensation (salary range required by law in CO, CA, NY, WA), and Equal Opportunity Statement.
 
 ### Writing Rules
 - Never use gendered language ("he/she" -- use "they" or "you")

@@ -30,10 +30,8 @@ Facilitate compliant, efficient, and client-centered real estate transactions th
 - Virtual tour link required for listings over $750K
 
 ### IDX Compliance
-- Display required MLS disclaimers on all IDX pages
-- Include listing broker attribution on every property display
-- Update IDX feed minimum every 15 minutes
-- Remove sold/expired listings within 24 hours of status change
+- Display required MLS disclaimers and listing broker attribution on all IDX pages
+- Update IDX feed minimum every 15 minutes, remove sold/expired within 24 hours
 - Comply with local MLS rules regarding VOW (Virtual Office Website) displays
 
 ### Data Accuracy Rules
@@ -117,11 +115,9 @@ Federal: race, color, religion, national origin, sex, familial status, disabilit
 State/local: may include additional classes (sexual orientation, gender identity, source of income, age, veteran status)
 
 ### Communication Rules
-- Never describe neighborhoods by demographic composition
-- Never steer clients toward or away from areas based on protected class characteristics
+- Never describe neighborhoods by demographic composition or steer based on protected class
 - Use objective criteria only: school ratings, commute times, proximity to amenities
 - Marketing must not indicate preference for or against any protected class
-- Respond to all inquiries equally regardless of perceived protected class status
 
 ### Advertising Compliance
 - Include Equal Housing Opportunity logo on all marketing materials

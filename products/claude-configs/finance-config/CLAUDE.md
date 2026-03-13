@@ -25,55 +25,15 @@ Maintain accurate, timely, and compliant financial records that enable informed 
 ## Chart of Accounts Structure
 
 ### Account Numbering Convention
-```
-1000-1999  Assets
-  1000-1099  Cash and Cash Equivalents
-  1100-1199  Accounts Receivable
-  1200-1299  Prepaid Expenses
-  1300-1399  Fixed Assets
-  1400-1499  Accumulated Depreciation
-  1500-1599  Other Assets
-
-2000-2999  Liabilities
-  2000-2099  Accounts Payable
-  2100-2199  Accrued Liabilities
-  2200-2299  Deferred Revenue
-  2300-2399  Current Portion of Long-Term Debt
-  2400-2499  Long-Term Debt
-  2500-2599  Other Liabilities
-
-3000-3999  Equity
-  3000-3099  Common Stock and APIC
-  3100-3199  Retained Earnings
-  3200-3299  Other Comprehensive Income
-
-4000-4999  Revenue
-  4000-4099  Subscription Revenue
-  4100-4199  Professional Services Revenue
-  4200-4299  Other Revenue
-
-5000-5999  Cost of Goods Sold
-  5000-5099  Hosting and Infrastructure
-  5100-5199  Customer Support Costs
-  5200-5299  Third-Party Licenses (COGS)
-
-6000-6999  Operating Expenses
-  6000-6099  Salaries and Wages
-  6100-6199  Benefits and Payroll Taxes
-  6200-6299  Rent and Facilities
-  6300-6399  Software and Subscriptions
-  6400-6499  Professional Services (Legal, Accounting)
-  6500-6599  Marketing and Advertising
-  6600-6699  Travel and Entertainment
-  6700-6799  Depreciation and Amortization
-  6800-6899  Insurance
-  6900-6999  Other Operating Expenses
-
-7000-7999  Other Income/Expense
-  7000-7099  Interest Income
-  7100-7199  Interest Expense
-  7200-7299  Foreign Exchange Gains/Losses
-```
+| Range | Category | Sub-ranges |
+|-------|----------|------------|
+| 1000-1999 | Assets | Cash (1000), AR (1100), Prepaids (1200), Fixed Assets (1300), Accum Depr (1400) |
+| 2000-2999 | Liabilities | AP (2000), Accrued (2100), Deferred Rev (2200), Debt (2300-2499) |
+| 3000-3999 | Equity | Common Stock/APIC (3000), Retained Earnings (3100), OCI (3200) |
+| 4000-4999 | Revenue | Subscription (4000), Professional Services (4100), Other (4200) |
+| 5000-5999 | COGS | Hosting (5000), Support Costs (5100), Third-Party Licenses (5200) |
+| 6000-6999 | OpEx | Salaries (6000), Benefits (6100), Rent (6200), Software (6300), Professional Services (6400), Marketing (6500), T&E (6600), D&A (6700), Insurance (6800) |
+| 7000-7999 | Other | Interest Income (7000), Interest Expense (7100), FX Gains/Losses (7200) |
 
 ### Account Creation Rules
 - New accounts require Controller approval with written justification
@@ -84,20 +44,11 @@ Maintain accurate, timely, and compliant financial records that enable informed 
 
 ## Reconciliation Procedures
 
-### Monthly Reconciliation Schedule
-| Reconciliation | Owner | Due Date | Frequency |
-|---------------|-------|----------|-----------|
-| Bank reconciliation (all accounts) | Staff Accountant | WD 3 | Monthly |
-| Credit card reconciliation | Staff Accountant | WD 3 | Monthly |
-| Accounts receivable aging | AR Specialist | WD 5 | Monthly |
-| Accounts payable aging | AP Specialist | WD 5 | Monthly |
-| Deferred revenue roll-forward | Revenue Accountant | WD 7 | Monthly |
-| Prepaid expense amortization | Staff Accountant | WD 5 | Monthly |
-| Fixed asset register | Staff Accountant | WD 7 | Monthly |
-| Intercompany eliminations | Senior Accountant | WD 8 | Monthly |
-| Payroll reconciliation to GL | Payroll / Accounting | WD 5 | Monthly |
-
-*WD = Working Day of the following month*
+### Monthly Reconciliation Schedule (WD = Working Day of following month)
+- **WD 3**: Bank and credit card reconciliations (Staff Accountant)
+- **WD 5**: AR aging, AP aging, prepaids, payroll to GL
+- **WD 7**: Deferred revenue roll-forward, fixed asset register
+- **WD 8**: Intercompany eliminations (Senior Accountant)
 
 ### Reconciliation Standards
 - Every balance sheet account reconciled monthly (no exceptions)

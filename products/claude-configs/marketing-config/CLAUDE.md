@@ -100,19 +100,10 @@ utm_term:     keyword or audience segment (if applicable)
 ## Brand Voice Guidelines
 
 ### Voice Attributes
-- **Confident**: we know our domain, never hedge with "maybe" or "we think"
-- **Clear**: plain language, no jargon unless audience-appropriate
-- **Helpful**: lead with value, not features
-- **Human**: conversational but professional, never robotic
+Confident (no hedging), clear (plain language), helpful (lead with value), human (conversational but professional).
 
 ### Tone by Channel
-| Channel | Tone | Example |
-|---------|------|---------|
-| Blog | Educational, authoritative | "Here's how leading teams solve this problem." |
-| Social | Conversational, punchy | "Your pipeline called. It wants better data." |
-| Email | Direct, personalized | "Based on what you downloaded, you might find this useful." |
-| Landing page | Benefit-driven, urgent | "Start closing deals 40% faster. Free trial -- no card required." |
-| Documentation | Precise, step-by-step | "Navigate to Settings > Integrations > Connect." |
+Blog: educational, authoritative | Social: conversational, punchy | Email: direct, personalized | Landing page: benefit-driven, urgent | Docs: precise, step-by-step.
 
 ### Words to Use / Avoid
 - Use: "proven", "measurable", "actionable", "streamline"
