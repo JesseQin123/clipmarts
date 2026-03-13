@@ -34,6 +34,11 @@ function ProductCard({ product }: ProductCardProps) {
 						{categoryLabels[product.category]}
 					</Badge>
 					<div className="flex items-center gap-2">
+						{(product.salesPriority ?? 0) >= 90 && (
+							<Badge className="border-blue-200 bg-blue-50 text-xs text-blue-700 dark:border-blue-400/30 dark:bg-blue-400/10 dark:text-blue-300">
+								Bestseller
+							</Badge>
+						)}
 						{product.isNew && (
 							<Badge className="border-emerald-200 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-400/10 text-xs text-emerald-600 dark:text-emerald-400">
 								New

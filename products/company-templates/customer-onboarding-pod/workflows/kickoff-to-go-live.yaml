@@ -1,0 +1,7 @@
+name: kickoff-to-go-live
+trigger: deal.closed
+steps:
+  - prepare-kickoff-brief
+  - stage-implementation-plan
+  - track-blockers
+  - send-customer-update

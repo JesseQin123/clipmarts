@@ -6,9 +6,11 @@ import { ProductGrid } from "@/components/browse/product-grid";
 import { SearchBar } from "@/components/browse/search-bar";
 import { SortSelect } from "@/components/browse/sort-select";
 import { Container } from "@/components/layout/container";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/products";
 import { filterProducts } from "@/lib/search";
 import type { FilterState } from "@/types/product";
+
+const products = getProducts();
 
 const defaultFilters: FilterState = {
 	query: "",

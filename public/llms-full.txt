@@ -1,11 +1,11 @@
 # ClipMarts - AI Agent Marketplace
 
-> ClipMarts is a curated third-party marketplace for AI agent infrastructure. As of March 13, 2026, the catalog includes 237 production-ready products across 5 categories for Paperclip-style AI companies, reusable agent skills, CLAUDE.md operating configs, MCP bundles, and workflow recipes.
+> ClipMarts is a curated third-party marketplace for AI agent infrastructure. As of March 13, 2026, the catalog includes 247 production-ready products across 5 categories for Paperclip-style AI companies, reusable agent skills, CLAUDE.md operating configs, MCP bundles, and workflow recipes.
 
 ## Catalog Summary
 
-- Total products: 237
-- Company templates: 29
+- Total products: 247
+- Company templates: 39
 - Agent skills: 163
 - CLAUDE.md configs: 16
 - MCP bundles: 15
@@ -31,11 +31,24 @@ This catalog was expanded with 132 imported high-value skills and 13 new company
 - Game liveops
 - Developer relations
 
+It has since been expanded again with another 10 vertical company packages focused on:
+
+- bookkeeping operations
+- procurement command and vendor controls
+- cybersecurity response
+- healthcare growth with compliance review
+- commercial real-estate deal support
+- private-equity diligence
+- customer onboarding
+- creator repurposing
+- franchise growth
+- revenue operations
+
 ## Category Detail
 
 ### Company Templates
 
-29 multi-agent company packages for teams that want a ready-to-run AI org structure.
+39 multi-agent company packages for teams that want a ready-to-run AI org structure.
 
 Highlighted templates:
 - AI Development Shop
@@ -46,6 +59,9 @@ Highlighted templates:
 - Fintech Back Office Grid
 - Logistics Control Tower
 - Cross-Border E-commerce Desk
+- Bookkeeping Ops Studio
+- Cybersecurity Response Bureau
+- Revenue Ops Nerve Center
 - Spatial Product Studio
 - Developer Relations Engine
 

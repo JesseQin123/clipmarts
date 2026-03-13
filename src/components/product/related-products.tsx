@@ -15,6 +15,15 @@ const categoryLabels: Record<string, string> = {
 function RelatedProducts({ product }: { product: Product }) {
 	const related = getProductsByCategory(product.category)
 		.filter((p) => p.slug !== product.slug)
+		.sort((a, b) => {
+			const sameIndustryDiff =
+				Number(b.industry === product.industry) -
+				Number(a.industry === product.industry);
+			if (sameIndustryDiff !== 0) return sameIndustryDiff;
+			const priorityDiff = (b.salesPriority ?? 0) - (a.salesPriority ?? 0);
+			if (priorityDiff !== 0) return priorityDiff;
+			return a.name.localeCompare(b.name);
+		})
 		.slice(0, 4);
 
 	if (related.length === 0) return null;

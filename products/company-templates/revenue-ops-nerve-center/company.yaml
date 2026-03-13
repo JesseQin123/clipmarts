@@ -1,0 +1,34 @@
+name: revenue-ops-nerve-center
+version: "1.0"
+description: A revenue-operations template for SaaS and services teams that need tighter handoffs between pipeline management, account planning, and executive reporting without building a custom internal system first.
+
+agents:
+  - id: sales-pipeline-analyst
+    role: "Pipeline Analyst"
+    prompt_file: "agents/sales-pipeline-analyst.md"
+    source_skill: "sales/sales-pipeline-analyst.md"
+  - id: sales-account-strategist
+    role: "Account Strategist"
+    prompt_file: "agents/sales-account-strategist.md"
+    source_skill: "sales/sales-account-strategist.md"
+  - id: support-analytics-reporter
+    role: "Analytics Reporter"
+    prompt_file: "agents/support-analytics-reporter.md"
+    source_skill: "support/support-analytics-reporter.md"
+  - id: sales-engineer
+    role: "Sales Engineer"
+    prompt_file: "agents/sales-engineer.md"
+    source_skill: "sales/sales-engineer.md"
+  - id: project-management-project-shepherd
+    role: "Project Shepherd"
+    prompt_file: "agents/project-management-project-shepherd.md"
+    source_skill: "project-management/project-management-project-shepherd.md"
+
+workflows:
+  - id: weekly-revenue-review
+    trigger: cron.weekly
+    actions:
+      - refresh-pipeline-health
+      - map-expansion-risk
+      - package-forecast-summary
+      - assign-follow-up-actions

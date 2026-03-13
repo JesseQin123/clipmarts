@@ -1,0 +1,34 @@
+name: private-equity-diligence-cell
+version: "1.0"
+description: A diligence support template for PE firms, search funds, and corporate development teams that need faster operating reviews, cleaner memos, and less manual analyst formatting.
+
+agents:
+  - id: data-consolidation-agent
+    role: "Data Consolidation Agent"
+    prompt_file: "agents/data-consolidation-agent.md"
+    source_skill: "specialized/data-consolidation-agent.md"
+  - id: support-finance-tracker
+    role: "Finance Tracker"
+    prompt_file: "agents/support-finance-tracker.md"
+    source_skill: "support/support-finance-tracker.md"
+  - id: compliance-auditor
+    role: "Compliance Auditor"
+    prompt_file: "agents/compliance-auditor.md"
+    source_skill: "specialized/compliance-auditor.md"
+  - id: support-executive-summary-generator
+    role: "Executive Summary Generator"
+    prompt_file: "agents/support-executive-summary-generator.md"
+    source_skill: "support/support-executive-summary-generator.md"
+  - id: specialized-document-generator
+    role: "Document Generator"
+    prompt_file: "agents/specialized-document-generator.md"
+    source_skill: "specialized/specialized-document-generator.md"
+
+workflows:
+  - id: diligence-sprint
+    trigger: target.opened
+    actions:
+      - collect-operating-data
+      - flag-risk-areas
+      - prepare-investment-memo
+      - route-summary-to-partners

@@ -38,8 +38,13 @@ function sortProducts(
 	switch (sort) {
 		case "popular":
 			return sorted.sort((a, b) => {
+				const priorityDiff = (b.salesPriority ?? 0) - (a.salesPriority ?? 0);
+				if (priorityDiff !== 0) return priorityDiff;
 				if (a.featured !== b.featured) return a.featured ? -1 : 1;
-				return 0;
+				if ((b.downloads ?? 0) !== (a.downloads ?? 0)) {
+					return (b.downloads ?? 0) - (a.downloads ?? 0);
+				}
+				return a.name.localeCompare(b.name);
 			});
 		case "price-low":
 			return sorted.sort((a, b) => a.price - b.price);

@@ -8,6 +8,7 @@ import { ProductContents } from "@/components/product/product-contents";
 import { ProductHero } from "@/components/product/product-hero";
 import { ProductMeta } from "@/components/product/product-meta";
 import { ProductPreview } from "@/components/product/product-preview";
+import { ProductSalesDetails } from "@/components/product/product-sales-details";
 import { RelatedProducts } from "@/components/product/related-products";
 import { ShareButtons } from "@/components/shared/share-buttons";
 import { Badge } from "@/components/ui/badge";
@@ -84,6 +85,7 @@ export default async function ProductPage({ params }: PageProps) {
 					)}
 
 					<ProductMeta product={product} />
+					<ProductSalesDetails product={product} />
 					<OrgChartPreview product={product} />
 					<ProductContents contents={product.contents} />
 					<ProductPreview

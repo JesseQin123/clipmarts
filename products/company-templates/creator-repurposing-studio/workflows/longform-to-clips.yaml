@@ -1,0 +1,7 @@
+name: longform-to-clips
+trigger: episode.published
+steps:
+  - extract-content-angles
+  - draft-short-form-cuts
+  - package-social-assets
+  - queue-distribution-report

@@ -1,0 +1,34 @@
+name: healthcare-growth-compliance-studio
+version: "1.0"
+description: A healthcare growth template for clinics, specialty providers, and health brands that need compliant marketing output, channel planning, and performance reporting without risking review chaos.
+
+agents:
+  - id: healthcare-marketing-compliance
+    role: "Healthcare Marketing Compliance Specialist"
+    prompt_file: "agents/healthcare-marketing-compliance.md"
+    source_skill: "specialized/healthcare-marketing-compliance.md"
+  - id: marketing-seo-specialist
+    role: "SEO Specialist"
+    prompt_file: "agents/marketing-seo-specialist.md"
+    source_skill: "marketing/marketing-seo-specialist.md"
+  - id: marketing-linkedin-content-creator
+    role: "LinkedIn Content Creator"
+    prompt_file: "agents/marketing-linkedin-content-creator.md"
+    source_skill: "marketing/marketing-linkedin-content-creator.md"
+  - id: marketing-podcast-strategist
+    role: "Podcast Strategist"
+    prompt_file: "agents/marketing-podcast-strategist.md"
+    source_skill: "marketing/marketing-podcast-strategist.md"
+  - id: support-analytics-reporter
+    role: "Analytics Reporter"
+    prompt_file: "agents/support-analytics-reporter.md"
+    source_skill: "support/support-analytics-reporter.md"
+
+workflows:
+  - id: compliant-campaign-loop
+    trigger: campaign.requested
+    actions:
+      - review-claims-risk
+      - draft-channel-content
+      - package-approval-notes
+      - publish-reporting-brief

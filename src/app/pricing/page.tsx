@@ -2,7 +2,8 @@ import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/products";
+import { getTierCounts } from "@/lib/pricing";
 import { generateFAQSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -14,72 +15,71 @@ export const metadata: Metadata = {
 	},
 };
 
+const products = getProducts();
+const tierCounts = getTierCounts(products.map((product) => product.price));
+
 const tiers = [
 	{
 		name: "Free",
 		price: "$0",
-		description: "Get started with open-source configs and starter templates.",
+		description: "Evaluate the workflow and install a starter without procurement friction.",
 		highlight: false,
 		features: [
-			"Open-source CLAUDE.md configs",
-			"Starter workflow recipes",
-			"Community agent skills",
+			"Open-source configs and starter recipes",
+			"Good for trial installs and internal demos",
+			"Useful before standardizing a wider rollout",
 			"Basic setup guides",
 		],
 		cta: "Browse Free Products",
 		href: "/browse",
-		count: products.filter((p) => p.price === 0).length,
+		count: tierCounts.free,
 	},
 	{
-		name: "Individual",
-		price: "$9 - $19",
-		description: "Focused skills, configs, and recipes for specific workflows.",
+		name: "Starter Skill",
+		price: "$9",
+		description: "Buy a single high-value behavior for one role, workflow, or specialist agent.",
 		highlight: false,
 		features: [
-			"Production-tested agent skills",
-			"Industry-specific CLAUDE.md configs",
-			"End-to-end workflow recipes",
+			"Focused skills and playbooks",
+			"Best for founders and lean operators",
+			"Fastest path to testing a role-specific package",
 			"Detailed documentation",
-			"Billing issue protection",
 		],
-		cta: "Browse Skills & Recipes",
+		cta: "Browse Starter Products",
 		href: "/category/agent-skills",
-		count: products.filter((p) => p.price > 0 && p.price <= 19).length,
+		count: tierCounts.starter,
 	},
 	{
-		name: "Professional",
-		price: "$29 - $39",
-		description: "Pre-wired MCP bundles that connect your entire tool stack.",
+		name: "Operator Pack",
+		price: "$29",
+		description:
+			"Higher-value skills and bundled systems for teams running repeatable workflows.",
 		highlight: true,
 		features: [
-			"Curated MCP server bundles",
-			"Auth scaffolding included",
-			"Docker-compose for local dev",
-			"Multi-tool integration configs",
-			"Setup scripts & guides",
-			"Billing issue protection",
+			"Higher-leverage skills and integration bundles",
+			"Best for departments, agencies, and ops teams",
+			"Strong fit for recurring business processes",
+			"Setup scripts and implementation notes",
 		],
-		cta: "Browse MCP Bundles",
-		href: "/category/mcp-bundles",
-		count: products.filter((p) => p.price >= 29 && p.price <= 39).length,
+		cta: "Browse Operator Packs",
+		href: "/browse?priceRange=20-50",
+		count: tierCounts.operator,
 	},
 	{
-		name: "Enterprise",
-		price: "$49 - $99",
+		name: "Company OS",
+		price: "$79",
 		description:
-			"Full company templates with multi-agent teams ready to deploy.",
+			"Full company templates with multi-agent teams ready to deploy for a specific vertical.",
 		highlight: false,
 		features: [
-			"Complete company.yaml manifest",
-			"6-9 pre-configured agents",
-			"Workflow triggers & routing",
-			"Industry-optimized configs",
-			"Production deployment guide",
-			"Billing issue protection",
+			"Multi-agent company template",
+			"Industry-specific roles and workflows",
+			"Best for operators replacing process headcount",
+			"Deployment guide and business-ready structure",
 		],
-		cta: "Browse Templates",
+		cta: "Browse Company OS Packs",
 		href: "/category/company-templates",
-		count: products.filter((p) => p.price >= 49).length,
+		count: tierCounts.company,
 	},
 ];
 

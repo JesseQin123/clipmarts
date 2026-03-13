@@ -1,0 +1,7 @@
+name: weekly-revenue-review
+trigger: cron.weekly
+steps:
+  - refresh-pipeline-health
+  - map-expansion-risk
+  - package-forecast-summary
+  - assign-follow-up-actions

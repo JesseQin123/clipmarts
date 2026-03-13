@@ -1,0 +1,35 @@
+name: procurement-command-desk
+version: "1.0"
+description: A procurement-focused operations template for teams managing vendors, approvals, supplier follow-up, and internal purchasing requests. Designed for organizations that need more discipline without building a full procurement department.
+
+agents:
+  - id: supply-chain-strategist
+    role: "Supply Chain Strategist"
+    prompt_file: "agents/supply-chain-strategist.md"
+    source_skill: "specialized/supply-chain-strategist.md"
+  - id: accounts-payable-agent
+    role: "Accounts Payable Agent"
+    prompt_file: "agents/accounts-payable-agent.md"
+    source_skill: "specialized/accounts-payable-agent.md"
+  - id: compliance-auditor
+    role: "Compliance Auditor"
+    prompt_file: "agents/compliance-auditor.md"
+    source_skill: "specialized/compliance-auditor.md"
+  - id: specialized-document-generator
+    role: "Document Generator"
+    prompt_file: "agents/specialized-document-generator.md"
+    source_skill: "specialized/specialized-document-generator.md"
+  - id: project-management-project-shepherd
+    role: "Project Shepherd"
+    prompt_file: "agents/project-management-project-shepherd.md"
+    source_skill: "project-management/project-management-project-shepherd.md"
+
+workflows:
+  - id: vendor-approval-cycle
+    trigger: request.submitted
+    actions:
+      - validate-vendor-data
+      - check-policy-rules
+      - prepare-approval-pack
+      - route-for-owner-decision
+      - schedule-follow-up

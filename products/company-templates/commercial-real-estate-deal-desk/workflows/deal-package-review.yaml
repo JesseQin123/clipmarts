@@ -1,0 +1,7 @@
+name: deal-package-review
+trigger: opportunity.updated
+steps:
+  - refresh-stakeholder-map
+  - prepare-property-summary
+  - draft-proposal-pack
+  - send-next-step-brief

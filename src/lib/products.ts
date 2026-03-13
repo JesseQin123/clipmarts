@@ -5,40 +5,51 @@ import {
 	newSlugs,
 	trendingSlugs,
 } from "@/data/featured";
+import { productSalesProfilesBySlug } from "@/data/product-sales";
 import { products } from "@/data/products";
+import { getPriceTier } from "@/lib/pricing";
 import type { CategorySlug, Product } from "@/types/product";
 
+const enrichedProducts: Product[] = products.map((product) => {
+	const salesProfile = productSalesProfilesBySlug[product.slug];
+	return {
+		...product,
+		...salesProfile,
+		priceTier: getPriceTier(product.price).key,
+	};
+});
+
 export function getProducts(): Product[] {
-	return products;
+	return enrichedProducts;
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
-	return products.find((p) => p.slug === slug);
+	return enrichedProducts.find((p) => p.slug === slug);
 }
 
 export function getProductsByCategory(category: CategorySlug): Product[] {
-	return products.filter((p) => p.category === category);
+	return enrichedProducts.filter((p) => p.category === category);
 }
 
 export function getFeaturedProducts(): Product[] {
 	return featuredSlugs
-		.map((slug) => products.find((p) => p.slug === slug))
+		.map((slug) => enrichedProducts.find((p) => p.slug === slug))
 		.filter((p): p is Product => p !== undefined);
 }
 
 export function getNewProducts(): Product[] {
 	return newSlugs
-		.map((slug) => products.find((p) => p.slug === slug))
+		.map((slug) => enrichedProducts.find((p) => p.slug === slug))
 		.filter((p): p is Product => p !== undefined);
 }
 
 export function getAllSlugs(): string[] {
-	return products.map((p) => p.slug);
+	return enrichedProducts.map((p) => p.slug);
 }
 
 export function getCategoriesWithCounts() {
 	return categories.map((cat) => ({
 		...cat,
-		productCount: products.filter((p) => p.category === cat.slug).length,
+		productCount: enrichedProducts.filter((p) => p.category === cat.slug).length,
 	}));
 }

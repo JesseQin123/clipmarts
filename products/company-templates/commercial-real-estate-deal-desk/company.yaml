@@ -1,0 +1,34 @@
+name: commercial-real-estate-deal-desk
+version: "1.0"
+description: A commercial real-estate operations template for brokerages, advisory firms, and investment teams that need cleaner deal packaging, proposal support, and multi-stakeholder coordination.
+
+agents:
+  - id: sales-account-strategist
+    role: "Account Strategist"
+    prompt_file: "agents/sales-account-strategist.md"
+    source_skill: "sales/sales-account-strategist.md"
+  - id: sales-proposal-strategist
+    role: "Proposal Strategist"
+    prompt_file: "agents/sales-proposal-strategist.md"
+    source_skill: "sales/sales-proposal-strategist.md"
+  - id: specialized-document-generator
+    role: "Document Generator"
+    prompt_file: "agents/specialized-document-generator.md"
+    source_skill: "specialized/specialized-document-generator.md"
+  - id: support-executive-summary-generator
+    role: "Executive Summary Generator"
+    prompt_file: "agents/support-executive-summary-generator.md"
+    source_skill: "support/support-executive-summary-generator.md"
+  - id: support-analytics-reporter
+    role: "Analytics Reporter"
+    prompt_file: "agents/support-analytics-reporter.md"
+    source_skill: "support/support-analytics-reporter.md"
+
+workflows:
+  - id: deal-package-review
+    trigger: opportunity.updated
+    actions:
+      - refresh-stakeholder-map
+      - prepare-property-summary
+      - draft-proposal-pack
+      - send-next-step-brief

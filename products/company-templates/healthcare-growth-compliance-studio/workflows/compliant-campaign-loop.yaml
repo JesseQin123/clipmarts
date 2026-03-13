@@ -1,0 +1,7 @@
+name: compliant-campaign-loop
+trigger: campaign.requested
+steps:
+  - review-claims-risk
+  - draft-channel-content
+  - package-approval-notes
+  - publish-reporting-brief

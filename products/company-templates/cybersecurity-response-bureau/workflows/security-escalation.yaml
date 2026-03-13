@@ -1,0 +1,7 @@
+name: security-escalation
+trigger: alert.raised
+steps:
+  - classify-threat
+  - open-incident-brief
+  - assign-response-owners
+  - prepare-leadership-update

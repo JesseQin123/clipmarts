@@ -1,11 +1,11 @@
 # ClipMarts - AI Agent Marketplace
 
-> ClipMarts is a curated third-party marketplace for AI agent infrastructure. It now offers 237 production-ready products across 5 categories: company templates, agent skills, CLAUDE.md configurations, MCP bundles, and workflow recipes.
+> ClipMarts is a curated third-party marketplace for AI agent infrastructure. It now offers 247 production-ready products across 5 categories: company templates, agent skills, CLAUDE.md configurations, MCP bundles, and workflow recipes.
 
 ## Snapshot
 
-- 237 products across 5 categories
-- 29 company templates
+- 247 products across 5 categories
+- 39 company templates
 - 163 agent skills
 - 16 CLAUDE.md configs
 - 15 MCP bundles
@@ -25,6 +25,10 @@
 - Mobile app growth
 - Government proposal workflows
 - Cross-border ecommerce
+- Cybersecurity response
+- Procurement and vendor ops
+- Bookkeeping and finance ops
+- Revenue operations
 - Spatial computing and game development
 
 ## Browse

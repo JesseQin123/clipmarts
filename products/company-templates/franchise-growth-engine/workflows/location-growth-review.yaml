@@ -1,0 +1,7 @@
+name: location-growth-review
+trigger: cron.weekly
+steps:
+  - refresh-local-search-gaps
+  - review-campaign-variance
+  - queue-next-tests
+  - send-location-scorecard

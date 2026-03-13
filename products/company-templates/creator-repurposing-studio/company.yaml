@@ -1,0 +1,34 @@
+name: creator-repurposing-studio
+version: "1.0"
+description: A content-ops template for creators, agencies, and brand studios that want to multiply output from interviews, podcasts, webinars, and other long-form source material.
+
+agents:
+  - id: marketing-podcast-strategist
+    role: "Podcast Strategist"
+    prompt_file: "agents/marketing-podcast-strategist.md"
+    source_skill: "marketing/marketing-podcast-strategist.md"
+  - id: marketing-short-video-editing-coach
+    role: "Short-Video Editing Coach"
+    prompt_file: "agents/marketing-short-video-editing-coach.md"
+    source_skill: "marketing/marketing-short-video-editing-coach.md"
+  - id: design-visual-storyteller
+    role: "Visual Storyteller"
+    prompt_file: "agents/design-visual-storyteller.md"
+    source_skill: "design/design-visual-storyteller.md"
+  - id: marketing-social-media-strategist
+    role: "Social Media Strategist"
+    prompt_file: "agents/marketing-social-media-strategist.md"
+    source_skill: "marketing/marketing-social-media-strategist.md"
+  - id: support-analytics-reporter
+    role: "Analytics Reporter"
+    prompt_file: "agents/support-analytics-reporter.md"
+    source_skill: "support/support-analytics-reporter.md"
+
+workflows:
+  - id: longform-to-clips
+    trigger: episode.published
+    actions:
+      - extract-content-angles
+      - draft-short-form-cuts
+      - package-social-assets
+      - queue-distribution-report

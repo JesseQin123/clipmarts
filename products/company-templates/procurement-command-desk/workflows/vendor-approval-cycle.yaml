@@ -1,0 +1,8 @@
+name: vendor-approval-cycle
+trigger: request.submitted
+steps:
+  - validate-vendor-data
+  - check-policy-rules
+  - prepare-approval-pack
+  - route-for-owner-decision
+  - schedule-follow-up

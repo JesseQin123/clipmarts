@@ -1,4 +1,5 @@
 export type Difficulty = "beginner" | "intermediate" | "advanced";
+export type PriceTier = "free" | "starter" | "operator" | "company";
 
 export type Industry =
 	| "marketing"
@@ -44,6 +45,12 @@ export interface Product {
 	author?: string;
 	createdAt?: string;
 	downloads?: number;
+	priceTier?: PriceTier;
+	salesPriority?: number;
+	idealFor?: string[];
+	outcomes?: string[];
+	deliverables?: string[];
+	whyBuy?: string;
 }
 
 export interface Category {

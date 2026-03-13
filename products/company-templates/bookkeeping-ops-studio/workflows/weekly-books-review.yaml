@@ -1,0 +1,7 @@
+name: weekly-books-review
+trigger: cron.weekly
+steps:
+  - collect-ledger-data
+  - review-outstanding-payables
+  - compile-cash-summary
+  - send-leadership-report

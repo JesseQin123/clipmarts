@@ -1,0 +1,7 @@
+name: diligence-sprint
+trigger: target.opened
+steps:
+  - collect-operating-data
+  - flag-risk-areas
+  - prepare-investment-memo
+  - route-summary-to-partners

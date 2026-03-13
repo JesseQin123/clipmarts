@@ -698,6 +698,327 @@ const COMPANY_TEMPLATES = [
 			},
 		],
 	},
+	{
+		slug: "bookkeeping-ops-studio",
+		name: "Bookkeeping Ops Studio",
+		tagline:
+			"Cash visibility, payables, reporting, and close support for lean finance teams",
+		description:
+			"A bookkeeping and finance-ops template for agencies, service firms, and startups that need repeatable weekly reporting, cleaner payables motion, and less spreadsheet debt without adding headcount.",
+		industry: "finance",
+		price: 79,
+		difficulty: "advanced",
+		setupTime: "20 min",
+		tags: ["bookkeeping", "finance-ops", "cash-flow", "reporting", "close"],
+		roles: [
+			"specialized/accounts-payable-agent.md",
+			"support/support-finance-tracker.md",
+			"specialized/data-consolidation-agent.md",
+			"specialized/report-distribution-agent.md",
+			"project-management/project-manager-senior.md",
+		],
+		workflows: [
+			{
+				id: "weekly-books-review",
+				trigger: "cron.weekly",
+				actions: [
+					"collect-ledger-data",
+					"review-outstanding-payables",
+					"compile-cash-summary",
+					"send-leadership-report",
+				],
+			},
+		],
+	},
+	{
+		slug: "procurement-command-desk",
+		name: "Procurement Command Desk",
+		tagline:
+			"Vendor coordination, purchasing controls, and exception handling for operations teams",
+		description:
+			"A procurement-focused operations template for teams managing vendors, approvals, supplier follow-up, and internal purchasing requests. Designed for organizations that need more discipline without building a full procurement department.",
+		industry: "operations",
+		price: 79,
+		difficulty: "advanced",
+		setupTime: "20 min",
+		tags: ["procurement", "vendors", "operations", "approvals", "purchasing"],
+		roles: [
+			"specialized/supply-chain-strategist.md",
+			"specialized/accounts-payable-agent.md",
+			"specialized/compliance-auditor.md",
+			"specialized/specialized-document-generator.md",
+			"project-management/project-management-project-shepherd.md",
+		],
+		workflows: [
+			{
+				id: "vendor-approval-cycle",
+				trigger: "request.submitted",
+				actions: [
+					"validate-vendor-data",
+					"check-policy-rules",
+					"prepare-approval-pack",
+					"route-for-owner-decision",
+					"schedule-follow-up",
+				],
+			},
+		],
+	},
+	{
+		slug: "cybersecurity-response-bureau",
+		name: "Cybersecurity Response Bureau",
+		tagline:
+			"Threat triage, incident response, and reliability coverage for security-conscious teams",
+		description:
+			"A security operations template for SaaS teams, MSPs, and infrastructure-heavy companies that need stronger incident coordination, threat detection follow-up, and executive-ready reporting without standing up a full SOC.",
+		industry: "engineering",
+		price: 79,
+		difficulty: "advanced",
+		setupTime: "20 min",
+		tags: ["security", "incident-response", "threat-detection", "sre", "ops"],
+		roles: [
+			"engineering/engineering-security-engineer.md",
+			"engineering/engineering-threat-detection-engineer.md",
+			"engineering/engineering-incident-response-commander.md",
+			"engineering/engineering-sre.md",
+			"support/support-executive-summary-generator.md",
+		],
+		workflows: [
+			{
+				id: "security-escalation",
+				trigger: "alert.raised",
+				actions: [
+					"classify-threat",
+					"open-incident-brief",
+					"assign-response-owners",
+					"prepare-leadership-update",
+				],
+			},
+		],
+	},
+	{
+		slug: "healthcare-growth-compliance-studio",
+		name: "Healthcare Growth Compliance Studio",
+		tagline:
+			"Patient acquisition, compliant messaging, and reporting loops for regulated healthcare brands",
+		description:
+			"A healthcare growth template for clinics, specialty providers, and health brands that need compliant marketing output, channel planning, and performance reporting without risking review chaos.",
+		industry: "healthcare",
+		price: 79,
+		difficulty: "advanced",
+		setupTime: "20 min",
+		tags: ["healthcare", "growth", "compliance", "content", "reporting"],
+		roles: [
+			"specialized/healthcare-marketing-compliance.md",
+			"marketing/marketing-seo-specialist.md",
+			"marketing/marketing-linkedin-content-creator.md",
+			"marketing/marketing-podcast-strategist.md",
+			"support/support-analytics-reporter.md",
+		],
+		workflows: [
+			{
+				id: "compliant-campaign-loop",
+				trigger: "campaign.requested",
+				actions: [
+					"review-claims-risk",
+					"draft-channel-content",
+					"package-approval-notes",
+					"publish-reporting-brief",
+				],
+			},
+		],
+	},
+	{
+		slug: "commercial-real-estate-deal-desk",
+		name: "Commercial Real Estate Deal Desk",
+		tagline:
+			"Deal packaging, client materials, and stakeholder follow-up for CRE teams",
+		description:
+			"A commercial real-estate operations template for brokerages, advisory firms, and investment teams that need cleaner deal packaging, proposal support, and multi-stakeholder coordination.",
+		industry: "real-estate",
+		price: 79,
+		difficulty: "advanced",
+		setupTime: "20 min",
+		tags: ["commercial-real-estate", "deal-desk", "proposals", "buyers", "reporting"],
+		roles: [
+			"sales/sales-account-strategist.md",
+			"sales/sales-proposal-strategist.md",
+			"specialized/specialized-document-generator.md",
+			"support/support-executive-summary-generator.md",
+			"support/support-analytics-reporter.md",
+		],
+		workflows: [
+			{
+				id: "deal-package-review",
+				trigger: "opportunity.updated",
+				actions: [
+					"refresh-stakeholder-map",
+					"prepare-property-summary",
+					"draft-proposal-pack",
+					"send-next-step-brief",
+				],
+			},
+		],
+	},
+	{
+		slug: "private-equity-diligence-cell",
+		name: "Private Equity Diligence Cell",
+		tagline:
+			"Data gathering, executive summaries, and diligence packaging for investment teams",
+		description:
+			"A diligence support template for PE firms, search funds, and corporate development teams that need faster operating reviews, cleaner memos, and less manual analyst formatting.",
+		industry: "finance",
+		price: 79,
+		difficulty: "advanced",
+		setupTime: "20 min",
+		tags: ["private-equity", "diligence", "investment", "memos", "reporting"],
+		roles: [
+			"specialized/data-consolidation-agent.md",
+			"support/support-finance-tracker.md",
+			"specialized/compliance-auditor.md",
+			"support/support-executive-summary-generator.md",
+			"specialized/specialized-document-generator.md",
+		],
+		workflows: [
+			{
+				id: "diligence-sprint",
+				trigger: "target.opened",
+				actions: [
+					"collect-operating-data",
+					"flag-risk-areas",
+					"prepare-investment-memo",
+					"route-summary-to-partners",
+				],
+			},
+		],
+	},
+	{
+		slug: "customer-onboarding-pod",
+		name: "Customer Onboarding Pod",
+		tagline:
+			"Implementation planning, support handoff, and executive updates for post-sale teams",
+		description:
+			"A customer-onboarding template for SaaS and service businesses that need cleaner kickoff motion, better implementation tracking, and stronger stakeholder communication during the first 30 days.",
+		industry: "customer-success",
+		price: 79,
+		difficulty: "intermediate",
+		setupTime: "15 min",
+		tags: ["onboarding", "customer-success", "implementation", "handoff", "renewals"],
+		roles: [
+			"sales/sales-account-strategist.md",
+			"support/support-support-responder.md",
+			"support/support-analytics-reporter.md",
+			"project-management/project-management-jira-workflow-steward.md",
+			"support/support-executive-summary-generator.md",
+		],
+		workflows: [
+			{
+				id: "kickoff-to-go-live",
+				trigger: "deal.closed",
+				actions: [
+					"prepare-kickoff-brief",
+					"stage-implementation-plan",
+					"track-blockers",
+					"send-customer-update",
+				],
+			},
+		],
+	},
+	{
+		slug: "creator-repurposing-studio",
+		name: "Creator Repurposing Studio",
+		tagline:
+			"Turn every long-form asset into clips, posts, and distribution-ready content",
+		description:
+			"A content-ops template for creators, agencies, and brand studios that want to multiply output from interviews, podcasts, webinars, and other long-form source material.",
+		industry: "creative",
+		price: 79,
+		difficulty: "intermediate",
+		setupTime: "15 min",
+		tags: ["creator", "repurposing", "short-form", "content-ops", "distribution"],
+		roles: [
+			"marketing/marketing-podcast-strategist.md",
+			"marketing/marketing-short-video-editing-coach.md",
+			"design/design-visual-storyteller.md",
+			"marketing/marketing-social-media-strategist.md",
+			"support/support-analytics-reporter.md",
+		],
+		workflows: [
+			{
+				id: "longform-to-clips",
+				trigger: "episode.published",
+				actions: [
+					"extract-content-angles",
+					"draft-short-form-cuts",
+					"package-social-assets",
+					"queue-distribution-report",
+				],
+			},
+		],
+	},
+	{
+		slug: "franchise-growth-engine",
+		name: "Franchise Growth Engine",
+		tagline:
+			"Local SEO, paid acquisition, and reporting workflows for multi-location operators",
+		description:
+			"A growth template for franchise groups and multi-location brands that need local acquisition coverage, centralized campaign discipline, and cleaner reporting across locations.",
+		industry: "marketing",
+		price: 79,
+		difficulty: "advanced",
+		setupTime: "20 min",
+		tags: ["franchise", "multi-location", "seo", "paid-media", "local-growth"],
+		roles: [
+			"marketing/marketing-seo-specialist.md",
+			"paid-media/paid-media-ppc-strategist.md",
+			"marketing/marketing-social-media-strategist.md",
+			"project-management/project-management-experiment-tracker.md",
+			"support/support-analytics-reporter.md",
+		],
+		workflows: [
+			{
+				id: "location-growth-review",
+				trigger: "cron.weekly",
+				actions: [
+					"refresh-local-search-gaps",
+					"review-campaign-variance",
+					"queue-next-tests",
+					"send-location-scorecard",
+				],
+			},
+		],
+	},
+	{
+		slug: "revenue-ops-nerve-center",
+		name: "Revenue Ops Nerve Center",
+		tagline:
+			"Pipeline visibility, stakeholder mapping, and reporting discipline for revops teams",
+		description:
+			"A revenue-operations template for SaaS and services teams that need tighter handoffs between pipeline management, account planning, and executive reporting without building a custom internal system first.",
+		industry: "sales",
+		price: 79,
+		difficulty: "advanced",
+		setupTime: "20 min",
+		tags: ["revops", "pipeline", "account-planning", "reporting", "forecasting"],
+		roles: [
+			"sales/sales-pipeline-analyst.md",
+			"sales/sales-account-strategist.md",
+			"support/support-analytics-reporter.md",
+			"sales/sales-engineer.md",
+			"project-management/project-management-project-shepherd.md",
+		],
+		workflows: [
+			{
+				id: "weekly-revenue-review",
+				trigger: "cron.weekly",
+				actions: [
+					"refresh-pipeline-health",
+					"map-expansion-risk",
+					"package-forecast-summary",
+					"assign-follow-up-actions",
+				],
+			},
+		],
+	},
 ];
 
 function normalizeAscii(input) {
