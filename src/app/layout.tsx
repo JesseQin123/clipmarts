@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -71,6 +72,7 @@ export default function RootLayout({
 					<main className="min-h-[100dvh]">{children}</main>
 					<Footer />
 				</ThemeProvider>
+				<Analytics />
 			</body>
 		</html>
 	);
