@@ -65,7 +65,7 @@ const faqItems = [
 	{
 		question: "Can I get a refund?",
 		answer:
-			"Yes. If a product doesn't work as described, contact us within 14 days for a full refund. No questions asked.",
+			"All products are digital goods delivered instantly, so refunds are available for billing errors, duplicate charges, and overcharges. Visit our Refund & Payment Issues page to submit a request.",
 	},
 	{
 		question: "Can I customize the templates?",

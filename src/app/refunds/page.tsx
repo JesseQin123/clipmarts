@@ -1,13 +1,13 @@
-import { Clock, CreditCard, Mail, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Clock, CreditCard, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { Separator } from "@/components/ui/separator";
 import { ContactForm } from "@/components/contact/contact-form";
 
 export const metadata: Metadata = {
-	title: "Refund Policy",
+	title: "Refund & Payment Issues",
 	description:
-		"14-day no-questions-asked refund guarantee on all ClipMarts products. Learn about our refund process.",
+		"Resolve payment issues on ClipMarts. Report duplicate charges, overcharges, or billing errors for digital product purchases.",
 	alternates: {
 		canonical: "https://clipmarts.com/refunds",
 	},
@@ -15,27 +15,28 @@ export const metadata: Metadata = {
 
 const highlights = [
 	{
-		icon: ShieldCheck,
-		title: "14-Day Guarantee",
-		description: "Full refund within 14 days of purchase, no questions asked.",
+		icon: CreditCard,
+		title: "Duplicate Charges",
+		description:
+			"Charged twice for the same product? We'll verify and refund the extra payment.",
 	},
 	{
-		icon: CreditCard,
-		title: "Original Payment Method",
+		icon: AlertTriangle,
+		title: "Overcharges",
 		description:
-			"Refunds are returned to the card or payment method used at checkout.",
+			"Charged more than the listed price? Contact us and we'll correct it immediately.",
 	},
 	{
 		icon: Clock,
-		title: "Fast Processing",
+		title: "Fast Resolution",
 		description:
-			"Refund requests are processed within 1-2 business days. Bank processing may take 5-10 days.",
+			"Payment issues are resolved within 1-2 business days. Bank processing may take 5-10 days.",
 	},
 	{
 		icon: Mail,
 		title: "Easy Process",
 		description:
-			"Just fill out the form below. Include your order email or Stripe session ID to speed things up.",
+			"Fill out the form below with your order email or Stripe session ID so we can locate the charge.",
 	},
 ];
 
@@ -44,11 +45,12 @@ export default function RefundsPage() {
 		<Container className="py-12 md:py-16">
 			<div className="mx-auto max-w-3xl">
 				<h1 className="text-3xl font-bold tracking-tighter md:text-5xl">
-					Refund Policy
+					Refund &amp; Payment Issues
 				</h1>
 				<p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
-					Not happy with a purchase? We offer a 14-day, no-questions-asked
-					refund on every paid product.
+					All ClipMarts products are digital goods delivered instantly upon
+					purchase. Refunds are available for billing errors, duplicate charges,
+					and overcharges.
 				</p>
 
 				{/* Highlights grid */}
@@ -71,35 +73,53 @@ export default function RefundsPage() {
 
 				{/* Policy details */}
 				<div className="mt-16 space-y-10">
-					<Section title="What's covered">
-						<p>
-							All paid products purchased on ClipMarts are eligible for a refund
-							within 14 days of the original purchase date. This includes company
-							templates, agent skills, CLAUDE.md configs, MCP bundles, and
-							workflow recipes.
-						</p>
-					</Section>
-
-					<Section title="What's not covered">
+					<Section title="Eligible for refund">
 						<ul className="list-inside list-disc space-y-1 text-muted-foreground">
+							<li>Duplicate charges for the same product</li>
 							<li>
-								Free products (no payment was made, so no refund is applicable)
+								Overcharges (amount charged exceeds the listed price)
 							</li>
-							<li>Requests made more than 14 days after purchase</li>
 							<li>
-								Products that have been substantially modified and redistributed
+								Billing errors or unauthorized charges on your account
+							</li>
+							<li>
+								Product not delivered after a successful payment
 							</li>
 						</ul>
+					</Section>
+
+					<Section title="Not eligible for refund">
+						<p>
+							Because all products are digital files (YAML, Markdown, JSON) that
+							are delivered instantly and cannot be &quot;returned,&quot; we are
+							unable to offer refunds for:
+						</p>
+						<ul className="mt-2 list-inside list-disc space-y-1 text-muted-foreground">
+							<li>Change of mind after downloading a product</li>
+							<li>
+								Products that work as described but don&apos;t fit your use case
+							</li>
+							<li>Free products (no payment was made)</li>
+						</ul>
+						<p>
+							We encourage you to review the product description, preview code,
+							and included file list carefully before purchasing.
+						</p>
 					</Section>
 
 					<Section title="How it works">
 						<ol className="list-inside list-decimal space-y-2 text-muted-foreground">
 							<li>
-								Fill out the refund request form below with your order details
+								Fill out the form below — select &quot;Payment Issue&quot; or
+								&quot;Refund Request&quot; as the reason
 							</li>
 							<li>
-								We&apos;ll verify your purchase and process the refund within
-								1-2 business days
+								Include your order email and Stripe session ID (or last 4 digits
+								of your card) so we can locate the charge
+							</li>
+							<li>
+								We&apos;ll verify the issue and process the refund within 1-2
+								business days
 							</li>
 							<li>
 								The refund is returned to your original payment method — bank
@@ -109,17 +129,17 @@ export default function RefundsPage() {
 					</Section>
 				</div>
 
-				{/* Refund request form */}
+				{/* Contact form */}
 				<Separator className="mt-16" />
 
 				<div className="mt-12">
 					<h2 className="text-2xl font-bold tracking-tight">
-						Request a Refund
+						Report a Payment Issue
 					</h2>
 					<p className="mt-2 text-muted-foreground">
-						Select &quot;Refund Request&quot; as the reason and include your
-						order email or Stripe session ID so we can find your purchase
-						quickly.
+						Select &quot;Payment Issue&quot; or &quot;Refund Request&quot; as
+						the reason. Including your order email or Stripe session ID helps us
+						resolve your issue faster.
 					</p>
 					<div className="mt-8">
 						<ContactForm />

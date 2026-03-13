@@ -40,7 +40,7 @@ const tiers = [
 			"Industry-specific CLAUDE.md configs",
 			"End-to-end workflow recipes",
 			"Detailed documentation",
-			"14-day refund guarantee",
+			"Billing issue protection",
 		],
 		cta: "Browse Skills & Recipes",
 		href: "/category/agent-skills",
@@ -57,7 +57,7 @@ const tiers = [
 			"Docker-compose for local dev",
 			"Multi-tool integration configs",
 			"Setup scripts & guides",
-			"14-day refund guarantee",
+			"Billing issue protection",
 		],
 		cta: "Browse MCP Bundles",
 		href: "/category/mcp-bundles",
@@ -75,7 +75,7 @@ const tiers = [
 			"Workflow triggers & routing",
 			"Industry-optimized configs",
 			"Production deployment guide",
-			"14-day refund guarantee",
+			"Billing issue protection",
 		],
 		cta: "Browse Templates",
 		href: "/category/company-templates",
@@ -95,9 +95,9 @@ const faqItems = [
 			"Yes. All purchased products include a commercial license. Use them in client work, internal tools, or your own products.",
 	},
 	{
-		question: "What if a product doesn't work?",
+		question: "What if there's a billing issue?",
 		answer:
-			"Every product comes with a 14-day refund guarantee. If it doesn't work as described, you get your money back.",
+			"All products are digital goods delivered instantly. If you're charged twice, overcharged, or experience a billing error, contact us and we'll resolve it promptly.",
 	},
 	{
 		question: "Do I need an account to purchase?",
