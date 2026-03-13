@@ -88,16 +88,17 @@ export default function TermsPage() {
 
 					<Section title="6. Refund Policy">
 						<p>
-							We offer a 14-day refund guarantee on all paid products. If a
-							product does not work as described, contact us within 14 days of
-							purchase for a full refund. No questions asked. See our{" "}
+							All products are digital goods delivered instantly upon purchase.
+							Due to the nature of digital products, refunds are only available
+							for billing errors, duplicate charges, overcharges, or
+							non-delivery. See our{" "}
 							<a
 								href="/refunds"
 								className="text-emerald-600 underline underline-offset-4 hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
 							>
-								Refunds page
+								Refund &amp; Payment Issues page
 							</a>{" "}
-							for details.
+							for details and to submit a request.
 						</p>
 					</Section>
 
