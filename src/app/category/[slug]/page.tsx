@@ -10,6 +10,7 @@ import {
 	generateBreadcrumbSchema,
 	generateCollectionPageSchema,
 } from "@/lib/schema";
+import { generateCategoryMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
 	return categories.map((c) => ({ slug: c.slug }));
@@ -27,13 +28,7 @@ export async function generateMetadata({
 		return { title: "Category Not Found" };
 	}
 
-	return {
-		title: category.name,
-		description: `${category.tagline}. ${category.description}`,
-		alternates: {
-			canonical: `https://clipmarts.com/category/${slug}`,
-		},
-	};
+	return generateCategoryMetadata(category);
 }
 
 export default async function CategoryPage({
