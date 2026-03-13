@@ -29,8 +29,7 @@ export interface Product {
 	tagline: string;
 	description: string;
 	category: CategorySlug;
-	price: number; // 0 = free
-	stripePriceId: string;
+	price: number; // 0 = free, 9 = starter, 29 = pro, 79 = enterprise
 	difficulty: Difficulty;
 	setupTime: string;
 	agentCount?: number;

@@ -71,7 +71,7 @@ public/images/              # Brand assets, OG images
 - Pages are SSG (static) for SEO; only API routes and auth are dynamic
 - Client-side filtering for browse (54 products, includes industry filter)
 - Stripe Checkout is redirect-based (not embedded) to minimize PCI scope
-- Products mapped by `stripePriceId` in catalog data
+- Stripe Price IDs configured via env vars (STRIPE_PRICE_STARTER, STRIPE_PRICE_PRO, STRIPE_PRICE_ENTERPRISE)
 - Free products use direct download links, no Stripe redirect
 - Always include disclaimer: "Not affiliated with Paperclip, OpenClaw, or Anthropic"
 

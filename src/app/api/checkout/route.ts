@@ -34,9 +34,24 @@ export async function POST(request: Request) {
 		data: { user },
 	} = await supabase.auth.getUser();
 
+	// Map product price to Stripe Price ID from env
+	const priceIdMap: Record<number, string | undefined> = {
+		9: process.env.STRIPE_PRICE_STARTER,
+		29: process.env.STRIPE_PRICE_PRO,
+		79: process.env.STRIPE_PRICE_ENTERPRISE,
+	};
+	const stripePriceId = priceIdMap[product.price];
+
+	if (!stripePriceId) {
+		return NextResponse.json(
+			{ error: "Price not configured" },
+			{ status: 500 },
+		);
+	}
+
 	const session = await getStripe().checkout.sessions.create({
 		mode: "payment",
-		line_items: [{ price: product.stripePriceId, quantity: 1 }],
+		line_items: [{ price: stripePriceId, quantity: 1 }],
 		success_url: `${baseUrl}/product/${slug}/success?session_id={CHECKOUT_SESSION_ID}`,
 		cancel_url: `${baseUrl}/product/${slug}`,
 		metadata: {
