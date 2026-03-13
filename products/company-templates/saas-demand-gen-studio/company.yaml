@@ -1,0 +1,39 @@
+name: saas-demand-gen-studio
+version: "1.0"
+description: A B2B SaaS growth company template that combines founder-brand content, paid acquisition, SEO, outbound sequencing, and pipeline analysis into one operating system. Built for teams that need qualified pipeline without hiring a full demand-gen department.
+
+agents:
+  - id: marketing-linkedin-content-creator
+    role: "LinkedIn Content Creator"
+    prompt_file: "agents/marketing-linkedin-content-creator.md"
+    source_skill: "marketing/marketing-linkedin-content-creator.md"
+  - id: marketing-seo-specialist
+    role: "SEO Specialist"
+    prompt_file: "agents/marketing-seo-specialist.md"
+    source_skill: "marketing/marketing-seo-specialist.md"
+  - id: paid-media-paid-social-strategist
+    role: "Paid Social Strategist"
+    prompt_file: "agents/paid-media-paid-social-strategist.md"
+    source_skill: "paid-media/paid-media-paid-social-strategist.md"
+  - id: sales-outbound-strategist
+    role: "Outbound Strategist"
+    prompt_file: "agents/sales-outbound-strategist.md"
+    source_skill: "sales/sales-outbound-strategist.md"
+  - id: sales-pipeline-analyst
+    role: "Pipeline Analyst"
+    prompt_file: "agents/sales-pipeline-analyst.md"
+    source_skill: "sales/sales-pipeline-analyst.md"
+  - id: support-analytics-reporter
+    role: "Analytics Reporter"
+    prompt_file: "agents/support-analytics-reporter.md"
+    source_skill: "support/support-analytics-reporter.md"
+
+workflows:
+  - id: weekly-pipeline-review
+    trigger: cron.weekly
+    actions:
+      - refresh-organic-gap-analysis
+      - ship-founder-posts
+      - launch-paid-tests
+      - queue-outbound-sequences
+      - publish-pipeline-scoreboard

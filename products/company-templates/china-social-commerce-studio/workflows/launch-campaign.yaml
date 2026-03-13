@@ -1,0 +1,8 @@
+name: launch-campaign
+trigger: campaign.approved
+steps:
+  - localize-offer
+  - produce-platform-creative
+  - stage-private-domain-funnel
+  - schedule-livestream-prompts
+  - publish-performance-report

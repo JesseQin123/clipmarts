@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { catalogStatLabels } from "@/data/catalog-stats";
 import { Container } from "@/components/layout/container";
 import { NewsletterForm } from "@/components/shared/newsletter-form";
 
@@ -16,8 +17,9 @@ export function CtaBanner() {
 							Start shipping.
 						</h2>
 						<p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-muted-foreground">
-							54 production-ready products across 14 industries. Find what you
-							need, deploy in minutes.
+							{catalogStatLabels.productCount} production-ready products across{" "}
+							{catalogStatLabels.industryCount} industries. Find what you need,
+							deploy in minutes.
 						</p>
 						<Link
 							href="/browse"

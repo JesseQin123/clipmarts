@@ -1,0 +1,7 @@
+name: launch-week
+trigger: release.candidate
+steps:
+  - ship-docs-update
+  - publish-launch-content
+  - seed-community-posts
+  - prepare-field-summary

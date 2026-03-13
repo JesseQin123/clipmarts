@@ -2,6 +2,7 @@ import { Check, ChevronDown, X } from "lucide-react";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { Separator } from "@/components/ui/separator";
+import { catalogStatLabels } from "@/data/catalog-stats";
 import { generateFAQSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ const steps = [
 	{
 		number: "01",
 		title: "Browse",
-		body: "Pick from 92 curated products across five categories and 14 industries. Company templates, skills, configs, bundles, and recipes.",
+		body: `Pick from ${catalogStatLabels.productCount} curated products across ${catalogStatLabels.categoryCount} categories and ${catalogStatLabels.industryCount} industries. Company templates, skills, configs, bundles, and recipes.`,
 	},
 	{
 		number: "02",

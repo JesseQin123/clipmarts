@@ -1,10 +1,12 @@
 import { createWriteStream, existsSync, mkdirSync } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { basename, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import archiver from "archiver";
 
-const PRODUCTS_DIR = join(import.meta.dir, "..", "products");
-const OUTPUT_DIR = join(import.meta.dir, "..", "public", "downloads");
+const SCRIPT_DIR = fileURLToPath(new URL(".", import.meta.url));
+const PRODUCTS_DIR = join(SCRIPT_DIR, "..", "products");
+const OUTPUT_DIR = join(SCRIPT_DIR, "..", "public", "downloads");
 
 async function getProductDirs(): Promise<{ slug: string; path: string }[]> {
 	const dirs: { slug: string; path: string }[] = [];

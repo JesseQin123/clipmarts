@@ -1,0 +1,34 @@
+name: logistics-control-tower
+version: "1.0"
+description: An operations template for freight, fulfillment, and supply-chain teams that need clearer visibility into exceptions, inventory movement, vendor coordination, and reporting. It packages the control-tower layer smaller operators usually lack.
+
+agents:
+  - id: supply-chain-strategist
+    role: "Supply Chain Strategist"
+    prompt_file: "agents/supply-chain-strategist.md"
+    source_skill: "specialized/supply-chain-strategist.md"
+  - id: report-distribution-agent
+    role: "Report Distribution Agent"
+    prompt_file: "agents/report-distribution-agent.md"
+    source_skill: "specialized/report-distribution-agent.md"
+  - id: data-consolidation-agent
+    role: "Data Consolidation Agent"
+    prompt_file: "agents/data-consolidation-agent.md"
+    source_skill: "specialized/data-consolidation-agent.md"
+  - id: project-management-project-shepherd
+    role: "Project Shepherd"
+    prompt_file: "agents/project-management-project-shepherd.md"
+    source_skill: "project-management/project-management-project-shepherd.md"
+  - id: support-analytics-reporter
+    role: "Analytics Reporter"
+    prompt_file: "agents/support-analytics-reporter.md"
+    source_skill: "support/support-analytics-reporter.md"
+
+workflows:
+  - id: exception-standup
+    trigger: cron.daily
+    actions:
+      - pull-ops-metrics
+      - cluster-exceptions
+      - assign-owner-actions
+      - send-exec-digest

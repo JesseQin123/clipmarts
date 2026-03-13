@@ -1,0 +1,35 @@
+name: game-liveops-studio
+version: "1.0"
+description: A game-development template for indie studios and service teams that need to package design direction, systems planning, worldbuilding, and production delivery into one coordinated operating unit.
+
+agents:
+  - id: game-designer
+    role: "Game Designer"
+    prompt_file: "agents/game-designer.md"
+    source_skill: "game-development/game-designer.md"
+  - id: narrative-designer
+    role: "Narrative Designer"
+    prompt_file: "agents/narrative-designer.md"
+    source_skill: "game-development/narrative-designer.md"
+  - id: level-designer
+    role: "Level Designer"
+    prompt_file: "agents/level-designer.md"
+    source_skill: "game-development/level-designer.md"
+  - id: technical-artist
+    role: "Technical Artist"
+    prompt_file: "agents/technical-artist.md"
+    source_skill: "game-development/technical-artist.md"
+  - id: project-management-studio-producer
+    role: "Studio Producer"
+    prompt_file: "agents/project-management-studio-producer.md"
+    source_skill: "project-management/project-management-studio-producer.md"
+
+workflows:
+  - id: feature-to-playtest
+    trigger: feature.briefed
+    actions:
+      - frame-player-loop
+      - draft-narrative-beats
+      - outline-level-flow
+      - package-art-direction
+      - send-playtest-plan

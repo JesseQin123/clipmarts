@@ -1,0 +1,8 @@
+name: review-to-signoff
+trigger: document.submitted
+steps:
+  - classify-risk
+  - run-policy-checks
+  - draft-redlines
+  - prepare-exec-summary
+  - publish-approval-log

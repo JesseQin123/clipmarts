@@ -1,0 +1,8 @@
+name: feature-to-playtest
+trigger: feature.briefed
+steps:
+  - frame-player-loop
+  - draft-narrative-beats
+  - outline-level-flow
+  - package-art-direction
+  - send-playtest-plan

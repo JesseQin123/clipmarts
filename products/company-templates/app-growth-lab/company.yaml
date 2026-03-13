@@ -1,0 +1,35 @@
+name: app-growth-lab
+version: "1.0"
+description: A mobile growth template for app studios that need to coordinate App Store optimization, paid acquisition, retention experiments, and creative testing. It is designed for teams where every install and every activation event matters.
+
+agents:
+  - id: marketing-app-store-optimizer
+    role: "App Store Optimizer"
+    prompt_file: "agents/marketing-app-store-optimizer.md"
+    source_skill: "marketing/marketing-app-store-optimizer.md"
+  - id: paid-media-creative-strategist
+    role: "Ad Creative Strategist"
+    prompt_file: "agents/paid-media-creative-strategist.md"
+    source_skill: "paid-media/paid-media-creative-strategist.md"
+  - id: paid-media-tracking-specialist
+    role: "Tracking & Measurement Specialist"
+    prompt_file: "agents/paid-media-tracking-specialist.md"
+    source_skill: "paid-media/paid-media-tracking-specialist.md"
+  - id: product-behavioral-nudge-engine
+    role: "Behavioral Nudge Engine"
+    prompt_file: "agents/product-behavioral-nudge-engine.md"
+    source_skill: "product/product-behavioral-nudge-engine.md"
+  - id: support-analytics-reporter
+    role: "Analytics Reporter"
+    prompt_file: "agents/support-analytics-reporter.md"
+    source_skill: "support/support-analytics-reporter.md"
+
+workflows:
+  - id: weekly-growth-loop
+    trigger: cron.weekly
+    actions:
+      - refresh-aso-metadata
+      - ship-new-creative-tests
+      - audit-attribution
+      - recommend-retention-nudges
+      - publish-growth-review

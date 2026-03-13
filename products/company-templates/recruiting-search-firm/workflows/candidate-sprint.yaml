@@ -1,0 +1,8 @@
+name: candidate-sprint
+trigger: job-order.opened
+steps:
+  - build-target-list
+  - generate-outreach
+  - score-candidate-fit
+  - prepare-shortlist
+  - deliver-hiring-manager-brief

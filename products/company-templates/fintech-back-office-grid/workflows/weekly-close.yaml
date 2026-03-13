@@ -1,0 +1,8 @@
+name: weekly-close
+trigger: cron.weekly
+steps:
+  - collect-ledgers
+  - process-approved-payables
+  - compile-runway-view
+  - ship-finance-pack
+  - flag-control-exceptions

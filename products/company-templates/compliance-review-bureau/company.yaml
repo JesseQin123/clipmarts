@@ -1,0 +1,35 @@
+name: compliance-review-bureau
+version: "1.0"
+description: A cross-functional compliance template for teams dealing with policy reviews, regulated content, audit trails, and executive escalations. Built to reduce review bottlenecks without sacrificing documentation quality.
+
+agents:
+  - id: compliance-auditor
+    role: "Compliance Auditor"
+    prompt_file: "agents/compliance-auditor.md"
+    source_skill: "specialized/compliance-auditor.md"
+  - id: support-legal-compliance-checker
+    role: "Legal Compliance Checker"
+    prompt_file: "agents/support-legal-compliance-checker.md"
+    source_skill: "support/support-legal-compliance-checker.md"
+  - id: specialized-document-generator
+    role: "Document Generator"
+    prompt_file: "agents/specialized-document-generator.md"
+    source_skill: "specialized/specialized-document-generator.md"
+  - id: support-executive-summary-generator
+    role: "Executive Summary Generator"
+    prompt_file: "agents/support-executive-summary-generator.md"
+    source_skill: "support/support-executive-summary-generator.md"
+  - id: automation-governance-architect
+    role: "Automation Governance Architect"
+    prompt_file: "agents/automation-governance-architect.md"
+    source_skill: "specialized/automation-governance-architect.md"
+
+workflows:
+  - id: review-to-signoff
+    trigger: document.submitted
+    actions:
+      - classify-risk
+      - run-policy-checks
+      - draft-redlines
+      - prepare-exec-summary
+      - publish-approval-log

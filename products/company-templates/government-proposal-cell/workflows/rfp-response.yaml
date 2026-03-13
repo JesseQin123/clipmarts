@@ -1,0 +1,8 @@
+name: rfp-response
+trigger: rfp.received
+steps:
+  - qualify-fit
+  - extract-mandatories
+  - draft-response-pack
+  - prepare-exec-brief
+  - route-for-approval

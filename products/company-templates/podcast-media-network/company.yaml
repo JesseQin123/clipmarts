@@ -1,0 +1,35 @@
+name: podcast-media-network
+version: "1.0"
+description: A media company template for podcast operators, interview brands, and creator-led networks. It combines topic research, episode packaging, clip repurposing, distribution, and community amplification into a repeatable weekly production loop.
+
+agents:
+  - id: marketing-podcast-strategist
+    role: "Podcast Strategist"
+    prompt_file: "agents/marketing-podcast-strategist.md"
+    source_skill: "marketing/marketing-podcast-strategist.md"
+  - id: design-visual-storyteller
+    role: "Visual Storyteller"
+    prompt_file: "agents/design-visual-storyteller.md"
+    source_skill: "design/design-visual-storyteller.md"
+  - id: marketing-short-video-editing-coach
+    role: "Short-Video Editing Coach"
+    prompt_file: "agents/marketing-short-video-editing-coach.md"
+    source_skill: "marketing/marketing-short-video-editing-coach.md"
+  - id: marketing-linkedin-content-creator
+    role: "LinkedIn Content Creator"
+    prompt_file: "agents/marketing-linkedin-content-creator.md"
+    source_skill: "marketing/marketing-linkedin-content-creator.md"
+  - id: marketing-reddit-community-builder
+    role: "Reddit Community Builder"
+    prompt_file: "agents/marketing-reddit-community-builder.md"
+    source_skill: "marketing/marketing-reddit-community-builder.md"
+
+workflows:
+  - id: episode-to-distribution
+    trigger: episode.recorded
+    actions:
+      - extract-angle
+      - draft-show-notes
+      - cut-short-clips
+      - queue-promotion
+      - capture-community-feedback

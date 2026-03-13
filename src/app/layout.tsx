@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { catalogStatLabels } from "@/data/catalog-stats";
 import {
 	generateOrganizationSchema,
 	generateWebSiteSchema,
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 		template: "%s | ClipMarts",
 	},
 	description:
-		"The third-party marketplace for Paperclip AI agent companies. Browse 54+ production-ready company templates, agent skills, CLAUDE.md configs, MCP server bundles, and workflow recipes.",
+		`The third-party marketplace for Paperclip AI agent companies. Browse ${catalogStatLabels.productCount}+ production-ready company templates, agent skills, CLAUDE.md configs, MCP server bundles, and workflow recipes.`,
 	keywords: [
 		"clipmart",
 		"paperclip marketplace",
@@ -38,13 +39,13 @@ export const metadata: Metadata = {
 		siteName: "ClipMarts",
 		title: "ClipMarts - The Marketplace for Paperclip AI Agents",
 		description:
-			"The third-party marketplace for Paperclip AI agent companies. Browse 54+ production-ready company templates, agent skills, CLAUDE.md configs, MCP server bundles, and workflow recipes.",
+			`The third-party marketplace for Paperclip AI agent companies. Browse ${catalogStatLabels.productCount}+ production-ready company templates, agent skills, CLAUDE.md configs, MCP server bundles, and workflow recipes.`,
 	},
 	twitter: {
 		card: "summary_large_image",
 		title: "ClipMarts - The Marketplace for Paperclip AI Agents",
 		description:
-			"The third-party marketplace for Paperclip AI agent companies. Browse 54+ company templates, agent skills, CLAUDE.md configs, MCP bundles, and workflow recipes.",
+			`The third-party marketplace for Paperclip AI agent companies. Browse ${catalogStatLabels.productCount}+ company templates, agent skills, CLAUDE.md configs, MCP bundles, and workflow recipes.`,
 	},
 };
 

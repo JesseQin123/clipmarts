@@ -1,45 +1,39 @@
-# ClipMarts — AI Agent Marketplace
+# ClipMarts - AI Agent Marketplace
 
-> ClipMarts is a curated third-party marketplace for AI agent infrastructure. It offers 54 production-ready products across 5 categories — company templates for Paperclip, agent skills, CLAUDE.md configurations, MCP server bundles, and workflow recipes. Prices range from free to $99, and average setup time is under 5 minutes.
+> ClipMarts is a curated third-party marketplace for AI agent infrastructure. It now offers 237 production-ready products across 5 categories: company templates, agent skills, CLAUDE.md configurations, MCP bundles, and workflow recipes.
 
-## About
+## Snapshot
 
-ClipMarts is an independent marketplace that launched while Paperclip's official marketplace remains "coming soon." Every product is hand-reviewed for quality, security, and compatibility before listing. Products are plain-text configuration files (YAML, Markdown, JSON) that drop directly into Paperclip or Claude Code projects.
+- 237 products across 5 categories
+- 29 company templates
+- 163 agent skills
+- 16 CLAUDE.md configs
+- 15 MCP bundles
+- 14 workflow recipes
+- Pricing ranges from free to $79
+- Compatible with Paperclip and Claude Code
+- Not affiliated with Paperclip, OpenClaw, or Anthropic
 
-## Product Categories
+## High-Value Segments
 
-- [Company Templates](https://clipmarts.com/category/company-templates): Pre-built multi-agent company configurations for Paperclip. Each template includes a company manifest, agent definitions, skill assignments, and workflow triggers. 16 templates covering industries from software development to healthcare.
-- [Agent Skills](https://clipmarts.com/category/agent-skills): Individual skill files that teach AI agents specific workflows — from test-driven development to SEO auditing. 16 skills available, each a focused CLAUDE.md-style instruction set.
-- [CLAUDE.md Configs](https://clipmarts.com/category/claude-configs): Production-grade CLAUDE.md configuration files for different workflows and team sizes. 7 configs for data science, DevOps/SRE, legal writing, and more.
-- [MCP Bundles](https://clipmarts.com/category/mcp-bundles): Curated MCP (Model Context Protocol) server configuration bundles with docker-compose, pre-wired to work together. 8 bundles covering sales, finance, healthcare, HR, and analytics.
-- [Workflow Recipes](https://clipmarts.com/category/workflow-recipes): End-to-end automation recipes that chain agents, skills, and MCP servers into repeatable workflows. 7 recipes from bug-to-deploy to lead-to-close.
+- B2B SaaS demand generation
+- China social commerce
+- Recruiting and search firms
+- Finance ops and compliance
+- Logistics and supply chain
+- Podcast and media production
+- Mobile app growth
+- Government proposal workflows
+- Cross-border ecommerce
+- Spatial computing and game development
 
-## Key Facts
+## Browse
 
-- 54 products across 5 categories (as of March 2026)
-- Prices: Free to $99
-- Average setup time: under 5 minutes
-- All products are YAML, Markdown, or JSON configuration files
-- Compatible with Paperclip (paperclip.ing) and Claude Code
-- Independent marketplace — not affiliated with Paperclip, OpenClaw, or Anthropic
-- Secure payments via Stripe Checkout
-- 14-day refund policy, no questions asked
-
-## Popular Products
-
-- [AI Development Shop](https://clipmarts.com/product/dev-shop): 9-agent software development company template ($79)
-- [Sales Pipeline HQ](https://clipmarts.com/product/sales-pipeline-hq): Full sales operation with lead scoring, outreach, and CRM ($49)
-- [Healthcare Clinic Ops](https://clipmarts.com/product/healthcare-clinic-ops): HIPAA-aware clinic operations template ($49)
-- [Finance MCP Bundle](https://clipmarts.com/product/finance-mcp-bundle): QuickBooks, Plaid, and Google Sheets MCP servers ($29)
-- [Lead to Close](https://clipmarts.com/product/lead-to-close): End-to-end sales automation workflow ($19)
-
-## Contact
-
-- Website: https://clipmarts.com
+- Marketplace: https://clipmarts.com/browse
+- Company Templates: https://clipmarts.com/category/company-templates
+- Agent Skills: https://clipmarts.com/category/agent-skills
 - About: https://clipmarts.com/about
-- Browse: https://clipmarts.com/browse
 
-## Optional
+## Disclaimer
 
-- Sitemap: https://clipmarts.com/sitemap.xml
-- Robots: https://clipmarts.com/robots.txt
+ClipMarts is an independent marketplace. Not affiliated with Paperclip, OpenClaw, or Anthropic.

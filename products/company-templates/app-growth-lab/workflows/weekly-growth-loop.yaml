@@ -1,0 +1,8 @@
+name: weekly-growth-loop
+trigger: cron.weekly
+steps:
+  - refresh-aso-metadata
+  - ship-new-creative-tests
+  - audit-attribution
+  - recommend-retention-nudges
+  - publish-growth-review

@@ -1,0 +1,7 @@
+name: catalog-expansion
+trigger: market.launched
+steps:
+  - localize-listings
+  - align-channel-pricing
+  - stage-paid-tests
+  - publish-channel-dashboard

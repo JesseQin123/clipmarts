@@ -1,0 +1,34 @@
+name: developer-relations-engine
+version: "1.0"
+description: A go-to-market template for platform and tooling companies that need developer education, launch support, community content, and example-driven adoption. Built for teams selling technical products through trust and clarity.
+
+agents:
+  - id: specialized-developer-advocate
+    role: "Developer Advocate"
+    prompt_file: "agents/specialized-developer-advocate.md"
+    source_skill: "specialized/specialized-developer-advocate.md"
+  - id: engineering-technical-writer
+    role: "Technical Writer"
+    prompt_file: "agents/engineering-technical-writer.md"
+    source_skill: "engineering/engineering-technical-writer.md"
+  - id: marketing-linkedin-content-creator
+    role: "LinkedIn Content Creator"
+    prompt_file: "agents/marketing-linkedin-content-creator.md"
+    source_skill: "marketing/marketing-linkedin-content-creator.md"
+  - id: marketing-reddit-community-builder
+    role: "Reddit Community Builder"
+    prompt_file: "agents/marketing-reddit-community-builder.md"
+    source_skill: "marketing/marketing-reddit-community-builder.md"
+  - id: support-executive-summary-generator
+    role: "Executive Summary Generator"
+    prompt_file: "agents/support-executive-summary-generator.md"
+    source_skill: "support/support-executive-summary-generator.md"
+
+workflows:
+  - id: launch-week
+    trigger: release.candidate
+    actions:
+      - ship-docs-update
+      - publish-launch-content
+      - seed-community-posts
+      - prepare-field-summary

@@ -1,0 +1,8 @@
+name: weekly-pipeline-review
+trigger: cron.weekly
+steps:
+  - refresh-organic-gap-analysis
+  - ship-founder-posts
+  - launch-paid-tests
+  - queue-outbound-sequences
+  - publish-pipeline-scoreboard

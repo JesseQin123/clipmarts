@@ -1,0 +1,39 @@
+name: china-social-commerce-studio
+version: "1.0"
+description: A commerce-focused content company template for brands selling into China. It packages platform-native planning, private-domain operations, livestream prep, and conversion analytics so a small team can run a serious local-market growth engine.
+
+agents:
+  - id: marketing-xiaohongshu-specialist
+    role: "Xiaohongshu Specialist"
+    prompt_file: "agents/marketing-xiaohongshu-specialist.md"
+    source_skill: "marketing/marketing-xiaohongshu-specialist.md"
+  - id: marketing-douyin-strategist
+    role: "Douyin Strategist"
+    prompt_file: "agents/marketing-douyin-strategist.md"
+    source_skill: "marketing/marketing-douyin-strategist.md"
+  - id: marketing-wechat-official-account
+    role: "WeChat Official Account Manager"
+    prompt_file: "agents/marketing-wechat-official-account.md"
+    source_skill: "marketing/marketing-wechat-official-account.md"
+  - id: marketing-bilibili-content-strategist
+    role: "Bilibili Content Strategist"
+    prompt_file: "agents/marketing-bilibili-content-strategist.md"
+    source_skill: "marketing/marketing-bilibili-content-strategist.md"
+  - id: marketing-private-domain-operator
+    role: "Private Domain Operator"
+    prompt_file: "agents/marketing-private-domain-operator.md"
+    source_skill: "marketing/marketing-private-domain-operator.md"
+  - id: marketing-livestream-commerce-coach
+    role: "Livestream Commerce Coach"
+    prompt_file: "agents/marketing-livestream-commerce-coach.md"
+    source_skill: "marketing/marketing-livestream-commerce-coach.md"
+
+workflows:
+  - id: launch-campaign
+    trigger: campaign.approved
+    actions:
+      - localize-offer
+      - produce-platform-creative
+      - stage-private-domain-funnel
+      - schedule-livestream-prompts
+      - publish-performance-report

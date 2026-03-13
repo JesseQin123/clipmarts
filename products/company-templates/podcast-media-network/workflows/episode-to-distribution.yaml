@@ -1,0 +1,8 @@
+name: episode-to-distribution
+trigger: episode.recorded
+steps:
+  - extract-angle
+  - draft-show-notes
+  - cut-short-clips
+  - queue-promotion
+  - capture-community-feedback

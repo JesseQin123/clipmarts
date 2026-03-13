@@ -1,4 +1,6 @@
 import type { Product } from "@/types/product";
+import { agencyAgentProducts } from "@/data/agency-agent-products";
+import { agencyCompanyTemplates } from "@/data/agency-company-templates";
 
 export const products: Product[] = [
 	// ──────────────────────────────────────────────
@@ -5134,4 +5136,6 @@ stages:
       - launch-marketing-campaign
       - set-showing-schedule`,
 	},
+	...agencyCompanyTemplates,
+	...agencyAgentProducts,
 ];

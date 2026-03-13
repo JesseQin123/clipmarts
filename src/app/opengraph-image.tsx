@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { catalogStatLabels } from "@/data/catalog-stats";
 
 export const runtime = "edge";
 export const alt = "ClipMarts - The Marketplace for Paperclip AI Agents";
@@ -94,8 +95,8 @@ export default function OGImage() {
 					}}
 				>
 					{[
-						["54+", "Products"],
-						["5", "Categories"],
+						[catalogStatLabels.productCount, "Products"],
+						[catalogStatLabels.categoryCount, "Categories"],
 						["Free & Paid", "Templates"],
 					].map(([value, label]) => (
 						<div

@@ -1,0 +1,34 @@
+name: spatial-product-studio
+version: "1.0"
+description: A spatial-computing product studio template for teams building immersive demos, prototypes, or client experiences. It combines interface architecture, immersive development, and technical prototyping for emerging-device projects.
+
+agents:
+  - id: visionos-spatial-engineer
+    role: "visionOS Spatial Engineer"
+    prompt_file: "agents/visionos-spatial-engineer.md"
+    source_skill: "spatial-computing/visionos-spatial-engineer.md"
+  - id: xr-interface-architect
+    role: "XR Interface Architect"
+    prompt_file: "agents/xr-interface-architect.md"
+    source_skill: "spatial-computing/xr-interface-architect.md"
+  - id: xr-immersive-developer
+    role: "XR Immersive Developer"
+    prompt_file: "agents/xr-immersive-developer.md"
+    source_skill: "spatial-computing/xr-immersive-developer.md"
+  - id: xr-cockpit-interaction-specialist
+    role: "XR Cockpit Interaction Specialist"
+    prompt_file: "agents/xr-cockpit-interaction-specialist.md"
+    source_skill: "spatial-computing/xr-cockpit-interaction-specialist.md"
+  - id: engineering-rapid-prototyper
+    role: "Rapid Prototyper"
+    prompt_file: "agents/engineering-rapid-prototyper.md"
+    source_skill: "engineering/engineering-rapid-prototyper.md"
+
+workflows:
+  - id: prototype-sprint
+    trigger: brief.approved
+    actions:
+      - translate-use-case
+      - spec-interaction-model
+      - build-immersive-prototype
+      - prepare-demo-brief

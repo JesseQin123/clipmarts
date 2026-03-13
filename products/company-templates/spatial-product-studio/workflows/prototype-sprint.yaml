@@ -1,0 +1,7 @@
+name: prototype-sprint
+trigger: brief.approved
+steps:
+  - translate-use-case
+  - spec-interaction-model
+  - build-immersive-prototype
+  - prepare-demo-brief

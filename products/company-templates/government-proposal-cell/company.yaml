@@ -1,0 +1,35 @@
+name: government-proposal-cell
+version: "1.0"
+description: A public-sector sales template for firms pursuing digital-transformation work with government buyers. It packages bid qualification, compliance review, document generation, and proposal strategy into a disciplined response workflow.
+
+agents:
+  - id: government-digital-presales-consultant
+    role: "Government Digital Presales Consultant"
+    prompt_file: "agents/government-digital-presales-consultant.md"
+    source_skill: "specialized/government-digital-presales-consultant.md"
+  - id: sales-proposal-strategist
+    role: "Proposal Strategist"
+    prompt_file: "agents/sales-proposal-strategist.md"
+    source_skill: "sales/sales-proposal-strategist.md"
+  - id: compliance-auditor
+    role: "Compliance Auditor"
+    prompt_file: "agents/compliance-auditor.md"
+    source_skill: "specialized/compliance-auditor.md"
+  - id: specialized-document-generator
+    role: "Document Generator"
+    prompt_file: "agents/specialized-document-generator.md"
+    source_skill: "specialized/specialized-document-generator.md"
+  - id: support-executive-summary-generator
+    role: "Executive Summary Generator"
+    prompt_file: "agents/support-executive-summary-generator.md"
+    source_skill: "support/support-executive-summary-generator.md"
+
+workflows:
+  - id: rfp-response
+    trigger: rfp.received
+    actions:
+      - qualify-fit
+      - extract-mandatories
+      - draft-response-pack
+      - prepare-exec-brief
+      - route-for-approval

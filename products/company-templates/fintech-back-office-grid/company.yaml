@@ -1,0 +1,35 @@
+name: fintech-back-office-grid
+version: "1.0"
+description: A finance-ops company template for startups and agencies that need tighter cash visibility, payment execution, reporting cadence, and audit discipline. It is especially strong for operator-led teams that run lean and still need enterprise-grade controls.
+
+agents:
+  - id: accounts-payable-agent
+    role: "Accounts Payable Agent"
+    prompt_file: "agents/accounts-payable-agent.md"
+    source_skill: "specialized/accounts-payable-agent.md"
+  - id: support-finance-tracker
+    role: "Finance Tracker"
+    prompt_file: "agents/support-finance-tracker.md"
+    source_skill: "support/support-finance-tracker.md"
+  - id: report-distribution-agent
+    role: "Report Distribution Agent"
+    prompt_file: "agents/report-distribution-agent.md"
+    source_skill: "specialized/report-distribution-agent.md"
+  - id: data-consolidation-agent
+    role: "Data Consolidation Agent"
+    prompt_file: "agents/data-consolidation-agent.md"
+    source_skill: "specialized/data-consolidation-agent.md"
+  - id: automation-governance-architect
+    role: "Automation Governance Architect"
+    prompt_file: "agents/automation-governance-architect.md"
+    source_skill: "specialized/automation-governance-architect.md"
+
+workflows:
+  - id: weekly-close
+    trigger: cron.weekly
+    actions:
+      - collect-ledgers
+      - process-approved-payables
+      - compile-runway-view
+      - ship-finance-pack
+      - flag-control-exceptions

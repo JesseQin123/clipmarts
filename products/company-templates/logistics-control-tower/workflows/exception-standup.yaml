@@ -1,0 +1,7 @@
+name: exception-standup
+trigger: cron.daily
+steps:
+  - pull-ops-metrics
+  - cluster-exceptions
+  - assign-owner-actions
+  - send-exec-digest
