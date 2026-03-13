@@ -19,9 +19,9 @@ const companyLinks = [
 ];
 
 const legalLinks = [
-	{ label: "Terms", href: "#" },
-	{ label: "Privacy", href: "#" },
-	{ label: "Refunds", href: "#" },
+	{ label: "Terms", href: "/terms" },
+	{ label: "Privacy", href: "/privacy" },
+	{ label: "Refunds", href: "/refunds" },
 ];
 
 function Footer() {
