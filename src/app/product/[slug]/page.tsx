@@ -9,9 +9,11 @@ import { ProductHero } from "@/components/product/product-hero";
 import { ProductMeta } from "@/components/product/product-meta";
 import { ProductPreview } from "@/components/product/product-preview";
 import { RelatedProducts } from "@/components/product/related-products";
+import { ShareButtons } from "@/components/shared/share-buttons";
 import { Badge } from "@/components/ui/badge";
 import { getAllSlugs, getProductBySlug } from "@/lib/products";
 import { generateBreadcrumbSchema, generateProductSchema } from "@/lib/schema";
+import { generateProductMetadata } from "@/lib/seo";
 
 interface PageProps {
 	params: Promise<{ slug: string }>;
@@ -28,14 +30,7 @@ export async function generateMetadata({
 	const product = getProductBySlug(slug);
 	if (!product) return { title: "Product Not Found" };
 
-	return {
-		title: product.name,
-		description: product.tagline,
-		openGraph: {
-			title: `${product.name} | ClipMarts`,
-			description: product.tagline,
-		},
-	};
+	return generateProductMetadata(product);
 }
 
 export default async function ProductPage({ params }: PageProps) {
@@ -102,6 +97,15 @@ export default async function ProductPage({ params }: PageProps) {
 				<div className="lg:sticky lg:top-24 lg:self-start">
 					<div className="rounded-xl border border-white/5 bg-card p-6">
 						<BuyButton product={product} />
+
+						<div className="mt-4 flex items-center justify-between">
+							<span className="text-xs text-muted-foreground">Share</span>
+							<ShareButtons
+								url={`https://clipmarts.com/product/${product.slug}`}
+								title={product.name}
+								text={product.tagline}
+							/>
+						</div>
 
 						<div className="mt-6 space-y-3 border-t border-white/5 pt-6">
 							<div className="flex items-center justify-between text-sm">
