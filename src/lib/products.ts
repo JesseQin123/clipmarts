@@ -27,6 +27,12 @@ export function getProductBySlug(slug: string): Product | undefined {
 	return enrichedProducts.find((p) => p.slug === slug);
 }
 
+export function getProductsBySlugs(slugs: string[]): Product[] {
+	return slugs
+		.map((slug) => enrichedProducts.find((product) => product.slug === slug))
+		.filter((product): product is Product => product !== undefined);
+}
+
 export function getProductsByCategory(category: CategorySlug): Product[] {
 	return enrichedProducts.filter((p) => p.category === category);
 }

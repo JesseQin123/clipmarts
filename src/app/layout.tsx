@@ -12,14 +12,18 @@ import "./globals.css";
 
 export const metadata: Metadata = {
 	title: {
-		default: "ClipMarts - AI Agent Marketplace",
+		default: "ClipMarts - Buy Paperclip Skills and AI Agent Teams",
 		template: "%s | ClipMarts",
 	},
 	description:
-		`The third-party marketplace for Paperclip AI agent companies. Browse ${catalogStatLabels.productCount}+ production-ready company templates, agent skills, CLAUDE.md configs, MCP server bundles, and workflow recipes.`,
+		`Buy ${catalogStatLabels.productCount}+ production-ready Paperclip skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes for sales, recruiting, ecommerce, finance, and operations teams.`,
 	keywords: [
 		"clipmart",
 		"paperclip marketplace",
+		"paperclip skills",
+		"paperclip company templates",
+		"paperclip sales agents",
+		"paperclip recruiting agents",
 		"AI agent marketplace",
 		"CLAUDE.md templates",
 		"paperclip company template",
@@ -37,15 +41,15 @@ export const metadata: Metadata = {
 		type: "website",
 		locale: "en_US",
 		siteName: "ClipMarts",
-		title: "ClipMarts - The Marketplace for Paperclip AI Agents",
+		title: "ClipMarts - Buy Paperclip Skills and AI Agent Teams",
 		description:
-			`The third-party marketplace for Paperclip AI agent companies. Browse ${catalogStatLabels.productCount}+ production-ready company templates, agent skills, CLAUDE.md configs, MCP server bundles, and workflow recipes.`,
+			`Buy ${catalogStatLabels.productCount}+ production-ready Paperclip skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes for sellable AI teams.`,
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "ClipMarts - The Marketplace for Paperclip AI Agents",
+		title: "ClipMarts - Buy Paperclip Skills and AI Agent Teams",
 		description:
-			`The third-party marketplace for Paperclip AI agent companies. Browse ${catalogStatLabels.productCount}+ company templates, agent skills, CLAUDE.md configs, MCP bundles, and workflow recipes.`,
+			`Buy ${catalogStatLabels.productCount}+ production-ready Paperclip skills, company templates, configs, MCP bundles, and workflow recipes.`,
 	},
 };
 

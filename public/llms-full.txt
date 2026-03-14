@@ -118,6 +118,16 @@ ClipMarts packages AI labor by business function. The strongest commercial offer
 - app growth
 - marketplace expansion
 
+## Paperclip Intent Guides
+
+These pages are designed to answer high-intent buyer questions directly and route visitors toward the right package type:
+
+- Paperclip skills: https://clipmarts.com/paperclip-skills
+- Paperclip company templates: https://clipmarts.com/paperclip-company-templates
+- Paperclip sales agents: https://clipmarts.com/paperclip-sales-agents
+- Paperclip recruiting agents: https://clipmarts.com/paperclip-recruiting-agents
+- Paperclip ecommerce ops: https://clipmarts.com/paperclip-ecommerce-ops
+
 ## Installation Model
 
 Products are plain-text assets: Markdown, YAML, JSON, shell setup scripts, and supporting docs. Company templates ship with `company.yaml`, agent instructions, and workflows. Skills ship with `SKILL.md` plus installation guidance.

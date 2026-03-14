@@ -58,3 +58,33 @@ export function generateCategoryMetadata(category: Category): Metadata {
 		},
 	};
 }
+
+export function generateMarketingPageMetadata({
+	title,
+	description,
+	path,
+}: {
+	title: string;
+	description: string;
+	path: string;
+}): Metadata {
+	return {
+		title,
+		description,
+		openGraph: {
+			title,
+			description,
+			url: `${BASE_URL}${path}`,
+			siteName: "ClipMarts",
+			type: "website",
+		},
+		twitter: {
+			card: "summary_large_image",
+			title,
+			description,
+		},
+		alternates: {
+			canonical: `${BASE_URL}${path}`,
+		},
+	};
+}

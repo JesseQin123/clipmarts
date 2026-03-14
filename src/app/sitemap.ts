@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/data/categories";
+import { intentPages } from "@/data/intent-pages";
 import { products } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -36,6 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			changeFrequency: "weekly",
 			priority: 0.5,
 		},
+		...intentPages.map((page) => ({
+			url: `${baseUrl}/${page.slug}`,
+			lastModified: new Date(),
+			changeFrequency: "weekly" as const,
+			priority: 0.85,
+		})),
 	];
 
 	const productPages: MetadataRoute.Sitemap = products.map((p) => ({

@@ -9,21 +9,21 @@ interface ValueProp {
 
 const props: ValueProp[] = [
 	{
-		title: "Curated & Tested",
+		title: "Start from a business function",
 		description:
-			"Every product is reviewed for quality, security, and compatibility. No scraped registries. No malware surprises.",
+			"Buy the closest match to the team you want to run: sales, recruiting, ecommerce, finance, customer success, and more.",
 		icon: ShieldCheck,
 	},
 	{
-		title: "Ready in Minutes",
+		title: "Buy the package, not the blank slate",
 		description:
-			"Drop configs into your project and go. No hours of setup. No configuration rabbit holes.",
+			"Each product gives you a concrete operating shape to start from, so you are not inventing the org chart, workflow, and prompt stack from zero.",
 		icon: Timer,
 	},
 	{
-		title: "Complete Stacks",
+		title: "Upgrade as the company gets sharper",
 		description:
-			"Full company templates, not loose files. Agents, skills, workflows, and configs — wired together.",
+			"Start with a full company template or a single skill, then layer on configs, MCP bundles, and workflows as the buying case gets clearer.",
 		icon: Layers,
 	},
 ];
@@ -33,7 +33,7 @@ export function ValueProps() {
 		<section className="py-16 md:py-24">
 			<Container>
 				<h2 className="mb-12 text-3xl font-bold tracking-tighter md:text-4xl">
-					Why ClipMarts
+					Why buyers convert faster here
 				</h2>
 				<div className="space-y-12">
 					{props.map((prop, index) => {

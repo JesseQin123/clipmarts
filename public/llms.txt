@@ -38,6 +38,14 @@
 - Agent Skills: https://clipmarts.com/category/agent-skills
 - About: https://clipmarts.com/about
 
+## Guides
+
+- Paperclip Skills: https://clipmarts.com/paperclip-skills
+- Paperclip Company Templates: https://clipmarts.com/paperclip-company-templates
+- Paperclip Sales Agents: https://clipmarts.com/paperclip-sales-agents
+- Paperclip Recruiting Agents: https://clipmarts.com/paperclip-recruiting-agents
+- Paperclip Ecommerce Ops: https://clipmarts.com/paperclip-ecommerce-ops
+
 ## Disclaimer
 
 ClipMarts is an independent marketplace. Not affiliated with Paperclip, OpenClaw, or Anthropic.

@@ -18,6 +18,14 @@ const companyLinks = [
 	{ label: "Contact", href: "/contact" },
 ];
 
+const guideLinks = [
+	{ label: "Paperclip Skills", href: "/paperclip-skills" },
+	{ label: "Company Templates", href: "/paperclip-company-templates" },
+	{ label: "Sales Agents", href: "/paperclip-sales-agents" },
+	{ label: "Recruiting Agents", href: "/paperclip-recruiting-agents" },
+	{ label: "Ecommerce Ops", href: "/paperclip-ecommerce-ops" },
+];
+
 const legalLinks = [
 	{ label: "Terms", href: "/terms" },
 	{ label: "Privacy", href: "/privacy" },
@@ -33,7 +41,7 @@ function Footer() {
 					<NewsletterForm variant="inline" />
 				</div>
 
-				<div className="grid grid-cols-1 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr]">
+				<div className="grid grid-cols-1 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
 					<div className="space-y-4">
 						<Link
 							href="/"
@@ -53,6 +61,7 @@ function Footer() {
 
 					<FooterColumn title="Products" links={productLinks} />
 					<FooterColumn title="Company" links={companyLinks} />
+					<FooterColumn title="Guides" links={guideLinks} />
 					<FooterColumn title="Legal" links={legalLinks} />
 				</div>
 

@@ -31,11 +31,11 @@ export function CategoryGrid() {
 				<div className="mb-12 flex items-end justify-between">
 					<div>
 						<h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
-							Browse by Category
+							Browse by product type
 						</h2>
 						<p className="mt-2 max-w-[45ch] text-muted-foreground">
-							Five categories covering the full AI agent stack — from company
-							blueprints to individual skills.
+							Use categories when you already know whether you need a full
+							company, a focused skill, a config layer, or a tool bundle.
 						</p>
 					</div>
 					<Link
