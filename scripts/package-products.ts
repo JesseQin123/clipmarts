@@ -3,10 +3,11 @@ import { readdir, stat } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import archiver from "archiver";
+import { convertAll } from "./convert-to-paperclip";
 
 const SCRIPT_DIR = fileURLToPath(new URL(".", import.meta.url));
 const PRODUCTS_DIR = join(SCRIPT_DIR, "..", "products");
-const OUTPUT_DIR = join(SCRIPT_DIR, "..", "public", "downloads");
+const OUTPUT_DIR = join(SCRIPT_DIR, "..", "private", "downloads");
 
 async function getProductDirs(): Promise<{ slug: string; path: string }[]> {
 	const dirs: { slug: string; path: string }[] = [];
@@ -48,6 +49,11 @@ async function main() {
 	if (!existsSync(OUTPUT_DIR)) {
 		mkdirSync(OUTPUT_DIR, { recursive: true });
 	}
+
+	// Generate Paperclip-compatible files before zipping
+	console.log("Converting products to Paperclip format...\n");
+	await convertAll();
+	console.log("");
 
 	const products = await getProductDirs();
 	console.log(`Found ${products.length} products to package\n`);

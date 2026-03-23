@@ -39,11 +39,11 @@ function PlatformImportGuide({ product }: { product: Product }) {
 
 				<h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Option A: CLI (recommended)</h4>
 				<div className="space-y-5">
-					<Step number={1} title="Run the import command">
-						<CodeBlock lines={[`paperclip template import clipmarts:${product.slug}`]} />
+					<Step number={1} title="Download and extract the ZIP">
+						<CodeBlock lines={[`unzip ${product.slug}.zip`]} />
 					</Step>
-					<Step number={2} title="Select your target company (or create new)">
-						<p className="text-sm text-muted-foreground">The CLI will prompt you to pick a company or create one from this template.</p>
+					<Step number={2} title="Import the Paperclip-ready company package">
+						<CodeBlock lines={[`paperclipai company import ./${product.slug}/paperclip/ --target new`]} />
 					</Step>
 					<Step number={3} title="Done — agents are ready">
 						<p className="text-sm text-muted-foreground">Open your Paperclip dashboard to see the org chart, agents, and workflows.</p>
@@ -53,11 +53,10 @@ function PlatformImportGuide({ product }: { product: Product }) {
 				<h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Option B: Dashboard UI</h4>
 				<div className="space-y-5">
 					<Step number={1} title="Open Paperclip dashboard">
-						<p className="text-sm text-muted-foreground">Navigate to <span className="font-mono text-xs">Company Settings → Templates</span></p>
+						<p className="text-sm text-muted-foreground">Navigate to <span className="font-mono text-xs">Company Settings → Import</span></p>
 					</Step>
-					<Step number={2} title='Click "Import Template"'>
-						<p className="text-sm text-muted-foreground">Paste this source identifier:</p>
-						<CodeBlock lines={[`clipmarts:${product.slug}`]} />
+					<Step number={2} title='Upload the paperclip/ folder'>
+						<p className="text-sm text-muted-foreground">From the extracted ZIP, upload the <span className="font-mono text-xs">{product.slug}/paperclip/</span> directory.</p>
 					</Step>
 					<Step number={3} title="Review and deploy">
 						<p className="text-sm text-muted-foreground">Preview the org chart, then click Deploy. All agents and workflows will be created automatically.</p>
@@ -67,68 +66,48 @@ function PlatformImportGuide({ product }: { product: Product }) {
 		);
 	}
 
-	if (product.category === "agent-skills" || product.category === "claude-configs" || product.category === "workflow-recipes") {
-		const importCmd = `paperclip skill import clipmarts:${product.slug}`;
-		return (
-			<div className="space-y-6">
-				<div className="rounded-lg border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50 dark:bg-emerald-950/20 px-4 py-3">
-					<p className="text-sm font-medium text-emerald-800 dark:text-emerald-300">
-						One command to import — then assign to any agent in your company.
-					</p>
-				</div>
+	// agent-skills, claude-configs, mcp-bundles, workflow-recipes — all have SKILL.md
+	const importCmd = product.category === "agent-skills"
+		? `paperclipai skill import ./${product.slug}/`
+		: `paperclipai skill import ./${product.slug}/`;
 
-				<h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Option A: CLI (recommended)</h4>
-				<div className="space-y-5">
-					<Step number={1} title="Import the skill">
-						<CodeBlock lines={[importCmd]} />
-					</Step>
-					<Step number={2} title="Assign to an agent">
-						<CodeBlock lines={[
-							`# Via CLI:`,
-							`paperclip agent update <agent-name> --add-skill ${product.slug}`,
-							``,
-							`# Or in the dashboard:`,
-							`# Agents → [agent name] → Skills → Add "${product.name}"`,
-						]} />
-					</Step>
-					<Step number={3} title="Agent uses the skill on next heartbeat">
-						<p className="text-sm text-muted-foreground">The skill is automatically included in the agent&apos;s context when it wakes up. No restart needed.</p>
-					</Step>
-				</div>
-
-				<h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Option B: Dashboard UI</h4>
-				<div className="space-y-5">
-					<Step number={1} title="Open Skills page">
-						<p className="text-sm text-muted-foreground">Navigate to <span className="font-mono text-xs">Skills → Import Skill</span></p>
-					</Step>
-					<Step number={2} title="Paste the ClipMarts identifier">
-						<CodeBlock lines={[`clipmarts:${product.slug}`]} />
-					</Step>
-					<Step number={3} title="Assign to agents">
-						<p className="text-sm text-muted-foreground">Go to <span className="font-mono text-xs">Agents → [agent] → Skills</span> and add &quot;{product.name}&quot; from the list.</p>
-					</Step>
-				</div>
-			</div>
-		);
-	}
-
-	// mcp-bundles
 	return (
 		<div className="space-y-6">
 			<div className="rounded-lg border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50 dark:bg-emerald-950/20 px-4 py-3">
 				<p className="text-sm font-medium text-emerald-800 dark:text-emerald-300">
-					MCP bundles extend what your agents can do — install once, available to all agents.
+					One command to import — then assign to any agent in your company.
 				</p>
 			</div>
+
+			<h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Option A: CLI (recommended)</h4>
 			<div className="space-y-5">
-				<Step number={1} title="Install the MCP bundle">
-					<CodeBlock lines={[`paperclip plugin install clipmarts:${product.slug}`]} />
+				<Step number={1} title="Download and extract the ZIP">
+					<CodeBlock lines={[`unzip ${product.slug}.zip`]} />
 				</Step>
-				<Step number={2} title="Verify in dashboard">
-					<p className="text-sm text-muted-foreground">Go to <span className="font-mono text-xs">Plugins → Installed</span> to confirm the bundle is active.</p>
+				<Step number={2} title="Import the skill">
+					<CodeBlock lines={[importCmd]} />
 				</Step>
-				<Step number={3} title="Agents automatically gain new tools">
-					<p className="text-sm text-muted-foreground">MCP servers are available to all agents in the company. No per-agent config needed.</p>
+				<Step number={3} title="Assign to an agent">
+					<CodeBlock lines={[
+						`# Via CLI:`,
+						`paperclipai agent update <agent-name> --add-skill ${product.slug}`,
+						``,
+						`# Or in the dashboard:`,
+						`# Agents → [agent name] → Skills → Add "${product.name}"`,
+					]} />
+				</Step>
+			</div>
+
+			<h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Option B: Dashboard UI</h4>
+			<div className="space-y-5">
+				<Step number={1} title="Open Skills page">
+					<p className="text-sm text-muted-foreground">Navigate to <span className="font-mono text-xs">Skills → Import Skill</span></p>
+				</Step>
+				<Step number={2} title="Upload the product folder">
+					<p className="text-sm text-muted-foreground">From the extracted ZIP, upload the <span className="font-mono text-xs">{product.slug}/</span> directory containing SKILL.md.</p>
+				</Step>
+				<Step number={3} title="Assign to agents">
+					<p className="text-sm text-muted-foreground">Go to <span className="font-mono text-xs">Agents → [agent] → Skills</span> and add &quot;{product.name}&quot; from the list.</p>
 				</Step>
 			</div>
 		</div>
