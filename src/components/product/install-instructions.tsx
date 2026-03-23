@@ -9,8 +9,8 @@ function getQuickStart(product: Product): string[] {
 				`unzip ${product.slug}.zip`,
 				`cd ${product.slug}`,
 				``,
-				`# Deploy to Solo Unicorn Platform`,
-				`solo-unicorn deploy company.yaml`,
+				`# Deploy to Paperclip Platform`,
+				`paperclip deploy company.yaml`,
 			];
 		case "agent-skills":
 			return [
@@ -54,8 +54,8 @@ function getPlatformInstall(product: Product): string[] {
 	switch (product.category) {
 		case "company-templates":
 			return [
-				`# Import template directly into Solo Unicorn Platform`,
-				`solo-unicorn template import clipmarts:${product.slug}`,
+				`# Import template directly into Paperclip Platform`,
+				`paperclip template import clipmarts:${product.slug}`,
 				``,
 				`# Or via the Platform dashboard:`,
 				`# Company Settings → Templates → Import from ClipMarts`,
@@ -64,7 +64,7 @@ function getPlatformInstall(product: Product): string[] {
 		case "agent-skills":
 			return [
 				`# Import skill into your Platform company`,
-				`solo-unicorn skill import clipmarts:${product.slug}`,
+				`paperclip skill import clipmarts:${product.slug}`,
 				``,
 				`# Or via the Platform dashboard:`,
 				`# Skills → Import Skill → Source: ClipMarts`,
@@ -75,8 +75,8 @@ function getPlatformInstall(product: Product): string[] {
 			];
 		case "claude-configs":
 			return [
-				`# Import as a skill into Solo Unicorn Platform`,
-				`solo-unicorn skill import clipmarts:${product.slug}`,
+				`# Import as a skill into Paperclip Platform`,
+				`paperclip skill import clipmarts:${product.slug}`,
 				``,
 				`# The CLAUDE.md config will be loaded as a skill`,
 				`# that agents can reference during execution`,
@@ -84,7 +84,7 @@ function getPlatformInstall(product: Product): string[] {
 		case "mcp-bundles":
 			return [
 				`# MCP bundles extend agent capabilities in Platform`,
-				`solo-unicorn plugin install clipmarts:${product.slug}`,
+				`paperclip plugin install clipmarts:${product.slug}`,
 				``,
 				`# Or manually add to your Platform server config:`,
 				`# Plugins → Install → Source: ClipMarts`,
@@ -92,7 +92,7 @@ function getPlatformInstall(product: Product): string[] {
 		case "workflow-recipes":
 			return [
 				`# Import workflow as a company skill`,
-				`solo-unicorn skill import clipmarts:${product.slug}`,
+				`paperclip skill import clipmarts:${product.slug}`,
 				``,
 				`# Assign to the agent that should execute this workflow`,
 				`# Agents → [agent name] → Skills → Add "${product.name}"`,
@@ -125,7 +125,7 @@ function InstallInstructions({ product }: { product: Product }) {
 			<Tabs defaultValue={isPlatformCompatible ? "platform" : "quick-start"} className="mt-4">
 				<TabsList>
 					{isPlatformCompatible && (
-						<TabsTrigger value="platform">Solo Unicorn Platform</TabsTrigger>
+						<TabsTrigger value="platform">Paperclip Platform</TabsTrigger>
 					)}
 					<TabsTrigger value="quick-start">Claude Code</TabsTrigger>
 					<TabsTrigger value="manual">Manual</TabsTrigger>
@@ -135,7 +135,7 @@ function InstallInstructions({ product }: { product: Product }) {
 				{isPlatformCompatible && (
 					<TabsContent value="platform">
 						<p className="text-sm text-muted-foreground">
-							Import directly into your Solo Unicorn Platform instance.
+							Import directly into your Paperclip Platform instance.
 						</p>
 						<CodeBlock lines={platformInstall} />
 					</TabsContent>

@@ -9,7 +9,7 @@ interface RouteParams {
 /**
  * GET /api/skills/:slug
  *
- * Returns a skill manifest that the Solo Unicorn Platform can consume
+ * Returns a skill manifest that Paperclip can consume
  * via its `POST /skills/import` endpoint with source `clipmarts:<slug>`.
  *
  * Response format matches the Platform's companySkillCreateSchema:
