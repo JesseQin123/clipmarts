@@ -9,8 +9,8 @@ function getQuickStart(product: Product): string[] {
 				`unzip ${product.slug}.zip`,
 				`cd ${product.slug}`,
 				``,
-				`# Deploy to Paperclip`,
-				`paperclip deploy company.yaml`,
+				`# Deploy to Solo Unicorn Platform`,
+				`solo-unicorn deploy company.yaml`,
 			];
 		case "agent-skills":
 			return [
@@ -50,6 +50,56 @@ function getQuickStart(product: Product): string[] {
 	}
 }
 
+function getPlatformInstall(product: Product): string[] {
+	switch (product.category) {
+		case "company-templates":
+			return [
+				`# Import template directly into Solo Unicorn Platform`,
+				`solo-unicorn template import clipmarts:${product.slug}`,
+				``,
+				`# Or via the Platform dashboard:`,
+				`# Company Settings → Templates → Import from ClipMarts`,
+				`# Paste: clipmarts:${product.slug}`,
+			];
+		case "agent-skills":
+			return [
+				`# Import skill into your Platform company`,
+				`solo-unicorn skill import clipmarts:${product.slug}`,
+				``,
+				`# Or via the Platform dashboard:`,
+				`# Skills → Import Skill → Source: ClipMarts`,
+				`# Paste: clipmarts:${product.slug}`,
+				``,
+				`# Then assign to an agent:`,
+				`# Agents → [agent name] → Skills → Add "${product.name}"`,
+			];
+		case "claude-configs":
+			return [
+				`# Import as a skill into Solo Unicorn Platform`,
+				`solo-unicorn skill import clipmarts:${product.slug}`,
+				``,
+				`# The CLAUDE.md config will be loaded as a skill`,
+				`# that agents can reference during execution`,
+			];
+		case "mcp-bundles":
+			return [
+				`# MCP bundles extend agent capabilities in Platform`,
+				`solo-unicorn plugin install clipmarts:${product.slug}`,
+				``,
+				`# Or manually add to your Platform server config:`,
+				`# Plugins → Install → Source: ClipMarts`,
+			];
+		case "workflow-recipes":
+			return [
+				`# Import workflow as a company skill`,
+				`solo-unicorn skill import clipmarts:${product.slug}`,
+				``,
+				`# Assign to the agent that should execute this workflow`,
+				`# Agents → [agent name] → Skills → Add "${product.name}"`,
+			];
+	}
+}
+
 function CodeBlock({ lines }: { lines: string[] }) {
 	return (
 		<div className="mt-4 rounded-lg border border-zinc-100 dark:border-white/5 bg-zinc-50 dark:bg-zinc-900/50 p-4">
@@ -64,22 +114,36 @@ function CodeBlock({ lines }: { lines: string[] }) {
 
 function InstallInstructions({ product }: { product: Product }) {
 	const quickStart = getQuickStart(product);
+	const platformInstall = getPlatformInstall(product);
+	const isPlatformCompatible = product.compatibility.includes("paperclip");
 
 	return (
 		<div className="mt-10">
 			<h2 className="text-xl font-semibold tracking-tight">
 				Installation Guide
 			</h2>
-			<Tabs defaultValue="quick-start" className="mt-4">
+			<Tabs defaultValue={isPlatformCompatible ? "platform" : "quick-start"} className="mt-4">
 				<TabsList>
-					<TabsTrigger value="quick-start">Quick Start</TabsTrigger>
+					{isPlatformCompatible && (
+						<TabsTrigger value="platform">Solo Unicorn Platform</TabsTrigger>
+					)}
+					<TabsTrigger value="quick-start">Claude Code</TabsTrigger>
 					<TabsTrigger value="manual">Manual</TabsTrigger>
 					<TabsTrigger value="customization">Customization</TabsTrigger>
 				</TabsList>
 
+				{isPlatformCompatible && (
+					<TabsContent value="platform">
+						<p className="text-sm text-muted-foreground">
+							Import directly into your Solo Unicorn Platform instance.
+						</p>
+						<CodeBlock lines={platformInstall} />
+					</TabsContent>
+				)}
+
 				<TabsContent value="quick-start">
 					<p className="text-sm text-muted-foreground">
-						Get up and running in under 5 minutes.
+						Install into Claude Code in under 5 minutes.
 					</p>
 					<CodeBlock lines={quickStart} />
 				</TabsContent>
