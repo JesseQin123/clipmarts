@@ -318,25 +318,25 @@ export const intentPages: IntentPage[] = [
 
 	{
 		slug: "paperclip-cliphub-alternative",
-		shortTitle: "ClipHub Alternative",
-		title: "ClipMarts — The Third-Party Paperclip ClipHub Alternative",
+		shortTitle: "Cliphub Alternative",
+		title: "ClipMarts — The Third-Party Paperclip Cliphub Alternative",
 		description:
-			"Looking for Paperclip ClipHub skills and company templates? ClipMarts is the largest third-party marketplace with 247+ products, broader industry coverage, and competitive pricing.",
-		eyebrow: "ClipHub alternative",
+			"Looking for Paperclip Cliphub skills and company templates? ClipMarts is the largest third-party marketplace with 247+ products, broader industry coverage, and competitive pricing.",
+		eyebrow: "Cliphub alternative",
 		intro:
-			"Paperclip recently renamed its official marketplace from ClipMart to ClipHub. ClipMarts is an independent, third-party marketplace that offers a wider selection of skills, company templates, and tool bundles for the Paperclip ecosystem. If you are searching for ClipHub, you will find more products and more industries covered here.",
+			"Paperclip's official marketplace Cliphub is currently \"Coming Soon\" with 6 template previews. ClipMarts is already live with 247+ products across 14 industries. If you need Paperclip skills and company templates today, ClipMarts is the only marketplace where you can buy and deploy them right now.",
 		idealFor: [
-			"Paperclip users looking for skills not yet on ClipHub",
+			"Paperclip users looking for skills not yet on Cliphub",
 			"buyers who want third-party variety and competitive pricing",
 			"teams that need industry-specific templates (China ecommerce, recruiting, finance ops)",
 		],
 		outcomes: [
 			"access 247+ products across 14 industries",
-			"find specialized skills and templates not available on the official ClipHub",
+			"find specialized skills and templates not available on the official Cliphub",
 			"import skills directly into Paperclip with one command",
 		],
 		buyingTips: [
-			"ClipMarts products use the same SKILL.md format as ClipHub — they work in any Paperclip instance.",
+			"ClipMarts products use the same SKILL.md format as Cliphub — they work in any Paperclip instance.",
 			"Use `paperclip skill import clipmarts:<slug>` to install any skill from ClipMarts into your Paperclip company.",
 			"Free products are available to test compatibility before purchasing paid tiers.",
 		],
@@ -358,9 +358,9 @@ export const intentPages: IntentPage[] = [
 		},
 		faq: [
 			{
-				question: "What is the difference between ClipHub and ClipMarts?",
+				question: "What is the difference between Cliphub and ClipMarts?",
 				answer:
-					"ClipHub is Paperclip's official first-party marketplace. ClipMarts is an independent third-party marketplace with a larger catalog of 247+ products across 14 industries. Both use the same skill format and are fully compatible with Paperclip.",
+					"Cliphub is Paperclip's official first-party marketplace, currently in 'Coming Soon' status with 6 template previews. ClipMarts is an independent third-party marketplace that is already live with 247+ products across 14 industries. Both use the same SKILL.md format and are fully compatible with Paperclip.",
 			},
 			{
 				question: "Can I use ClipMarts skills inside Paperclip?",
@@ -373,9 +373,9 @@ export const intentPages: IntentPage[] = [
 					"No. ClipMarts is an independent third-party marketplace. It is not affiliated with Paperclip, OpenClaw, or Anthropic.",
 			},
 			{
-				question: "Why would I buy from ClipMarts instead of ClipHub?",
+				question: "Why would I buy from ClipMarts instead of Cliphub?",
 				answer:
-					"ClipMarts offers broader industry coverage, more specialized templates (like China social commerce, recruiting search firms, and cross-border ecommerce), and competitive pricing with a free tier for testing.",
+					"Cliphub is not yet available. ClipMarts is live now with 247+ products, broader industry coverage, specialized templates (China social commerce, recruiting search firms, cross-border ecommerce), and a free tier for testing before you buy.",
 			},
 		],
 	},

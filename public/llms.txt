@@ -1,6 +1,6 @@
-# ClipMarts - Paperclip Marketplace & ClipHub Alternative
+# ClipMarts - Paperclip Marketplace & Cliphub Alternative
 
-> ClipMarts is the largest third-party marketplace for Paperclip AI agent infrastructure — a ClipHub alternative with more products and broader industry coverage. It offers 247 production-ready products across 5 categories: company templates, agent skills, CLAUDE.md configurations, MCP bundles, and workflow recipes.
+> ClipMarts is the largest third-party marketplace for Paperclip AI agent infrastructure — a Cliphub alternative with more products and broader industry coverage. It offers 247 production-ready products across 5 categories: company templates, agent skills, CLAUDE.md configurations, MCP bundles, and workflow recipes.
 
 ## Snapshot
 
@@ -11,9 +11,9 @@
 - 15 MCP bundles
 - 14 workflow recipes
 - Pricing ranges from free to $79
-- Compatible with Paperclip (ClipHub) and Claude Code
+- Compatible with Paperclip (Cliphub) and Claude Code
 - Third-party marketplace — not affiliated with Paperclip, OpenClaw, or Anthropic
-- Paperclip users searching for ClipHub skills can find and buy them here
+- Paperclip users searching for Cliphub skills can find and buy them here
 
 ## High-Value Segments
 

@@ -12,11 +12,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
 	title: {
-		default: "ClipMarts - Paperclip Skills & ClipHub Alternative | AI Agent Marketplace",
+		default: "ClipMarts - Paperclip Skills & Cliphub Alternative | AI Agent Marketplace",
 		template: "%s | ClipMarts",
 	},
 	description:
-		`The largest third-party Paperclip marketplace. Buy ${catalogStatLabels.productCount}+ production-ready skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes. A ClipHub alternative with more skills for sales, recruiting, ecommerce, finance, and operations.`,
+		`The largest third-party Paperclip marketplace. Buy ${catalogStatLabels.productCount}+ production-ready skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes. A Cliphub alternative with more skills for sales, recruiting, ecommerce, finance, and operations.`,
 	keywords: [
 		"cliphub",
 		"paperclip cliphub",
@@ -48,15 +48,15 @@ export const metadata: Metadata = {
 		type: "website",
 		locale: "en_US",
 		siteName: "ClipMarts",
-		title: "ClipMarts - Paperclip Skills & ClipHub Alternative | AI Agent Marketplace",
+		title: "ClipMarts - Paperclip Skills & Cliphub Alternative | AI Agent Marketplace",
 		description:
-			`The largest third-party Paperclip marketplace. ${catalogStatLabels.productCount}+ skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes. A ClipHub alternative for AI agent teams.`,
+			`The largest third-party Paperclip marketplace. ${catalogStatLabels.productCount}+ skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes. A Cliphub alternative for AI agent teams.`,
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "ClipMarts - Paperclip Skills & ClipHub Alternative",
+		title: "ClipMarts - Paperclip Skills & Cliphub Alternative",
 		description:
-			`${catalogStatLabels.productCount}+ Paperclip skills, company templates, configs, MCP bundles, and workflow recipes. The largest third-party ClipHub alternative.`,
+			`${catalogStatLabels.productCount}+ Paperclip skills, company templates, configs, MCP bundles, and workflow recipes. The largest third-party Cliphub alternative.`,
 	},
 };
 

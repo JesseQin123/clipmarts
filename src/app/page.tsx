@@ -8,9 +8,9 @@ import { ValueProps } from "@/components/home/value-props";
 import { catalogStatLabels } from "@/data/catalog-stats";
 
 export const metadata: Metadata = {
-	title: "Buy Paperclip Skills, Company Templates & ClipHub Alternative | ClipMarts",
+	title: "Buy Paperclip Skills, Company Templates & Cliphub Alternative | ClipMarts",
 	description:
-		`Buy ${catalogStatLabels.productCount}+ Paperclip skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes. The largest third-party Paperclip ClipHub alternative for sales, recruiting, ecommerce, finance, and operations AI teams.`,
+		`Buy ${catalogStatLabels.productCount}+ Paperclip skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes. The largest third-party Paperclip Cliphub alternative for sales, recruiting, ecommerce, finance, and operations AI teams.`,
 	alternates: {
 		canonical: "https://clipmarts.com",
 	},
