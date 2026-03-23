@@ -314,8 +314,6 @@ export const intentPages: IntentPage[] = [
 			},
 		],
 	},
-];
-
 	{
 		slug: "paperclip-cliphub-alternative",
 		shortTitle: "Cliphub Alternative",
