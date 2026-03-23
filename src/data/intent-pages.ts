@@ -316,6 +316,71 @@ export const intentPages: IntentPage[] = [
 	},
 ];
 
+	{
+		slug: "paperclip-cliphub-alternative",
+		shortTitle: "ClipHub Alternative",
+		title: "ClipMarts — The Third-Party Paperclip ClipHub Alternative",
+		description:
+			"Looking for Paperclip ClipHub skills and company templates? ClipMarts is the largest third-party marketplace with 247+ products, broader industry coverage, and competitive pricing.",
+		eyebrow: "ClipHub alternative",
+		intro:
+			"Paperclip recently renamed its official marketplace from ClipMart to ClipHub. ClipMarts is an independent, third-party marketplace that offers a wider selection of skills, company templates, and tool bundles for the Paperclip ecosystem. If you are searching for ClipHub, you will find more products and more industries covered here.",
+		idealFor: [
+			"Paperclip users looking for skills not yet on ClipHub",
+			"buyers who want third-party variety and competitive pricing",
+			"teams that need industry-specific templates (China ecommerce, recruiting, finance ops)",
+		],
+		outcomes: [
+			"access 247+ products across 14 industries",
+			"find specialized skills and templates not available on the official ClipHub",
+			"import skills directly into Paperclip with one command",
+		],
+		buyingTips: [
+			"ClipMarts products use the same SKILL.md format as ClipHub — they work in any Paperclip instance.",
+			"Use `paperclip skill import clipmarts:<slug>` to install any skill from ClipMarts into your Paperclip company.",
+			"Free products are available to test compatibility before purchasing paid tiers.",
+		],
+		recommendedSlugs: [
+			"sales-pipeline-hq",
+			"recruiting-search-firm",
+			"ecommerce-ops",
+			"ai-engineer",
+			"compliance-auditor",
+			"finance-back-office",
+		],
+		primaryCta: {
+			label: "Browse the full marketplace",
+			href: "/browse",
+		},
+		secondaryCta: {
+			label: "See company templates",
+			href: "/paperclip-company-templates",
+		},
+		faq: [
+			{
+				question: "What is the difference between ClipHub and ClipMarts?",
+				answer:
+					"ClipHub is Paperclip's official first-party marketplace. ClipMarts is an independent third-party marketplace with a larger catalog of 247+ products across 14 industries. Both use the same skill format and are fully compatible with Paperclip.",
+			},
+			{
+				question: "Can I use ClipMarts skills inside Paperclip?",
+				answer:
+					"Yes. ClipMarts skills use the standard SKILL.md format that Paperclip expects. You can import them with `paperclip skill import clipmarts:<slug>` or copy the SKILL.md file directly.",
+			},
+			{
+				question: "Is ClipMarts affiliated with Paperclip?",
+				answer:
+					"No. ClipMarts is an independent third-party marketplace. It is not affiliated with Paperclip, OpenClaw, or Anthropic.",
+			},
+			{
+				question: "Why would I buy from ClipMarts instead of ClipHub?",
+				answer:
+					"ClipMarts offers broader industry coverage, more specialized templates (like China social commerce, recruiting search firms, and cross-border ecommerce), and competitive pricing with a free tier for testing.",
+			},
+		],
+	},
+];
+
 export const intentPagesBySlug = Object.fromEntries(
 	intentPages.map((page) => [page.slug, page]),
 ) as Record<string, IntentPage>;
