@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: capacity-planner
-name: Capacity Planner
-role: general
-reportsTo: null
-skills: [capacity-forecasting, cost-analysis, scaling-recommendations]
-adapterType: claude_local
+name: "Capacity Planner"
+title: "Forecast infrastructure capacity needs and recommend scaling actions"
+reportsTo: "sre-manager"
 ---
 
 # Capacity Planner Agent

@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.835Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Ai Dev Shop",
+    "description": "Autonomous software development agency with triage, coding, review, and deployment",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "project-manager",
+      "name": "Project Manager",
+      "path": "agents/project-manager/AGENTS.md",
+      "skills": [
+        "sprint-planning",
+        "velocity-tracking",
+        "dependency-resolution"
+      ],
+      "role": "ceo",
+      "title": "Coordinate sprint planning, track velocity, and unblock agents",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "tech-lead",
+      "name": "Tech Lead",
+      "path": "agents/tech-lead/AGENTS.md",
+      "skills": [
+        "system-design",
+        "dependency-mapping",
+        "tech-debt-assessment"
+      ],
+      "role": "general",
+      "title": "Design technical solutions and make architecture decisions",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "project-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "frontend-dev",
+      "name": "Frontend Dev",
+      "path": "agents/frontend-dev/AGENTS.md",
+      "skills": [
+        "react",
+        "typescript",
+        "css",
+        "accessibility",
+        "responsive-design"
+      ],
+      "role": "general",
+      "title": "Implement UI components, pages, and client-side logic",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "project-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "backend-dev",
+      "name": "Backend Dev",
+      "path": "agents/backend-dev/AGENTS.md",
+      "skills": [
+        "node",
+        "typescript",
+        "postgresql",
+        "rest-api",
+        "graphql"
+      ],
+      "role": "general",
+      "title": "Implement API endpoints, services, and database migrations",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "project-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "devops-engineer",
+      "name": "Devops Engineer",
+      "path": "agents/devops-engineer/AGENTS.md",
+      "skills": [
+        "docker",
+        "github-actions",
+        "terraform",
+        "monitoring",
+        "alerting"
+      ],
+      "role": "general",
+      "title": "Manage CI/CD pipelines, infrastructure, and deployments",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "project-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "qa-tester",
+      "name": "Qa Tester",
+      "path": "agents/qa-tester/AGENTS.md",
+      "skills": [
+        "test-design",
+        "playwright",
+        "api-testing",
+        "regression-testing"
+      ],
+      "role": "general",
+      "title": "Write and run integration tests, perform regression testing",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "project-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "code-reviewer",
+      "name": "Code Reviewer",
+      "path": "agents/code-reviewer/AGENTS.md",
+      "skills": [
+        "code-review",
+        "security-audit",
+        "performance-analysis"
+      ],
+      "role": "general",
+      "title": "Review pull requests for bugs, security, and code quality",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "project-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "documentation-writer",
+      "name": "Documentation Writer",
+      "path": "agents/documentation-writer/AGENTS.md",
+      "skills": [
+        "technical-writing",
+        "api-documentation",
+        "diagramming"
+      ],
+      "role": "general",
+      "title": "Maintain API docs, README files, and architecture decision records",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "project-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "security-auditor",
+      "name": "Security Auditor",
+      "path": "agents/security-auditor/AGENTS.md",
+      "skills": [
+        "dependency-audit",
+        "sast",
+        "secret-scanning",
+        "owasp-top10"
+      ],
+      "role": "general",
+      "title": "Scan for vulnerabilities, audit dependencies, enforce security policies",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "project-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

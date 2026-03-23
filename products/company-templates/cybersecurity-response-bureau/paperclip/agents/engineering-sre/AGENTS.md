@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: engineering-sre
-name: Engineering Sre
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Engineering Sre"
+title: "SRE (Site Reliability Engineer)"
 ---
 
 # SRE (Site Reliability Engineer)

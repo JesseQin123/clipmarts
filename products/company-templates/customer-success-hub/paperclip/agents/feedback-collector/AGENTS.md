@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: feedback-collector
-name: Feedback Collector
-role: general
-reportsTo: null
-skills: [survey-management, feedback-categorization, insight-extraction]
-adapterType: claude_local
+name: "Feedback Collector"
+title: "Collect, categorize, and analyze customer feedback from multiple channels"
+reportsTo: "cs-manager"
 ---
 
 # Feedback Collector Agent

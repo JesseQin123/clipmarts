@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: level-designer
-name: Level Designer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Level Designer"
+title: "Level Designer"
 ---
 
 # Level Designer

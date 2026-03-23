@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-xiaohongshu-specialist
-name: Marketing Xiaohongshu Specialist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Xiaohongshu Specialist"
+title: "Xiaohongshu Specialist"
 ---
 
 # Xiaohongshu Specialist

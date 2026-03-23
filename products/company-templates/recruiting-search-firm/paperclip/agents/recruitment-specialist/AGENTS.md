@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: recruitment-specialist
-name: Recruitment Specialist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Recruitment Specialist"
+title: "Recruitment Specialist"
 ---
 
 # Recruitment Specialist

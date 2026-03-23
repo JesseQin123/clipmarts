@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: finance-manager
-name: Finance Manager
-role: general
-reportsTo: null
-skills: [financial-oversight, payment-approval, compliance-review]
-adapterType: claude_local
+name: "Finance Manager"
+title: "Oversee all financial operations, approve payments, and ensure regulatory compliance"
 ---
 
 # Finance Manager Agent

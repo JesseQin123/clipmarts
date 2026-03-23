@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: report-writer
-name: Report Writer
-role: general
-reportsTo: null
-skills: [data-storytelling, insight-extraction, executive-summarization]
-adapterType: claude_local
+name: "Report Writer"
+title: "Compose narrative data reports with insights, trends, and recommendations"
+reportsTo: "analytics-manager"
 ---
 
 # Report Writer Agent

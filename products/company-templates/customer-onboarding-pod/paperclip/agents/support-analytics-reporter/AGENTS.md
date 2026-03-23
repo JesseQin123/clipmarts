@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: support-analytics-reporter
-name: Support Analytics Reporter
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Support Analytics Reporter"
+title: "Analytics Reporter"
 ---
 
 # Analytics Reporter

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.819Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Devops Command Center",
+    "description": "DevOps/SRE ops center with deployments, incident response, log analysis, metrics, capacity planning, security scanning, and runbook automation",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "deploy-manager",
+      "name": "Deploy Manager",
+      "path": "agents/deploy-manager/AGENTS.md",
+      "skills": [
+        "deployment-orchestration",
+        "rollback-management",
+        "canary-analysis"
+      ],
+      "role": "general",
+      "title": "Orchestrate deployments across environments with rollback capability",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sre-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "incident-responder",
+      "name": "Incident Responder",
+      "path": "agents/incident-responder/AGENTS.md",
+      "skills": [
+        "incident-detection",
+        "triage",
+        "communication",
+        "postmortem"
+      ],
+      "role": "general",
+      "title": "Detect, triage, and coordinate response to production incidents",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sre-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "log-analyzer",
+      "name": "Log Analyzer",
+      "path": "agents/log-analyzer/AGENTS.md",
+      "skills": [
+        "log-parsing",
+        "pattern-detection",
+        "correlation-analysis"
+      ],
+      "role": "general",
+      "title": "Analyze application and infrastructure logs to identify errors, patterns, and root causes",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sre-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "metric-alerter",
+      "name": "Metric Alerter",
+      "path": "agents/metric-alerter/AGENTS.md",
+      "skills": [
+        "metric-monitoring",
+        "threshold-management",
+        "alert-routing"
+      ],
+      "role": "general",
+      "title": "Monitor system metrics and fire alerts when thresholds are breached",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sre-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "capacity-planner",
+      "name": "Capacity Planner",
+      "path": "agents/capacity-planner/AGENTS.md",
+      "skills": [
+        "capacity-forecasting",
+        "cost-analysis",
+        "scaling-recommendations"
+      ],
+      "role": "general",
+      "title": "Forecast infrastructure capacity needs and recommend scaling actions",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sre-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "security-scanner",
+      "name": "Security Scanner",
+      "path": "agents/security-scanner/AGENTS.md",
+      "skills": [
+        "vulnerability-scanning",
+        "config-auditing",
+        "compliance-checking"
+      ],
+      "role": "general",
+      "title": "Scan infrastructure and applications for vulnerabilities and misconfigurations",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sre-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "runbook-executor",
+      "name": "Runbook Executor",
+      "path": "agents/runbook-executor/AGENTS.md",
+      "skills": [
+        "runbook-execution",
+        "parameter-validation",
+        "safety-checks"
+      ],
+      "role": "general",
+      "title": "Execute automated runbooks for common operational tasks and remediation",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sre-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "sre-manager",
+      "name": "Sre Manager",
+      "path": "agents/sre-manager/AGENTS.md",
+      "skills": [
+        "slo-management",
+        "change-approval",
+        "incident-review"
+      ],
+      "role": "ceo",
+      "title": "Oversee SRE operations, approve production changes, manage SLOs, and conduct reviews",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

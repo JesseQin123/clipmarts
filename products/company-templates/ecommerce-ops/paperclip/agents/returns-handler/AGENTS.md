@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: returns-handler
-name: Returns Handler
-role: general
-reportsTo: null
-skills: [returns-processing, inventory-adjustment, credit-issuance]
-adapterType: claude_local
+name: "Returns Handler"
+title: "Process returns, update inventory, and issue store credits"
+reportsTo: "ops-manager"
 ---
 

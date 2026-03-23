@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: health-scorer
-name: Health Scorer
-role: general
-reportsTo: cs-manager
-skills: [health-scoring, usage-analysis, engagement-tracking]
-adapterType: claude_local
+name: "Health Scorer"
+title: "Calculate customer health scores from product usage, support, and engagement data"
+reportsTo: "cs-manager"
 ---
 
 # Health Scorer Agent

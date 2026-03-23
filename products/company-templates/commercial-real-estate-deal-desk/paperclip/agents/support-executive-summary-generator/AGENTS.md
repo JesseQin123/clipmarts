@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: support-executive-summary-generator
-name: Support Executive Summary Generator
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Support Executive Summary Generator"
+title: "Executive Summary Generator"
 ---
 
 # Executive Summary Generator

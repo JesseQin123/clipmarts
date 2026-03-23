@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: deal-tracker
-name: Deal Tracker
-role: general
-reportsTo: null
-skills: [deal-management, forecasting, stage-tracking]
-adapterType: claude_local
+name: "Deal Tracker"
+title: "Track deal stages, probability, and expected close dates"
+reportsTo: "sales-manager"
 ---
 
 # Deal Tracker Agent

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: security-scanner
-name: Security Scanner
-role: general
-reportsTo: null
-skills: [vulnerability-scanning, config-auditing, compliance-checking]
-adapterType: claude_local
+name: "Security Scanner"
+title: "Scan infrastructure and applications for vulnerabilities and misconfigurations"
+reportsTo: "sre-manager"
 ---
 
 # Security Scanner Agent

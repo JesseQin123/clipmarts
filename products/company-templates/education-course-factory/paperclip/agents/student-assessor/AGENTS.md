@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: student-assessor
-name: Student Assessor
-role: general
-reportsTo: null
-skills: [submission-grading, feedback-generation, progress-tracking]
-adapterType: claude_local
+name: "Student Assessor"
+title: "Evaluate student submissions, provide feedback, and track learning progress"
+reportsTo: "course-manager"
 ---
 
 # Student Assessor Agent

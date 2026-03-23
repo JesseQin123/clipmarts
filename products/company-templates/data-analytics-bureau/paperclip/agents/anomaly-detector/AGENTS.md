@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: anomaly-detector
-name: Anomaly Detector
-role: general
-reportsTo: null
-skills: [statistical-analysis, outlier-detection, pattern-recognition]
-adapterType: claude_local
+name: "Anomaly Detector"
+title: "Monitor data streams for anomalies, outliers, and unexpected patterns"
+reportsTo: "analytics-manager"
 ---
 
 # Anomaly Detector Agent

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: quiz-generator
-name: Quiz Generator
-role: general
-reportsTo: null
-skills: [question-generation, rubric-design, difficulty-calibration]
-adapterType: claude_local
+name: "Quiz Generator"
+title: "Generate assessments, quizzes, and practice exercises aligned to learning objectives"
+reportsTo: "course-manager"
 ---
 
 # Quiz Generator Agent

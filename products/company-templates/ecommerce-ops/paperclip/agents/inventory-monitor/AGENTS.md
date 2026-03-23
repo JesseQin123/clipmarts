@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: inventory-monitor
-name: Inventory Monitor
-role: general
-reportsTo: null
-skills: [stock-forecasting, demand-planning, reorder-optimization]
-adapterType: claude_local
+name: "Inventory Monitor"
+title: "Track stock levels across SKUs, trigger reorder alerts at threshold"
+reportsTo: "ops-manager"
 ---
 

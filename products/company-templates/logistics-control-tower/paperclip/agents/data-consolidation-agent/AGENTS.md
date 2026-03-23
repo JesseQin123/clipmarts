@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: data-consolidation-agent
-name: Data Consolidation Agent
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Data Consolidation Agent"
+title: "Data Consolidation Agent"
 ---
 
 # Data Consolidation Agent

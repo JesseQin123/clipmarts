@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: design-visual-storyteller
-name: Design Visual Storyteller
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Design Visual Storyteller"
+title: "Visual Storyteller"
 ---
 
 # Visual Storyteller

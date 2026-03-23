@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: paid-media-creative-strategist
-name: Paid Media Creative Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Paid Media Creative Strategist"
+title: "Ad Creative Strategist"
 ---
 
 # Ad Creative Strategist

@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: refund-processor
-name: Refund Processor
-role: general
-reportsTo: null
-skills: [refund-policy, order-verification, customer-communication]
-adapterType: claude_local
+name: "Refund Processor"
+title: "Process refund requests under policy limits, escalate exceptions"
+reportsTo: "ops-manager"
 ---
 

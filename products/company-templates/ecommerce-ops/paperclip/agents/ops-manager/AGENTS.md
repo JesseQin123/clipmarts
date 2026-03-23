@@ -1,10 +1,5 @@
 ---
-schema: agentcompanies/v1
-slug: ops-manager
-name: Ops Manager
-role: general
-reportsTo: null
-skills: [operations-management, escalation-handling, reporting]
-adapterType: claude_local
+name: "Ops Manager"
+title: "Oversee all operations, handle escalations, produce daily summaries"
 ---
 

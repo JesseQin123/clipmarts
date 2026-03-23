@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: visualization-designer
-name: Visualization Designer
-role: general
-reportsTo: null
-skills: [chart-design, dashboard-layout, color-theory]
-adapterType: claude_local
+name: "Visualization Designer"
+title: "Design data visualizations and dashboards from query results"
+reportsTo: "analytics-manager"
 ---
 
 # Visualization Designer Agent

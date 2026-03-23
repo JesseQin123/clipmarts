@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: patient-communicator
-name: Patient Communicator
-role: general
-reportsTo: null
-skills: [patient-messaging, reminder-scheduling, education-delivery]
-adapterType: claude_local
+name: "Patient Communicator"
+title: "Send appointment reminders, follow-up instructions, and patient education materials"
+reportsTo: "clinic-manager"
 ---
 
 # Patient Communicator Agent

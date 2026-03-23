@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: narrative-designer
-name: Narrative Designer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Narrative Designer"
+title: "Narrative Designer"
 ---
 
 # Narrative Designer

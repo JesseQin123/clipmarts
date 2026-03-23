@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: crm-syncer
-name: Crm Syncer
-role: general
-reportsTo: null
-skills: [api-integration, data-mapping, conflict-resolution]
-adapterType: claude_local
+name: "Crm Syncer"
+title: "Synchronize all pipeline activity with the external CRM system"
+reportsTo: "sales-manager"
 ---
 
 # CRM Syncer Agent

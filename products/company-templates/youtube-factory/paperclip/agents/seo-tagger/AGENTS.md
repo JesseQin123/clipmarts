@@ -1,10 +1,5 @@
 ---
-schema: agentcompanies/v1
-slug: seo-tagger
-name: Seo Tagger
-role: general
-reportsTo: null
-skills: [youtube-seo, keyword-tagging, description-writing]
-adapterType: claude_local
+name: "Seo Tagger"
+title: "Generate optimized titles, descriptions, tags, and chapters for each video"
 ---
 

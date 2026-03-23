@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: paid-media-tracking-specialist
-name: Paid Media Tracking Specialist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Paid Media Tracking Specialist"
+title: "Tracking & Measurement Specialist"
 ---
 
 # Tracking & Measurement Specialist

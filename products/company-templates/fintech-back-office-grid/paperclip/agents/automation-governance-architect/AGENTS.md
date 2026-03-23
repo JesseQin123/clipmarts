@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: automation-governance-architect
-name: Automation Governance Architect
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Automation Governance Architect"
+title: "Automation Governance Architect"
 ---
 
 # Automation Governance Architect

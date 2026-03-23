@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: incident-responder
-name: Incident Responder
-role: general
-reportsTo: null
-skills: [incident-detection, triage, communication, postmortem]
-adapterType: claude_local
+name: "Incident Responder"
+title: "Detect, triage, and coordinate response to production incidents"
+reportsTo: "sre-manager"
 ---
 
 # Incident Responder Agent

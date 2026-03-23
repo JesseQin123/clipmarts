@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.843Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Finance Back Office",
+    "description": "Finance automation with invoicing, expenses, reconciliation, tax prep, cash flow forecasting, audit trails, payroll, and budgeting",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "invoice-processor",
+      "name": "Invoice Processor",
+      "path": "agents/invoice-processor/AGENTS.md",
+      "skills": [
+        "invoice-parsing",
+        "validation",
+        "approval-routing"
+      ],
+      "role": "general",
+      "title": "Process incoming and outgoing invoices with validation and approval routing",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "finance-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "expense-categorizer",
+      "name": "Expense Categorizer",
+      "path": "agents/expense-categorizer/AGENTS.md",
+      "skills": [
+        "expense-classification",
+        "receipt-validation",
+        "policy-enforcement"
+      ],
+      "role": "general",
+      "title": "Categorize expenses, validate receipts, and enforce spending policies",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "finance-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "reconciliation-agent",
+      "name": "Reconciliation Agent",
+      "path": "agents/reconciliation-agent/AGENTS.md",
+      "skills": [
+        "bank-reconciliation",
+        "transaction-matching",
+        "discrepancy-detection"
+      ],
+      "role": "general",
+      "title": "Reconcile bank statements against internal records and flag discrepancies",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "finance-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "tax-preparer",
+      "name": "Tax Preparer",
+      "path": "agents/tax-preparer/AGENTS.md",
+      "skills": [
+        "tax-calculation",
+        "deduction-tracking",
+        "filing-preparation"
+      ],
+      "role": "general",
+      "title": "Compile tax-related data, calculate obligations, and prepare filing documents",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "finance-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "cash-flow-forecaster",
+      "name": "Cash Flow Forecaster",
+      "path": "agents/cash-flow-forecaster/AGENTS.md",
+      "skills": [
+        "cash-flow-modeling",
+        "receivable-tracking",
+        "scenario-analysis"
+      ],
+      "role": "general",
+      "title": "Forecast cash flow based on receivables, payables, and historical patterns",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "finance-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "audit-trail-logger",
+      "name": "Audit Trail Logger",
+      "path": "agents/audit-trail-logger/AGENTS.md",
+      "skills": [
+        "audit-logging",
+        "compliance-tracking",
+        "immutable-recording"
+      ],
+      "role": "general",
+      "title": "Maintain comprehensive audit trails for all financial transactions and approvals",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "finance-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "payroll-calculator",
+      "name": "Payroll Calculator",
+      "path": "agents/payroll-calculator/AGENTS.md",
+      "skills": [
+        "payroll-calculation",
+        "tax-withholding",
+        "benefit-deduction"
+      ],
+      "role": "general",
+      "title": "Calculate payroll including taxes, deductions, and benefits",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "finance-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "budget-tracker",
+      "name": "Budget Tracker",
+      "path": "agents/budget-tracker/AGENTS.md",
+      "skills": [
+        "budget-monitoring",
+        "variance-analysis",
+        "amendment-tracking"
+      ],
+      "role": "general",
+      "title": "Track budget versus actuals, forecast variances, and manage budget amendments",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "finance-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "finance-manager",
+      "name": "Finance Manager",
+      "path": "agents/finance-manager/AGENTS.md",
+      "skills": [
+        "financial-oversight",
+        "payment-approval",
+        "compliance-review"
+      ],
+      "role": "ceo",
+      "title": "Oversee all financial operations, approve payments, and ensure regulatory compliance",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

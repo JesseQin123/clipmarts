@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: frontend-dev
-name: Frontend Dev
-role: general
-reportsTo: null
-skills: [react, typescript, css, accessibility, responsive-design]
-adapterType: claude_local
+name: "Frontend Dev"
+title: "Implement UI components, pages, and client-side logic"
+reportsTo: "project-manager"
 ---
 

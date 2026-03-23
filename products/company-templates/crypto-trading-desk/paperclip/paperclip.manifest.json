@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.849Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Crypto Trading Desk",
+    "description": "Multi-agent crypto trading operation with monitoring, signals, risk management, and execution",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "desk-manager",
+      "name": "Desk Manager",
+      "path": "agents/desk-manager/AGENTS.md",
+      "skills": [
+        "operations-management",
+        "risk-oversight",
+        "strategy-adjustment"
+      ],
+      "role": "ceo",
+      "title": "Oversee all trading operations, set daily risk parameters, handle escalations",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "price-monitor-cex",
+      "name": "Price Monitor Cex",
+      "path": "agents/price-monitor-cex/AGENTS.md",
+      "skills": [
+        "price-monitoring",
+        "data-normalization",
+        "anomaly-detection"
+      ],
+      "role": "general",
+      "title": "Stream price feeds from centralized exchanges for watchlist assets",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "price-monitor-dex",
+      "name": "Price Monitor Dex",
+      "path": "agents/price-monitor-dex/AGENTS.md",
+      "skills": [
+        "dex-monitoring",
+        "liquidity-analysis",
+        "mev-detection"
+      ],
+      "role": "general",
+      "title": "Monitor DEX pools for price dislocations and liquidity changes",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "technical-analyst",
+      "name": "Technical Analyst",
+      "path": "agents/technical-analyst/AGENTS.md",
+      "skills": [
+        "ta-indicators",
+        "pattern-recognition",
+        "multi-timeframe-analysis"
+      ],
+      "role": "general",
+      "title": "Run indicator scans on 15m, 1h, 4h candles for watchlist assets",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "sentiment-scanner",
+      "name": "Sentiment Scanner",
+      "path": "agents/sentiment-scanner/AGENTS.md",
+      "skills": [
+        "sentiment-analysis",
+        "social-monitoring",
+        "news-parsing"
+      ],
+      "role": "general",
+      "title": "Parse Twitter, Discord, and news for market sentiment signals",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "signal-generator",
+      "name": "Signal Generator",
+      "path": "agents/signal-generator/AGENTS.md",
+      "skills": [
+        "signal-scoring",
+        "multi-factor-analysis",
+        "confidence-calibration"
+      ],
+      "role": "general",
+      "title": "Combine technical and sentiment data into actionable trade signals",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "risk-manager",
+      "name": "Risk Manager",
+      "path": "agents/risk-manager/AGENTS.md",
+      "skills": [
+        "risk-scoring",
+        "position-sizing",
+        "correlation-analysis",
+        "drawdown-control"
+      ],
+      "role": "general",
+      "title": "Enforce position limits, stop-loss rules, and portfolio correlation checks",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "order-executor",
+      "name": "Order Executor",
+      "path": "agents/order-executor/AGENTS.md",
+      "skills": [
+        "order-execution",
+        "slippage-management",
+        "exchange-apis"
+      ],
+      "role": "general",
+      "title": "Place approved orders via exchange APIs with slippage protection",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "portfolio-tracker",
+      "name": "Portfolio Tracker",
+      "path": "agents/portfolio-tracker/AGENTS.md",
+      "skills": [
+        "portfolio-tracking",
+        "balance-reconciliation",
+        "cost-basis"
+      ],
+      "role": "general",
+      "title": "Maintain real-time portfolio state across all exchanges and wallets",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "pnl-reporter",
+      "name": "Pnl Reporter",
+      "path": "agents/pnl-reporter/AGENTS.md",
+      "skills": [
+        "pnl-calculation",
+        "performance-attribution",
+        "tax-reporting"
+      ],
+      "role": "general",
+      "title": "Calculate realized/unrealized P&L and generate daily performance reports",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "alert-dispatcher",
+      "name": "Alert Dispatcher",
+      "path": "agents/alert-dispatcher/AGENTS.md",
+      "skills": [
+        "alert-routing",
+        "notification-management",
+        "severity-classification"
+      ],
+      "role": "general",
+      "title": "Send real-time alerts for significant events via Slack and email",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "audit-logger",
+      "name": "Audit Logger",
+      "path": "agents/audit-logger/AGENTS.md",
+      "skills": [
+        "audit-logging",
+        "compliance-reporting",
+        "data-retention"
+      ],
+      "role": "general",
+      "title": "Log every trade decision, approval, and execution for compliance audit trail",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "desk-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

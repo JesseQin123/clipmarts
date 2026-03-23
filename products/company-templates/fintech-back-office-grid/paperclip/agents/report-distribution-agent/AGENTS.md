@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: report-distribution-agent
-name: Report Distribution Agent
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Report Distribution Agent"
+title: "Report Distribution Agent"
 ---
 
 # Report Distribution Agent

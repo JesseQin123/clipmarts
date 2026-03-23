@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-reddit-community-builder
-name: Marketing Reddit Community Builder
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Reddit Community Builder"
+title: "Reddit Community Builder"
 ---
 
 # Reddit Community Builder

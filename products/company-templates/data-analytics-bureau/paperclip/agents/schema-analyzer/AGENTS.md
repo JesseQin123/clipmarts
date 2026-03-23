@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: schema-analyzer
-name: Schema Analyzer
-role: general
-reportsTo: null
-skills: [schema-inference, drift-detection, type-analysis]
-adapterType: claude_local
+name: "Schema Analyzer"
+title: "Analyze data schemas, detect drift, and recommend transformations"
+reportsTo: "analytics-manager"
 ---
 
 # Schema Analyzer Agent

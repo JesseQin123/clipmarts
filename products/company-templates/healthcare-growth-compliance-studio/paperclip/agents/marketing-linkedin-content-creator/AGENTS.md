@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-linkedin-content-creator
-name: Marketing Linkedin Content Creator
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Linkedin Content Creator"
+title: "LinkedIn Content Creator"
 ---
 
 # LinkedIn Content Creator

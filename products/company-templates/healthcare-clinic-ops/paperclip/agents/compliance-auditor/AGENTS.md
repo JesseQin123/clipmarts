@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: compliance-auditor
-name: Compliance Auditor
-role: general
-reportsTo: null
-skills: [hipaa-auditing, access-monitoring, incident-reporting]
-adapterType: claude_local
+name: "Compliance Auditor"
+title: "Monitor HIPAA compliance, audit access logs, and ensure regulatory adherence"
+reportsTo: "clinic-manager"
 ---
 
 # Compliance Auditor Agent

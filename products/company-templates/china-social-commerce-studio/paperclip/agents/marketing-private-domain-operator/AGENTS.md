@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-private-domain-operator
-name: Marketing Private Domain Operator
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Private Domain Operator"
+title: "Private Domain Operator"
 ---
 
 # Private Domain Operator

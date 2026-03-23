@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: pipeline-reporter
-name: Pipeline Reporter
-role: general
-reportsTo: null
-skills: [analytics, reporting, data-visualization]
-adapterType: claude_local
+name: "Pipeline Reporter"
+title: "Generate pipeline snapshots, conversion metrics, and revenue forecasts"
+reportsTo: "sales-manager"
 ---
 
 # Pipeline Reporter Agent

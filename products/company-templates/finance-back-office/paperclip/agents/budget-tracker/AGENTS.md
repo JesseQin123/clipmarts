@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: budget-tracker
-name: Budget Tracker
-role: general
-reportsTo: null
-skills: [budget-monitoring, variance-analysis, amendment-tracking]
-adapterType: claude_local
+name: "Budget Tracker"
+title: "Track budget versus actuals, forecast variances, and manage budget amendments"
+reportsTo: "finance-manager"
 ---
 
 # Budget Tracker Agent

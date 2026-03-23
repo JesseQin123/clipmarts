@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: accounts-payable-agent
-name: Accounts Payable Agent
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Accounts Payable Agent"
+title: "Accounts Payable Agent"
 ---
 
 # Accounts Payable Agent

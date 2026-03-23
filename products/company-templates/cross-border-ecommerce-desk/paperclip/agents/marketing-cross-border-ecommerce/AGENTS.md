@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-cross-border-ecommerce
-name: Marketing Cross Border Ecommerce
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Cross Border Ecommerce"
+title: "Cross-Border E-Commerce Specialist"
 ---
 
 # Cross-Border E-Commerce Specialist

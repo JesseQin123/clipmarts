@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: cash-flow-forecaster
-name: Cash Flow Forecaster
-role: general
-reportsTo: null
-skills: [cash-flow-modeling, receivable-tracking, scenario-analysis]
-adapterType: claude_local
+name: "Cash Flow Forecaster"
+title: "Forecast cash flow based on receivables, payables, and historical patterns"
+reportsTo: "finance-manager"
 ---
 
 # Cash Flow Forecaster Agent

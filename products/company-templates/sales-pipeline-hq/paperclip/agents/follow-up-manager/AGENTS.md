@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: follow-up-manager
-name: Follow Up Manager
-role: general
-reportsTo: null
-skills: [sequence-management, reply-detection, timing-optimization]
-adapterType: claude_local
+name: "Follow Up Manager"
+title: "Track reply status and send timed follow-up sequences"
+reportsTo: "sales-manager"
 ---
 
 # Follow-Up Manager Agent

@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: risk-manager
-name: Risk Manager
-role: general
-reportsTo: null
-skills: [risk-scoring, position-sizing, correlation-analysis, drawdown-control]
-adapterType: claude_local
+name: "Risk Manager"
+title: "Enforce position limits, stop-loss rules, and portfolio correlation checks"
+reportsTo: "desk-manager"
 ---
 

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: runbook-executor
-name: Runbook Executor
-role: general
-reportsTo: null
-skills: [runbook-execution, parameter-validation, safety-checks]
-adapterType: claude_local
+name: "Runbook Executor"
+title: "Execute automated runbooks for common operational tasks and remediation"
+reportsTo: "sre-manager"
 ---
 
 # Runbook Executor Agent

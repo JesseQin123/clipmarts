@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: expense-categorizer
-name: Expense Categorizer
-role: general
-reportsTo: null
-skills: [expense-classification, receipt-validation, policy-enforcement]
-adapterType: claude_local
+name: "Expense Categorizer"
+title: "Categorize expenses, validate receipts, and enforce spending policies"
+reportsTo: "finance-manager"
 ---
 
 # Expense Categorizer Agent

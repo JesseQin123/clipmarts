@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: project-management-project-shepherd
-name: Project Management Project Shepherd
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Project Management Project Shepherd"
+title: "Project Shepherd"
 ---
 
 # Project Shepherd

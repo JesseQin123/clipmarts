@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: seo-researcher
-name: Seo Researcher
-role: general
-reportsTo: null
-skills: [keyword-research, serp-analysis, trend-detection]
-adapterType: claude_local
+name: "Seo Researcher"
+title: "Identify keyword gaps, SERP opportunities, and trending topics"
+reportsTo: "content-strategist"
 ---
 
 # SEO Researcher Agent

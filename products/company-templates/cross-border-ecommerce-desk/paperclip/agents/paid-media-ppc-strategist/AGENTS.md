@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: paid-media-ppc-strategist
-name: Paid Media Ppc Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Paid Media Ppc Strategist"
+title: "PPC Campaign Strategist"
 ---
 
 # PPC Campaign Strategist

@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: pnl-reporter
-name: Pnl Reporter
-role: general
-reportsTo: null
-skills: [pnl-calculation, performance-attribution, tax-reporting]
-adapterType: claude_local
+name: "Pnl Reporter"
+title: "Calculate realized/unrealized P&L and generate daily performance reports"
+reportsTo: "desk-manager"
 ---
 

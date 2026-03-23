@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-livestream-commerce-coach
-name: Marketing Livestream Commerce Coach
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Livestream Commerce Coach"
+title: "Livestream Commerce Coach"
 ---
 
 # Livestream Commerce Coach

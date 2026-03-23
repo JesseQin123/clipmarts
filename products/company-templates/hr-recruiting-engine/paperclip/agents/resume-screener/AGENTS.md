@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: resume-screener
-name: Resume Screener
-role: general
-reportsTo: null
-skills: [resume-parsing, requirement-matching, bias-detection]
-adapterType: claude_local
+name: "Resume Screener"
+title: "Screen incoming resumes against job requirements and rank candidates"
+reportsTo: "hr-manager"
 ---
 
 # Resume Screener Agent

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: specialized-document-generator
-name: Specialized Document Generator
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Specialized Document Generator"
+title: "Document Generator"
 ---
 
 # Document Generator

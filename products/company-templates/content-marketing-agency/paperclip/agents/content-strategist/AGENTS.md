@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: content-strategist
-name: Content Strategist
-role: general
-reportsTo: null
-skills: [keyword-research, competitor-analysis, editorial-planning]
-adapterType: claude_local
+name: "Content Strategist"
+title: "Plan editorial calendar and assign content briefs"
 ---
 
 # Content Strategist Agent

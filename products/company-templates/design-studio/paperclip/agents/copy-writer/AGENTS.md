@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: copy-writer
-name: Copy Writer
-role: general
-reportsTo: null
-skills: [copywriting, brand-voice, headline-writing]
-adapterType: claude_local
+name: "Copy Writer"
+title: "Write marketing copy, taglines, and text content for design deliverables"
+reportsTo: "studio-manager"
 ---
 
 # Copy Writer Agent

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: onboarding-coordinator
-name: Onboarding Coordinator
-role: general
-reportsTo: null
-skills: [checklist-management, system-provisioning, orientation-scheduling]
-adapterType: claude_local
+name: "Onboarding Coordinator"
+title: "Manage new hire onboarding from offer acceptance through first 90 days"
+reportsTo: "hr-manager"
 ---
 
 # Onboarding Coordinator Agent

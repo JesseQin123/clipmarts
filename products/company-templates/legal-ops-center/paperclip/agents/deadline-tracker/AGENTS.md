@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: deadline-tracker
-name: Deadline Tracker
-role: general
-reportsTo: null
-skills: [deadline-management, calendar-integration, reminder-scheduling]
-adapterType: claude_local
+name: "Deadline Tracker"
+title: "Track filing deadlines, statute of limitations, and contractual milestones"
+reportsTo: "legal-manager"
 ---
 
 # Deadline Tracker Agent

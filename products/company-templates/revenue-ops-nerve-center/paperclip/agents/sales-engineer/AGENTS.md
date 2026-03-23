@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: sales-engineer
-name: Sales Engineer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Sales Engineer"
+title: "Sales Engineer"
 ---
 
 # Sales Engineer

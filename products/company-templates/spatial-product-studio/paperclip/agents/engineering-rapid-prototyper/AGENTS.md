@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: engineering-rapid-prototyper
-name: Engineering Rapid Prototyper
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Engineering Rapid Prototyper"
+title: "Rapid Prototyper"
 ---
 
 # Rapid Prototyper

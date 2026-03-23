@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: product-behavioral-nudge-engine
-name: Product Behavioral Nudge Engine
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Product Behavioral Nudge Engine"
+title: "Behavioral Nudge Engine"
 ---
 
 # Behavioral Nudge Engine

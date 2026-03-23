@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: project-management-experiment-tracker
-name: Project Management Experiment Tracker
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Project Management Experiment Tracker"
+title: "Experiment Tracker"
 ---
 
 # Experiment Tracker

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: game-designer
-name: Game Designer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Game Designer"
+title: "Game Designer"
 ---
 
 # Game Designer

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.829Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Real Estate Lead Engine",
+    "description": "Automated lead generation and nurture system for real estate agents",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "listing-scraper",
+      "name": "Listing Scraper",
+      "path": "agents/listing-scraper/AGENTS.md",
+      "skills": [
+        "data-extraction",
+        "listing-parsing",
+        "criteria-matching"
+      ],
+      "role": "ceo",
+      "title": "Pull new listings from MLS feeds and Zillow, match against buyer criteria",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "lead-qualifier",
+      "name": "Lead Qualifier",
+      "path": "agents/lead-qualifier/AGENTS.md",
+      "skills": [
+        "lead-scoring",
+        "buyer-profiling",
+        "urgency-detection"
+      ],
+      "role": "ceo",
+      "title": "Score leads by budget, location match, timeline, and engagement history",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "outreach-writer",
+      "name": "Outreach Writer",
+      "path": "agents/outreach-writer/AGENTS.md",
+      "skills": [
+        "email-personalization",
+        "listing-highlighting",
+        "call-to-action"
+      ],
+      "role": "ceo",
+      "title": "Write personalized emails matching listings to buyer preferences",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "follow-up-agent",
+      "name": "Follow Up Agent",
+      "path": "agents/follow-up-agent/AGENTS.md",
+      "skills": [
+        "follow-up-sequencing",
+        "re-engagement",
+        "drip-campaigns"
+      ],
+      "role": "ceo",
+      "title": "Follow up on unopened emails, re-engage cold leads with new listings",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "showing-scheduler",
+      "name": "Showing Scheduler",
+      "path": "agents/showing-scheduler/AGENTS.md",
+      "skills": [
+        "calendar-management",
+        "availability-matching",
+        "confirmation-emails"
+      ],
+      "role": "ceo",
+      "title": "Book property showings directly into your Google Calendar",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "crm-syncer",
+      "name": "Crm Syncer",
+      "path": "agents/crm-syncer/AGENTS.md",
+      "skills": [
+        "crm-integration",
+        "data-mapping",
+        "deduplication"
+      ],
+      "role": "ceo",
+      "title": "Sync all lead data, interactions, and statuses to your CRM",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "market-reporter",
+      "name": "Market Reporter",
+      "path": "agents/market-reporter/AGENTS.md",
+      "skills": [
+        "market-analysis",
+        "pricing-trends",
+        "inventory-tracking"
+      ],
+      "role": "ceo",
+      "title": "Generate weekly market reports for your target areas",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: metric-alerter
-name: Metric Alerter
-role: general
-reportsTo: null
-skills: [metric-monitoring, threshold-management, alert-routing]
-adapterType: claude_local
+name: "Metric Alerter"
+title: "Monitor system metrics and fire alerts when thresholds are breached"
+reportsTo: "sre-manager"
 ---
 
 # Metric Alerter Agent

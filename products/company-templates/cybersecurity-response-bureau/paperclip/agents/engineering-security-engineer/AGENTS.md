@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: engineering-security-engineer
-name: Engineering Security Engineer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Engineering Security Engineer"
+title: "Security Engineer"
 ---
 
 # Security Engineer

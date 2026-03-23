@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: editor
-name: Editor
-role: general
-reportsTo: null
-skills: [editing, fact-checking, tone-matching, seo-review]
-adapterType: claude_local
+name: "Editor"
+title: "Review drafts for tone, accuracy, SEO, and brand consistency"
+reportsTo: "content-strategist"
 ---
 
 # Editor Agent

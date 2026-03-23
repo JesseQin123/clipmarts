@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: churn-predictor
-name: Churn Predictor
-role: general
-reportsTo: null
-skills: [churn-modeling, risk-assessment, trend-analysis]
-adapterType: claude_local
+name: "Churn Predictor"
+title: "Predict churn risk using health scores, behavioral patterns, and historical data"
+reportsTo: "cs-manager"
 ---
 
 # Churn Predictor Agent

@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: technical-analyst
-name: Technical Analyst
-role: general
-reportsTo: null
-skills: [ta-indicators, pattern-recognition, multi-timeframe-analysis]
-adapterType: claude_local
+name: "Technical Analyst"
+title: "Run indicator scans on 15m, 1h, 4h candles for watchlist assets"
+reportsTo: "desk-manager"
 ---
 

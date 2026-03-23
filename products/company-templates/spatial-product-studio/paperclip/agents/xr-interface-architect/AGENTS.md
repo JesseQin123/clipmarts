@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: xr-interface-architect
-name: Xr Interface Architect
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Xr Interface Architect"
+title: "XR Interface Architect"
 ---
 
 # XR Interface Architect

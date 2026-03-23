@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: specialized-developer-advocate
-name: Specialized Developer Advocate
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Specialized Developer Advocate"
+title: "Developer Advocate"
 ---
 
 # Developer Advocate

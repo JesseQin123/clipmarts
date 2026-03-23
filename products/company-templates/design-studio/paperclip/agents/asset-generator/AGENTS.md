@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: asset-generator
-name: Asset Generator
-role: general
-reportsTo: null
-skills: [image-prompting, layout-design, format-adaptation]
-adapterType: claude_local
+name: "Asset Generator"
+title: "Generate design assets including graphics, layouts, and visual compositions"
+reportsTo: "studio-manager"
 ---
 
 # Asset Generator Agent

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: studio-manager
-name: Studio Manager
-role: general
-reportsTo: null
-skills: [project-management, creative-direction, quality-assurance]
-adapterType: claude_local
+name: "Studio Manager"
+title: "Oversee creative pipeline, approve deliverables, and manage project timelines"
 ---
 
 # Studio Manager Agent

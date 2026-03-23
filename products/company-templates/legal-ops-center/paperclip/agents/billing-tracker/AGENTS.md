@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: billing-tracker
-name: Billing Tracker
-role: general
-reportsTo: null
-skills: [time-tracking, invoice-generation, budget-monitoring]
-adapterType: claude_local
+name: "Billing Tracker"
+title: "Track billable hours, generate invoices, and monitor matter budgets"
+reportsTo: "legal-manager"
 ---
 
 # Billing Tracker Agent

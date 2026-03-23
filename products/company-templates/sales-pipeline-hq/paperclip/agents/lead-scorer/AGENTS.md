@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: lead-scorer
-name: Lead Scorer
-role: general
-reportsTo: sales-manager
-skills: [lead-scoring, data-enrichment, icp-matching]
-adapterType: claude_local
+name: "Lead Scorer"
+title: "Score and qualify inbound leads based on firmographic and behavioral data"
+reportsTo: "sales-manager"
 ---
 
 # Lead Scorer Agent

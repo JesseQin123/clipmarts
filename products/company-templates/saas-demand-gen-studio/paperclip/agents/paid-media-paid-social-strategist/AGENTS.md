@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: paid-media-paid-social-strategist
-name: Paid Media Paid Social Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Paid Media Paid Social Strategist"
+title: "Paid Social Strategist"
 ---
 
 # Paid Social Strategist

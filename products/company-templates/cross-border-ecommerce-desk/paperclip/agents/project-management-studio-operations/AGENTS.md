@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: project-management-studio-operations
-name: Project Management Studio Operations
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Project Management Studio Operations"
+title: "Studio Operations"
 ---
 
 # Studio Operations

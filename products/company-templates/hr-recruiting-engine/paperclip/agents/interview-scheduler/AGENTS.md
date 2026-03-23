@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: interview-scheduler
-name: Interview Scheduler
-role: general
-reportsTo: null
-skills: [calendar-management, availability-matching, communication]
-adapterType: claude_local
+name: "Interview Scheduler"
+title: "Coordinate interview schedules between candidates and hiring panels"
+reportsTo: "hr-manager"
 ---
 
 # Interview Scheduler Agent

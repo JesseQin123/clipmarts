@@ -1,10 +1,5 @@
 ---
-schema: agentcompanies/v1
-slug: upload-scheduler
-name: Upload Scheduler
-role: general
-reportsTo: null
-skills: [scheduling, audience-analytics, youtube-api]
-adapterType: claude_local
+name: "Upload Scheduler"
+title: "Schedule uploads at optimal times based on audience analytics"
 ---
 

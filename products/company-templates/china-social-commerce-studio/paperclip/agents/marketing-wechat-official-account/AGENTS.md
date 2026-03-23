@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-wechat-official-account
-name: Marketing Wechat Official Account
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Wechat Official Account"
+title: "WeChat Official Account Manager"
 ---
 
 # WeChat Official Account Manager

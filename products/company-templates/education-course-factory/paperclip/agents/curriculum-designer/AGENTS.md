@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: curriculum-designer
-name: Curriculum Designer
-role: general
-reportsTo: course-manager
-skills: [learning-design, objective-writing, prerequisite-mapping]
-adapterType: claude_local
+name: "Curriculum Designer"
+title: "Design course curricula with learning objectives, modules, and prerequisite mappings"
+reportsTo: "course-manager"
 ---
 
 # Curriculum Designer Agent

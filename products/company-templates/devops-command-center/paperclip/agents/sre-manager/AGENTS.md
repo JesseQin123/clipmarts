@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: sre-manager
-name: Sre Manager
-role: general
-reportsTo: null
-skills: [slo-management, change-approval, incident-review]
-adapterType: claude_local
+name: "Sre Manager"
+title: "Oversee SRE operations, approve production changes, manage SLOs, and conduct reviews"
 ---
 
 # SRE Manager Agent

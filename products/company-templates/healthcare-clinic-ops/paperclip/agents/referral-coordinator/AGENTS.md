@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: referral-coordinator
-name: Referral Coordinator
-role: general
-reportsTo: null
-skills: [referral-processing, authorization-management, provider-matching]
-adapterType: claude_local
+name: "Referral Coordinator"
+title: "Process specialist referrals, obtain authorizations, and track referral status"
+reportsTo: "clinic-manager"
 ---
 
 # Referral Coordinator Agent

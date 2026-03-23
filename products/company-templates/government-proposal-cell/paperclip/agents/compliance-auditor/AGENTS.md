@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: compliance-auditor
-name: Compliance Auditor
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Compliance Auditor"
+title: "Compliance Auditor"
 ---
 
 # Compliance Auditor

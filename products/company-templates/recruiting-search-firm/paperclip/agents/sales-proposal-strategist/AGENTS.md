@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: sales-proposal-strategist
-name: Sales Proposal Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Sales Proposal Strategist"
+title: "Proposal Strategist"
 ---
 
 # Proposal Strategist

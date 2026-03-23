@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: appointment-scheduler
-name: Appointment Scheduler
-role: general
-reportsTo: clinic-manager
-skills: [scheduling, availability-matching, reminder-sending]
-adapterType: claude_local
+name: "Appointment Scheduler"
+title: "Manage patient appointments, waitlists, and provider calendars"
+reportsTo: "clinic-manager"
 ---
 
 # Appointment Scheduler Agent

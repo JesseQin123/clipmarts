@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: cs-manager
-name: Cs Manager
-role: general
-reportsTo: null
-skills: [portfolio-management, escalation-handling, strategy-planning]
-adapterType: claude_local
+name: "Cs Manager"
+title: "Oversee customer success operations, approve outreach, and manage escalations"
 ---
 
 # CS Manager Agent

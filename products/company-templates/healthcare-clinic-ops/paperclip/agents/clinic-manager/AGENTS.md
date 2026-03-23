@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: clinic-manager
-name: Clinic Manager
-role: general
-reportsTo: null
-skills: [operations-management, capacity-planning, quality-review]
-adapterType: claude_local
+name: "Clinic Manager"
+title: "Oversee clinic operations, approve clinical workflows, and manage capacity"
 ---
 
 # Clinic Manager Agent

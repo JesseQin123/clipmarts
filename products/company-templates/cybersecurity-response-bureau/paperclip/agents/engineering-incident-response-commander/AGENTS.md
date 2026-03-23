@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: engineering-incident-response-commander
-name: Engineering Incident Response Commander
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Engineering Incident Response Commander"
+title: "Incident Response Commander"
 ---
 
 # Incident Response Commander

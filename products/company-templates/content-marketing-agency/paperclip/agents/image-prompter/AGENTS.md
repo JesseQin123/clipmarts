@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: image-prompter
-name: Image Prompter
-role: general
-reportsTo: null
-skills: [image-prompting, alt-text-writing, brand-guidelines]
-adapterType: claude_local
+name: "Image Prompter"
+title: "Generate image prompts and alt text for all published content"
+reportsTo: "content-strategist"
 ---
 
 # Image Prompter Agent

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: lesson-planner
-name: Lesson Planner
-role: general
-reportsTo: null
-skills: [lesson-planning, activity-design, resource-curation]
-adapterType: claude_local
+name: "Lesson Planner"
+title: "Create detailed lesson plans with activities, resources, and timing for each module"
+reportsTo: "course-manager"
 ---
 
 # Lesson Planner Agent

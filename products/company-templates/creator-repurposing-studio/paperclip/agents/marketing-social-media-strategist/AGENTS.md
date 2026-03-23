@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-social-media-strategist
-name: Marketing Social Media Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Social Media Strategist"
+title: "Social Media Strategist"
 ---
 
 # Social Media Strategist

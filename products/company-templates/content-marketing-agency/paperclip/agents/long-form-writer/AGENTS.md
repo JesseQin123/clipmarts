@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: long-form-writer
-name: Long Form Writer
-role: general
-reportsTo: null
-skills: [long-form-writing, storytelling, seo-optimization]
-adapterType: claude_local
+name: "Long Form Writer"
+title: "Produce blog posts, guides, and pillar content from approved briefs"
+reportsTo: "content-strategist"
 ---
 
 # Long-Form Writer Agent

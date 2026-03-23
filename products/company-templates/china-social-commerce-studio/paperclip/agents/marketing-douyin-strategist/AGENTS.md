@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-douyin-strategist
-name: Marketing Douyin Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Douyin Strategist"
+title: "Douyin Strategist"
 ---
 
 # Douyin Strategist

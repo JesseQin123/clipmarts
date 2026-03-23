@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: project-manager-senior
-name: Project Manager Senior
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Project Manager Senior"
+title: "Senior Project Manager"
 ---
 
 # Senior Project Manager

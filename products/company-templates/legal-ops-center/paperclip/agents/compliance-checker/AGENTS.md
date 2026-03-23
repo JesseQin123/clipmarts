@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: compliance-checker
-name: Compliance Checker
-role: general
-reportsTo: null
-skills: [regulatory-analysis, policy-matching, gap-detection]
-adapterType: claude_local
+name: "Compliance Checker"
+title: "Verify documents and processes against regulatory requirements and internal policies"
+reportsTo: "legal-manager"
 ---
 
 # Compliance Checker Agent

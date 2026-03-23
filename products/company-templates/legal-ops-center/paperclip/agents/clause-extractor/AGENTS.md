@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: clause-extractor
-name: Clause Extractor
-role: general
-reportsTo: null
-skills: [clause-extraction, clause-classification, template-matching]
-adapterType: claude_local
+name: "Clause Extractor"
+title: "Extract and categorize key clauses from contracts and legal documents"
+reportsTo: "legal-manager"
 ---
 
 # Clause Extractor Agent

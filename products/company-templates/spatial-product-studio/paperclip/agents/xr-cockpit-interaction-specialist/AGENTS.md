@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: xr-cockpit-interaction-specialist
-name: Xr Cockpit Interaction Specialist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Xr Cockpit Interaction Specialist"
+title: "XR Cockpit Interaction Specialist"
 ---
 
 # XR Cockpit Interaction Specialist

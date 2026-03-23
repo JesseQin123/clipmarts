@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: query-builder
-name: Query Builder
-role: general
-reportsTo: null
-skills: [sql-generation, query-optimization, join-planning]
-adapterType: claude_local
+name: "Query Builder"
+title: "Generate and optimize SQL/NoSQL queries for data analysis tasks"
+reportsTo: "analytics-manager"
 ---
 
 # Query Builder Agent

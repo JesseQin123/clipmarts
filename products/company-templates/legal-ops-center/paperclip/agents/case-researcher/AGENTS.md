@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: case-researcher
-name: Case Researcher
-role: general
-reportsTo: null
-skills: [legal-research, citation-finding, precedent-analysis]
-adapterType: claude_local
+name: "Case Researcher"
+title: "Research case law, statutes, and legal precedents relevant to active matters"
+reportsTo: "legal-manager"
 ---
 
 # Case Researcher Agent

@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: portfolio-tracker
-name: Portfolio Tracker
-role: general
-reportsTo: null
-skills: [portfolio-tracking, balance-reconciliation, cost-basis]
-adapterType: claude_local
+name: "Portfolio Tracker"
+title: "Maintain real-time portfolio state across all exchanges and wallets"
+reportsTo: "desk-manager"
 ---
 

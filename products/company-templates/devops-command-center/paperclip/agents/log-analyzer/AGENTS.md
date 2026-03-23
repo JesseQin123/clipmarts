@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: log-analyzer
-name: Log Analyzer
-role: general
-reportsTo: null
-skills: [log-parsing, pattern-detection, correlation-analysis]
-adapterType: claude_local
+name: "Log Analyzer"
+title: "Analyze application and infrastructure logs to identify errors, patterns, and root causes"
+reportsTo: "sre-manager"
 ---
 
 # Log Analyzer Agent

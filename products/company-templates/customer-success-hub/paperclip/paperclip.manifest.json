@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.768Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Customer Success Hub",
+    "description": "Proactive customer success with health scoring, churn prediction, outreach, ticket analysis, renewals, and feedback collection",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "health-scorer",
+      "name": "Health Scorer",
+      "path": "agents/health-scorer/AGENTS.md",
+      "skills": [
+        "health-scoring",
+        "usage-analysis",
+        "engagement-tracking"
+      ],
+      "role": "general",
+      "title": "Calculate customer health scores from product usage, support, and engagement data",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "cs-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "churn-predictor",
+      "name": "Churn Predictor",
+      "path": "agents/churn-predictor/AGENTS.md",
+      "skills": [
+        "churn-modeling",
+        "risk-assessment",
+        "trend-analysis"
+      ],
+      "role": "general",
+      "title": "Predict churn risk using health scores, behavioral patterns, and historical data",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "cs-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "outreach-planner",
+      "name": "Outreach Planner",
+      "path": "agents/outreach-planner/AGENTS.md",
+      "skills": [
+        "campaign-design",
+        "segmentation",
+        "message-personalization"
+      ],
+      "role": "general",
+      "title": "Design and schedule proactive outreach campaigns based on customer segments",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "cs-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "ticket-analyzer",
+      "name": "Ticket Analyzer",
+      "path": "agents/ticket-analyzer/AGENTS.md",
+      "skills": [
+        "ticket-analysis",
+        "sentiment-scoring",
+        "trend-detection"
+      ],
+      "role": "general",
+      "title": "Analyze support ticket trends, sentiment, and resolution quality",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "cs-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "renewal-tracker",
+      "name": "Renewal Tracker",
+      "path": "agents/renewal-tracker/AGENTS.md",
+      "skills": [
+        "renewal-management",
+        "contract-tracking",
+        "forecast-generation"
+      ],
+      "role": "general",
+      "title": "Track contract renewal dates and manage the renewal pipeline",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "cs-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "feedback-collector",
+      "name": "Feedback Collector",
+      "path": "agents/feedback-collector/AGENTS.md",
+      "skills": [
+        "survey-management",
+        "feedback-categorization",
+        "insight-extraction"
+      ],
+      "role": "general",
+      "title": "Collect, categorize, and analyze customer feedback from multiple channels",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "cs-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "cs-manager",
+      "name": "Cs Manager",
+      "path": "agents/cs-manager/AGENTS.md",
+      "skills": [
+        "portfolio-management",
+        "escalation-handling",
+        "strategy-planning"
+      ],
+      "role": "ceo",
+      "title": "Oversee customer success operations, approve outreach, and manage escalations",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

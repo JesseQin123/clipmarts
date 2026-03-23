@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: support-legal-compliance-checker
-name: Support Legal Compliance Checker
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Support Legal Compliance Checker"
+title: "Legal Compliance Checker"
 ---
 
 # Legal Compliance Checker

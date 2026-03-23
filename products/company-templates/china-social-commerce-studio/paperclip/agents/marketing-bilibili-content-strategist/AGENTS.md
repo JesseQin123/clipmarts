@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-bilibili-content-strategist
-name: Marketing Bilibili Content Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Bilibili Content Strategist"
+title: "Bilibili Content Strategist"
 ---
 
 # Bilibili Content Strategist

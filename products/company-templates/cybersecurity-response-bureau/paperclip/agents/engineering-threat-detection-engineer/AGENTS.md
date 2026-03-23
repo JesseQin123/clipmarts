@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: engineering-threat-detection-engineer
-name: Engineering Threat Detection Engineer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Engineering Threat Detection Engineer"
+title: "Threat Detection Engineer"
 ---
 
 # Threat Detection Engineer

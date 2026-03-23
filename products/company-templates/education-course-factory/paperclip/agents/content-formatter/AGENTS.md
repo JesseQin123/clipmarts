@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: content-formatter
-name: Content Formatter
-role: general
-reportsTo: null
-skills: [lms-formatting, media-embedding, accessibility-compliance]
-adapterType: claude_local
+name: "Content Formatter"
+title: "Format course content for LMS platforms with proper structure and media embeds"
+reportsTo: "course-manager"
 ---
 
 # Content Formatter Agent

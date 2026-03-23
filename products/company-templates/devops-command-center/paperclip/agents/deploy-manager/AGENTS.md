@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: deploy-manager
-name: Deploy Manager
-role: general
-reportsTo: sre-manager
-skills: [deployment-orchestration, rollback-management, canary-analysis]
-adapterType: claude_local
+name: "Deploy Manager"
+title: "Orchestrate deployments across environments with rollback capability"
+reportsTo: "sre-manager"
 ---
 
 # Deploy Manager Agent

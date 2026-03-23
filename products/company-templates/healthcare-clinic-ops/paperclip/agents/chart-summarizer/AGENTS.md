@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: chart-summarizer
-name: Chart Summarizer
-role: general
-reportsTo: null
-skills: [chart-review, clinical-summarization, history-compilation]
-adapterType: claude_local
+name: "Chart Summarizer"
+title: "Summarize patient charts, visit notes, and medical history for provider review"
+reportsTo: "clinic-manager"
 ---
 
 # Chart Summarizer Agent

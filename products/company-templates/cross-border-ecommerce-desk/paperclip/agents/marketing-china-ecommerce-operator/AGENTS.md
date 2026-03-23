@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-china-ecommerce-operator
-name: Marketing China Ecommerce Operator
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing China Ecommerce Operator"
+title: "China E-Commerce Operator"
 ---
 
 # China E-Commerce Operator

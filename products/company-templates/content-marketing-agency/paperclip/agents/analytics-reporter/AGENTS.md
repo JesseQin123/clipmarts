@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: analytics-reporter
-name: Analytics Reporter
-role: general
-reportsTo: null
-skills: [analytics, reporting, attribution]
-adapterType: claude_local
+name: "Analytics Reporter"
+title: "Track content performance and report weekly metrics"
+reportsTo: "content-strategist"
 ---
 
 # Analytics Reporter Agent

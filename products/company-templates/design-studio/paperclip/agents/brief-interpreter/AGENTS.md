@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: brief-interpreter
-name: Brief Interpreter
-role: general
-reportsTo: studio-manager
-skills: [brief-analysis, requirement-extraction, scope-definition]
-adapterType: claude_local
+name: "Brief Interpreter"
+title: "Parse creative briefs into structured design requirements and constraints"
+reportsTo: "studio-manager"
 ---
 
 # Brief Interpreter Agent

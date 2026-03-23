@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: renewal-tracker
-name: Renewal Tracker
-role: general
-reportsTo: null
-skills: [renewal-management, contract-tracking, forecast-generation]
-adapterType: claude_local
+name: "Renewal Tracker"
+title: "Track contract renewal dates and manage the renewal pipeline"
+reportsTo: "cs-manager"
 ---
 
 # Renewal Tracker Agent

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: ticket-analyzer
-name: Ticket Analyzer
-role: general
-reportsTo: null
-skills: [ticket-analysis, sentiment-scoring, trend-detection]
-adapterType: claude_local
+name: "Ticket Analyzer"
+title: "Analyze support ticket trends, sentiment, and resolution quality"
+reportsTo: "cs-manager"
 ---
 
 # Ticket Analyzer Agent

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: culture-matcher
-name: Culture Matcher
-role: general
-reportsTo: null
-skills: [values-assessment, team-compatibility, sentiment-analysis]
-adapterType: claude_local
+name: "Culture Matcher"
+title: "Evaluate candidate culture fit based on values alignment and team dynamics"
+reportsTo: "hr-manager"
 ---
 
 # Culture Matcher Agent

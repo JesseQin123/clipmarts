@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: qa-tester
-name: Qa Tester
-role: general
-reportsTo: null
-skills: [test-design, playwright, api-testing, regression-testing]
-adapterType: claude_local
+name: "Qa Tester"
+title: "Write and run integration tests, perform regression testing"
+reportsTo: "project-manager"
 ---
 

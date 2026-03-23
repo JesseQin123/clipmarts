@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: outreach-planner
-name: Outreach Planner
-role: general
-reportsTo: null
-skills: [campaign-design, segmentation, message-personalization]
-adapterType: claude_local
+name: "Outreach Planner"
+title: "Design and schedule proactive outreach campaigns based on customer segments"
+reportsTo: "cs-manager"
 ---
 
 # Outreach Planner Agent

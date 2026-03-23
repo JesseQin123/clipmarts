@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: patient-intake
-name: Patient Intake
-role: general
-reportsTo: null
-skills: [form-processing, insurance-verification, consent-management]
-adapterType: claude_local
+name: "Patient Intake"
+title: "Collect and process patient intake forms, insurance, and consent documents"
+reportsTo: "clinic-manager"
 ---
 
 # Patient Intake Agent

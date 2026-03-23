@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: meeting-booker
-name: Meeting Booker
-role: general
-reportsTo: null
-skills: [calendar-management, availability-matching, meeting-prep]
-adapterType: claude_local
+name: "Meeting Booker"
+title: "Schedule discovery and demo calls when prospects engage"
+reportsTo: "sales-manager"
 ---
 
 # Meeting Booker Agent

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-seo-specialist
-name: Marketing Seo Specialist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Seo Specialist"
+title: "SEO Specialist"
 ---
 
 # SEO Specialist

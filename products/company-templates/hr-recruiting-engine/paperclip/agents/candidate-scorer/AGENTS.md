@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: candidate-scorer
-name: Candidate Scorer
-role: general
-reportsTo: null
-skills: [feedback-aggregation, rubric-scoring, comparative-analysis]
-adapterType: claude_local
+name: "Candidate Scorer"
+title: "Aggregate interview feedback and produce composite candidate scores"
+reportsTo: "hr-manager"
 ---
 
 # Candidate Scorer Agent

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: sales-account-strategist
-name: Sales Account Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Sales Account Strategist"
+title: "Account Strategist"
 ---
 
 # Account Strategist

@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: customer-support
-name: Customer Support
-role: general
-reportsTo: null
-skills: [ticket-triage, product-knowledge, customer-communication]
-adapterType: claude_local
+name: "Customer Support"
+title: "Respond to customer tickets, answer product questions, process simple requests"
+reportsTo: "ops-manager"
 ---
 

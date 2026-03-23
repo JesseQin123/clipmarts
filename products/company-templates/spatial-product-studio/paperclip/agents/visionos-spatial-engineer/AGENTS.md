@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: visionos-spatial-engineer
-name: Visionos Spatial Engineer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Visionos Spatial Engineer"
+title: "visionOS Spatial Engineer"
 ---
 
 # visionOS Spatial Engineer

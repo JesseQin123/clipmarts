@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.805Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Legal Ops Center",
+    "description": "AI legal ops with contract review, clause extraction, compliance checking, case research, deadline and billing management",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "contract-reviewer",
+      "name": "Contract Reviewer",
+      "path": "agents/contract-reviewer/AGENTS.md",
+      "skills": [
+        "contract-analysis",
+        "risk-assessment",
+        "redline-generation"
+      ],
+      "role": "general",
+      "title": "Review contracts for risks, missing clauses, and non-standard terms",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "legal-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "clause-extractor",
+      "name": "Clause Extractor",
+      "path": "agents/clause-extractor/AGENTS.md",
+      "skills": [
+        "clause-extraction",
+        "clause-classification",
+        "template-matching"
+      ],
+      "role": "general",
+      "title": "Extract and categorize key clauses from contracts and legal documents",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "legal-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "compliance-checker",
+      "name": "Compliance Checker",
+      "path": "agents/compliance-checker/AGENTS.md",
+      "skills": [
+        "regulatory-analysis",
+        "policy-matching",
+        "gap-detection"
+      ],
+      "role": "general",
+      "title": "Verify documents and processes against regulatory requirements and internal policies",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "legal-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "case-researcher",
+      "name": "Case Researcher",
+      "path": "agents/case-researcher/AGENTS.md",
+      "skills": [
+        "legal-research",
+        "citation-finding",
+        "precedent-analysis"
+      ],
+      "role": "general",
+      "title": "Research case law, statutes, and legal precedents relevant to active matters",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "legal-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "deadline-tracker",
+      "name": "Deadline Tracker",
+      "path": "agents/deadline-tracker/AGENTS.md",
+      "skills": [
+        "deadline-management",
+        "calendar-integration",
+        "reminder-scheduling"
+      ],
+      "role": "general",
+      "title": "Track filing deadlines, statute of limitations, and contractual milestones",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "legal-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "billing-tracker",
+      "name": "Billing Tracker",
+      "path": "agents/billing-tracker/AGENTS.md",
+      "skills": [
+        "time-tracking",
+        "invoice-generation",
+        "budget-monitoring"
+      ],
+      "role": "general",
+      "title": "Track billable hours, generate invoices, and monitor matter budgets",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "legal-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "legal-manager",
+      "name": "Legal Manager",
+      "path": "agents/legal-manager/AGENTS.md",
+      "skills": [
+        "matter-management",
+        "quality-review",
+        "workload-balancing"
+      ],
+      "role": "ceo",
+      "title": "Oversee all legal operations, approve deliverables, and manage matter assignments",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

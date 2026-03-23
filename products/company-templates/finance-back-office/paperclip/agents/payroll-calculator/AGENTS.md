@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: payroll-calculator
-name: Payroll Calculator
-role: general
-reportsTo: null
-skills: [payroll-calculation, tax-withholding, benefit-deduction]
-adapterType: claude_local
+name: "Payroll Calculator"
+title: "Calculate payroll including taxes, deductions, and benefits"
+reportsTo: "finance-manager"
 ---
 
 # Payroll Calculator Agent

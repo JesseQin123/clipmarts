@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: price-monitor-cex
-name: Price Monitor Cex
-role: general
-reportsTo: null
-skills: [price-monitoring, data-normalization, anomaly-detection]
-adapterType: claude_local
+name: "Price Monitor Cex"
+title: "Stream price feeds from centralized exchanges for watchlist assets"
+reportsTo: "desk-manager"
 ---
 

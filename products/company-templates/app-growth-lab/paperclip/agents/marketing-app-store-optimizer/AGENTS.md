@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-app-store-optimizer
-name: Marketing App Store Optimizer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing App Store Optimizer"
+title: "App Store Optimizer"
 ---
 
 # App Store Optimizer

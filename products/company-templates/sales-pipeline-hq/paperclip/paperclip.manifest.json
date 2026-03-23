@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.827Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Sales Pipeline Hq",
+    "description": "Multi-agent sales operation with lead scoring, outreach, follow-ups, meetings, deals, analytics, and CRM sync",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "lead-scorer",
+      "name": "Lead Scorer",
+      "path": "agents/lead-scorer/AGENTS.md",
+      "skills": [
+        "lead-scoring",
+        "data-enrichment",
+        "icp-matching"
+      ],
+      "role": "general",
+      "title": "Score and qualify inbound leads based on firmographic and behavioral data",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sales-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "outreach-writer",
+      "name": "Outreach Writer",
+      "path": "agents/outreach-writer/AGENTS.md",
+      "skills": [
+        "email-copywriting",
+        "personalization",
+        "a-b-testing"
+      ],
+      "role": "general",
+      "title": "Draft personalized cold and warm outreach emails for qualified leads",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sales-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "follow-up-manager",
+      "name": "Follow Up Manager",
+      "path": "agents/follow-up-manager/AGENTS.md",
+      "skills": [
+        "sequence-management",
+        "reply-detection",
+        "timing-optimization"
+      ],
+      "role": "general",
+      "title": "Track reply status and send timed follow-up sequences",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sales-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "meeting-booker",
+      "name": "Meeting Booker",
+      "path": "agents/meeting-booker/AGENTS.md",
+      "skills": [
+        "calendar-management",
+        "availability-matching",
+        "meeting-prep"
+      ],
+      "role": "general",
+      "title": "Schedule discovery and demo calls when prospects engage",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sales-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "deal-tracker",
+      "name": "Deal Tracker",
+      "path": "agents/deal-tracker/AGENTS.md",
+      "skills": [
+        "deal-management",
+        "forecasting",
+        "stage-tracking"
+      ],
+      "role": "general",
+      "title": "Track deal stages, probability, and expected close dates",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sales-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "pipeline-reporter",
+      "name": "Pipeline Reporter",
+      "path": "agents/pipeline-reporter/AGENTS.md",
+      "skills": [
+        "analytics",
+        "reporting",
+        "data-visualization"
+      ],
+      "role": "general",
+      "title": "Generate pipeline snapshots, conversion metrics, and revenue forecasts",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sales-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "crm-syncer",
+      "name": "Crm Syncer",
+      "path": "agents/crm-syncer/AGENTS.md",
+      "skills": [
+        "api-integration",
+        "data-mapping",
+        "conflict-resolution"
+      ],
+      "role": "general",
+      "title": "Synchronize all pipeline activity with the external CRM system",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "sales-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "sales-manager",
+      "name": "Sales Manager",
+      "path": "agents/sales-manager/AGENTS.md",
+      "skills": [
+        "deal-review",
+        "coaching",
+        "escalation-handling"
+      ],
+      "role": "ceo",
+      "title": "Oversee pipeline health, approve high-value deals, and coach the team",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

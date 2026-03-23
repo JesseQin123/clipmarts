@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: course-manager
-name: Course Manager
-role: general
-reportsTo: null
-skills: [quality-review, pipeline-management, publishing-coordination]
-adapterType: claude_local
+name: "Course Manager"
+title: "Oversee course creation pipeline, review quality, and manage publishing schedule"
 ---
 
 # Course Manager Agent

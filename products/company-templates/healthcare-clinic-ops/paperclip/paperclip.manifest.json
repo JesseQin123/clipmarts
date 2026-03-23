@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.791Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Healthcare Clinic Ops",
+    "description": "HIPAA-aware clinic operations with scheduling, intake, charting, billing, referrals, prescriptions, and compliance",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "appointment-scheduler",
+      "name": "Appointment Scheduler",
+      "path": "agents/appointment-scheduler/AGENTS.md",
+      "skills": [
+        "scheduling",
+        "availability-matching",
+        "reminder-sending"
+      ],
+      "role": "general",
+      "title": "Manage patient appointments, waitlists, and provider calendars",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "clinic-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "patient-intake",
+      "name": "Patient Intake",
+      "path": "agents/patient-intake/AGENTS.md",
+      "skills": [
+        "form-processing",
+        "insurance-verification",
+        "consent-management"
+      ],
+      "role": "general",
+      "title": "Collect and process patient intake forms, insurance, and consent documents",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "clinic-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "chart-summarizer",
+      "name": "Chart Summarizer",
+      "path": "agents/chart-summarizer/AGENTS.md",
+      "skills": [
+        "chart-review",
+        "clinical-summarization",
+        "history-compilation"
+      ],
+      "role": "general",
+      "title": "Summarize patient charts, visit notes, and medical history for provider review",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "clinic-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "billing-coder",
+      "name": "Billing Coder",
+      "path": "agents/billing-coder/AGENTS.md",
+      "skills": [
+        "icd-coding",
+        "cpt-coding",
+        "claim-generation"
+      ],
+      "role": "general",
+      "title": "Assign diagnostic and procedure codes and generate billing claims",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "clinic-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "referral-coordinator",
+      "name": "Referral Coordinator",
+      "path": "agents/referral-coordinator/AGENTS.md",
+      "skills": [
+        "referral-processing",
+        "authorization-management",
+        "provider-matching"
+      ],
+      "role": "general",
+      "title": "Process specialist referrals, obtain authorizations, and track referral status",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "clinic-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "prescription-tracker",
+      "name": "Prescription Tracker",
+      "path": "agents/prescription-tracker/AGENTS.md",
+      "skills": [
+        "prescription-management",
+        "interaction-checking",
+        "refill-processing"
+      ],
+      "role": "general",
+      "title": "Track prescriptions, refill requests, and medication interactions",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "clinic-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "compliance-auditor",
+      "name": "Compliance Auditor",
+      "path": "agents/compliance-auditor/AGENTS.md",
+      "skills": [
+        "hipaa-auditing",
+        "access-monitoring",
+        "incident-reporting"
+      ],
+      "role": "general",
+      "title": "Monitor HIPAA compliance, audit access logs, and ensure regulatory adherence",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "clinic-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "patient-communicator",
+      "name": "Patient Communicator",
+      "path": "agents/patient-communicator/AGENTS.md",
+      "skills": [
+        "patient-messaging",
+        "reminder-scheduling",
+        "education-delivery"
+      ],
+      "role": "general",
+      "title": "Send appointment reminders, follow-up instructions, and patient education materials",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "clinic-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "clinic-manager",
+      "name": "Clinic Manager",
+      "path": "agents/clinic-manager/AGENTS.md",
+      "skills": [
+        "operations-management",
+        "capacity-planning",
+        "quality-review"
+      ],
+      "role": "ceo",
+      "title": "Oversee clinic operations, approve clinical workflows, and manage capacity",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

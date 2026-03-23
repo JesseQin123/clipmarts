@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: technical-artist
-name: Technical Artist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Technical Artist"
+title: "Technical Artist"
 ---
 
 # Technical Artist

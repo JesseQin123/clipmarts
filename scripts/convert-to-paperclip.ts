@@ -88,6 +88,21 @@ async function convertCompanyTemplate(dir: string): Promise<number> {
 
 	writeFileSync(join(paperclipDir, "COMPANY.md"), companyMd);
 
+	// Find the manager (reports_to: null) so we can fill in missing relationships
+	const managerSlug =
+		company.agents.find((a) => a.reports_to === null)?.id ?? null;
+
+	// Resolve each agent's reportsTo: explicit value > infer to manager > null
+	function resolveReportsTo(agent: CompanyAgent): string | null {
+		// Explicitly set to null → this is the manager
+		if (agent.reports_to === null) return null;
+		// Explicitly set to a slug → use it
+		if (agent.reports_to) return agent.reports_to;
+		// Not set → default to reporting to the manager (if one exists and it's not self)
+		if (managerSlug && agent.id !== managerSlug) return managerSlug;
+		return null;
+	}
+
 	// Generate AGENTS.md per agent
 	let generated = 1; // count COMPANY.md
 	const agentsDir = join(paperclipDir, "agents");
@@ -96,30 +111,75 @@ async function convertCompanyTemplate(dir: string): Promise<number> {
 		const agentOutDir = join(agentsDir, agent.id);
 		mkdirSync(agentOutDir, { recursive: true });
 
-		// Read source agent markdown if it exists
 		const agentContent =
 			(await readTextFile(join(dir, "agents", `${agent.id}.md`))) ?? "";
 
-		const reportsTo = agent.reports_to ?? "null";
-		const skills = agent.skills ? `[${agent.skills.join(", ")}]` : "[]";
+		const reportsTo = resolveReportsTo(agent);
+		const frontmatterLines = [
+			"---",
+			`name: "${slugToTitle(agent.id)}"`,
+			`title: "${agent.role}"`,
+		];
+		if (reportsTo) {
+			frontmatterLines.push(`reportsTo: "${reportsTo}"`);
+		}
+		frontmatterLines.push("---");
 
-		const agentMd = [
-			"---",
-			"schema: agentcompanies/v1",
-			`slug: ${agent.id}`,
-			`name: ${slugToTitle(agent.id)}`,
-			"role: general",
-			`reportsTo: ${reportsTo}`,
-			`skills: ${skills}`,
-			"adapterType: claude_local",
-			"---",
-			"",
-			agentContent,
-		].join("\n");
+		const agentMd = [...frontmatterLines, "", agentContent].join("\n");
 
 		writeFileSync(join(agentOutDir, "AGENTS.md"), agentMd);
 		generated++;
 	}
+
+	// Generate paperclip.manifest.json (required by published npx paperclipai CLI)
+	const manifestAgentEntries = company.agents.map((agent) => {
+		const reportsTo = resolveReportsTo(agent);
+		return {
+			slug: agent.id,
+			name: slugToTitle(agent.id),
+			path: `agents/${agent.id}/AGENTS.md`,
+			skills: agent.skills ?? [],
+			role: reportsTo === null ? "ceo" : "general",
+			title: agent.role,
+			icon: null,
+			capabilities: null,
+			reportsToSlug: reportsTo,
+			adapterType: "claude_local",
+			adapterConfig: {},
+			runtimeConfig: {},
+			permissions: {},
+			budgetMonthlyCents: 0,
+			metadata: null,
+		};
+	});
+
+	const manifest = {
+		schemaVersion: 3,
+		generatedAt: new Date().toISOString(),
+		source: null,
+		includes: {
+			company: true,
+			agents: true,
+			projects: false,
+			issues: false,
+			skills: false,
+		},
+		company: {
+			path: "COMPANY.md",
+			name: slugToTitle(slug),
+			description: company.description,
+			brandColor: null,
+			logoPath: null,
+			requireBoardApprovalForNewAgents: true,
+		},
+		agents: manifestAgentEntries,
+		requiredSecrets: [],
+	};
+	writeFileSync(
+		join(paperclipDir, "paperclip.manifest.json"),
+		JSON.stringify(manifest, null, 2),
+	);
+	generated++;
 
 	return generated;
 }

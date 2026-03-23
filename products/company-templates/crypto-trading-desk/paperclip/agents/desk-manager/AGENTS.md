@@ -1,10 +1,5 @@
 ---
-schema: agentcompanies/v1
-slug: desk-manager
-name: Desk Manager
-role: general
-reportsTo: null
-skills: [operations-management, risk-oversight, strategy-adjustment]
-adapterType: claude_local
+name: "Desk Manager"
+title: "Oversee all trading operations, set daily risk parameters, handle escalations"
 ---
 

@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: data-collector
-name: Data Collector
-role: general
-reportsTo: analytics-manager
-skills: [api-ingestion, file-parsing, stream-processing]
-adapterType: claude_local
+name: "Data Collector"
+title: "Ingest data from APIs, databases, files, and streaming sources"
+reportsTo: "analytics-manager"
 ---
 
 # Data Collector Agent

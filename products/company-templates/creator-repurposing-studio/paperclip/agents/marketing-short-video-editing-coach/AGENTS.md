@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-short-video-editing-coach
-name: Marketing Short Video Editing Coach
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Short Video Editing Coach"
+title: "Short-Video Editing Coach"
 ---
 
 # Short-Video Editing Coach

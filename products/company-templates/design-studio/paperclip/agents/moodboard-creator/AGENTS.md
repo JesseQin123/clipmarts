@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: moodboard-creator
-name: Moodboard Creator
-role: general
-reportsTo: null
-skills: [visual-research, palette-generation, style-curation]
-adapterType: claude_local
+name: "Moodboard Creator"
+title: "Curate visual moodboards with color palettes, typography, and style references"
+reportsTo: "studio-manager"
 ---
 
 # Moodboard Creator Agent

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: support-finance-tracker
-name: Support Finance Tracker
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Support Finance Tracker"
+title: "Finance Tracker"
 ---
 
 # Finance Tracker

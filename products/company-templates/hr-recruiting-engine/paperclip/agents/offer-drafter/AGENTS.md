@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: offer-drafter
-name: Offer Drafter
-role: general
-reportsTo: null
-skills: [offer-composition, compensation-benchmarking, template-management]
-adapterType: claude_local
+name: "Offer Drafter"
+title: "Draft offer letters with compensation details and terms"
+reportsTo: "hr-manager"
 ---
 
 # Offer Drafter Agent

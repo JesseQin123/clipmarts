@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: sales-pipeline-analyst
-name: Sales Pipeline Analyst
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Sales Pipeline Analyst"
+title: "Pipeline Analyst"
 ---
 
 # Pipeline Analyst

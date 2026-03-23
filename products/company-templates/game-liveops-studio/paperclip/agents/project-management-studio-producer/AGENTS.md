@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: project-management-studio-producer
-name: Project Management Studio Producer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Project Management Studio Producer"
+title: "Studio Producer"
 ---
 
 # Studio Producer

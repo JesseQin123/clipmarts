@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: engineering-technical-writer
-name: Engineering Technical Writer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Engineering Technical Writer"
+title: "Technical Writer"
 ---
 
 # Technical Writer

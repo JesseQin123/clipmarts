@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: feedback-collector
-name: Feedback Collector
-role: general
-reportsTo: null
-skills: [feedback-management, revision-tracking, stakeholder-communication]
-adapterType: claude_local
+name: "Feedback Collector"
+title: "Collect stakeholder feedback, organize revision requests, and track approval status"
+reportsTo: "studio-manager"
 ---
 
 # Feedback Collector Agent

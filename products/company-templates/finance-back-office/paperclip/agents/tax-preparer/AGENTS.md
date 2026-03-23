@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: tax-preparer
-name: Tax Preparer
-role: general
-reportsTo: null
-skills: [tax-calculation, deduction-tracking, filing-preparation]
-adapterType: claude_local
+name: "Tax Preparer"
+title: "Compile tax-related data, calculate obligations, and prepare filing documents"
+reportsTo: "finance-manager"
 ---
 
 # Tax Preparer Agent

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: project-management-jira-workflow-steward
-name: Project Management Jira Workflow Steward
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Project Management Jira Workflow Steward"
+title: "Jira Workflow Steward"
 ---
 
 # Jira Workflow Steward

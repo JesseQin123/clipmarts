@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: hr-manager
-name: Hr Manager
-role: general
-reportsTo: null
-skills: [pipeline-oversight, offer-approval, compliance-monitoring]
-adapterType: claude_local
+name: "Hr Manager"
+title: "Oversee the recruiting pipeline, approve offers, and ensure compliance"
 ---
 
 # HR Manager Agent

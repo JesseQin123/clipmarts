@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: healthcare-marketing-compliance
-name: Healthcare Marketing Compliance
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Healthcare Marketing Compliance"
+title: "Healthcare Marketing Compliance Specialist"
 ---
 
 # Healthcare Marketing Compliance Specialist

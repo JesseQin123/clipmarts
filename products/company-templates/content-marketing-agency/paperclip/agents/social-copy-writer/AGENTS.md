@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: social-copy-writer
-name: Social Copy Writer
-role: general
-reportsTo: null
-skills: [social-copy, hashtag-strategy, hook-writing]
-adapterType: claude_local
+name: "Social Copy Writer"
+title: "Write platform-specific social posts from published content"
+reportsTo: "content-strategist"
 ---
 
 # Social Copy Writer Agent

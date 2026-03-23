@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: sales-manager
-name: Sales Manager
-role: general
-reportsTo: null
-skills: [deal-review, coaching, escalation-handling]
-adapterType: claude_local
+name: "Sales Manager"
+title: "Oversee pipeline health, approve high-value deals, and coach the team"
 ---
 
 # Sales Manager Agent

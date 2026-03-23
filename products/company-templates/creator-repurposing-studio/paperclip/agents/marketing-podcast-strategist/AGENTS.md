@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: marketing-podcast-strategist
-name: Marketing Podcast Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Marketing Podcast Strategist"
+title: "Podcast Strategist"
 ---
 
 # Podcast Strategist

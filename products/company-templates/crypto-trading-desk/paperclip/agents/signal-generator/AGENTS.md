@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: signal-generator
-name: Signal Generator
-role: general
-reportsTo: null
-skills: [signal-scoring, multi-factor-analysis, confidence-calibration]
-adapterType: claude_local
+name: "Signal Generator"
+title: "Combine technical and sentiment data into actionable trade signals"
+reportsTo: "desk-manager"
 ---
 

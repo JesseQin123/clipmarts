@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: outreach-writer
-name: Outreach Writer
-role: general
-reportsTo: null
-skills: [email-copywriting, personalization, a-b-testing]
-adapterType: claude_local
+name: "Outreach Writer"
+title: "Draft personalized cold and warm outreach emails for qualified leads"
+reportsTo: "sales-manager"
 ---
 
 # Outreach Writer Agent

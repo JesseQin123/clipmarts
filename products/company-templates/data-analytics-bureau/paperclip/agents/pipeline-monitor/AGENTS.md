@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: pipeline-monitor
-name: Pipeline Monitor
-role: general
-reportsTo: null
-skills: [pipeline-monitoring, job-tracking, alerting]
-adapterType: claude_local
+name: "Pipeline Monitor"
+title: "Monitor data pipeline health, track job success rates, and alert on failures"
+reportsTo: "analytics-manager"
 ---
 
 # Pipeline Monitor Agent

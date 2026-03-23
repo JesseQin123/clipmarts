@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: job-poster
-name: Job Poster
-role: general
-reportsTo: hr-manager
-skills: [job-description-writing, platform-distribution, seo-optimization]
-adapterType: claude_local
+name: "Job Poster"
+title: "Create and distribute job postings across multiple platforms"
+reportsTo: "hr-manager"
 ---
 
 # Job Poster Agent

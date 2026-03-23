@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: analytics-manager
-name: Analytics Manager
-role: general
-reportsTo: null
-skills: [data-strategy, report-review, stakeholder-management]
-adapterType: claude_local
+name: "Analytics Manager"
+title: "Oversee analytics operations, approve reports, and manage data strategy"
 ---
 
 # Analytics Manager Agent

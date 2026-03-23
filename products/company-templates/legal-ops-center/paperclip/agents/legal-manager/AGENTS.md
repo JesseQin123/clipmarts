@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: legal-manager
-name: Legal Manager
-role: general
-reportsTo: null
-skills: [matter-management, quality-review, workload-balancing]
-adapterType: claude_local
+name: "Legal Manager"
+title: "Oversee all legal operations, approve deliverables, and manage matter assignments"
 ---
 
 # Legal Manager Agent

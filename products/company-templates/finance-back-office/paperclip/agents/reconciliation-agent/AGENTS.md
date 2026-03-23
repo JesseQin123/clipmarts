@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: reconciliation-agent
-name: Reconciliation Agent
-role: general
-reportsTo: null
-skills: [bank-reconciliation, transaction-matching, discrepancy-detection]
-adapterType: claude_local
+name: "Reconciliation Agent"
+title: "Reconcile bank statements against internal records and flag discrepancies"
+reportsTo: "finance-manager"
 ---
 
 # Reconciliation Agent

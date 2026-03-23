@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: invoice-processor
-name: Invoice Processor
-role: general
-reportsTo: finance-manager
-skills: [invoice-parsing, validation, approval-routing]
-adapterType: claude_local
+name: "Invoice Processor"
+title: "Process incoming and outgoing invoices with validation and approval routing"
+reportsTo: "finance-manager"
 ---
 
 # Invoice Processor Agent

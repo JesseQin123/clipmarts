@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: supply-chain-strategist
-name: Supply Chain Strategist
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Supply Chain Strategist"
+title: "Supply Chain Strategist"
 ---
 
 # Supply Chain Strategist

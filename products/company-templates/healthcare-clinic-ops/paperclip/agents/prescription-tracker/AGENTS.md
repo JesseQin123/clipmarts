@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: prescription-tracker
-name: Prescription Tracker
-role: general
-reportsTo: null
-skills: [prescription-management, interaction-checking, refill-processing]
-adapterType: claude_local
+name: "Prescription Tracker"
+title: "Track prescriptions, refill requests, and medication interactions"
+reportsTo: "clinic-manager"
 ---
 
 # Prescription Tracker Agent

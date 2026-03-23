@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: support-support-responder
-name: Support Support Responder
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Support Support Responder"
+title: "Support Responder"
 ---
 
 # Support Responder

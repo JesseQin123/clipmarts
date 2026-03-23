@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: contract-reviewer
-name: Contract Reviewer
-role: general
-reportsTo: legal-manager
-skills: [contract-analysis, risk-assessment, redline-generation]
-adapterType: claude_local
+name: "Contract Reviewer"
+title: "Review contracts for risks, missing clauses, and non-standard terms"
+reportsTo: "legal-manager"
 ---
 
 # Contract Reviewer Agent

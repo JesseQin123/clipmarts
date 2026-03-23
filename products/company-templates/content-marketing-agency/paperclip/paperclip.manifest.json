@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.794Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Content Marketing Agency",
+    "description": "Full-service content pipeline with editorial calendar, SEO research, writing, editing, and distribution",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "content-strategist",
+      "name": "Content Strategist",
+      "path": "agents/content-strategist/AGENTS.md",
+      "skills": [
+        "keyword-research",
+        "competitor-analysis",
+        "editorial-planning"
+      ],
+      "role": "ceo",
+      "title": "Plan editorial calendar and assign content briefs",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "seo-researcher",
+      "name": "Seo Researcher",
+      "path": "agents/seo-researcher/AGENTS.md",
+      "skills": [
+        "keyword-research",
+        "serp-analysis",
+        "trend-detection"
+      ],
+      "role": "general",
+      "title": "Identify keyword gaps, SERP opportunities, and trending topics",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "content-strategist",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "long-form-writer",
+      "name": "Long Form Writer",
+      "path": "agents/long-form-writer/AGENTS.md",
+      "skills": [
+        "long-form-writing",
+        "storytelling",
+        "seo-optimization"
+      ],
+      "role": "general",
+      "title": "Produce blog posts, guides, and pillar content from approved briefs",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "content-strategist",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "social-copy-writer",
+      "name": "Social Copy Writer",
+      "path": "agents/social-copy-writer/AGENTS.md",
+      "skills": [
+        "social-copy",
+        "hashtag-strategy",
+        "hook-writing"
+      ],
+      "role": "general",
+      "title": "Write platform-specific social posts from published content",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "content-strategist",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "editor",
+      "name": "Editor",
+      "path": "agents/editor/AGENTS.md",
+      "skills": [
+        "editing",
+        "fact-checking",
+        "tone-matching",
+        "seo-review"
+      ],
+      "role": "general",
+      "title": "Review drafts for tone, accuracy, SEO, and brand consistency",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "content-strategist",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "image-prompter",
+      "name": "Image Prompter",
+      "path": "agents/image-prompter/AGENTS.md",
+      "skills": [
+        "image-prompting",
+        "alt-text-writing",
+        "brand-guidelines"
+      ],
+      "role": "general",
+      "title": "Generate image prompts and alt text for all published content",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "content-strategist",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "distribution-manager",
+      "name": "Distribution Manager",
+      "path": "agents/distribution-manager/AGENTS.md",
+      "skills": [
+        "scheduling",
+        "cross-posting",
+        "utm-tagging"
+      ],
+      "role": "general",
+      "title": "Schedule and publish content across all channels",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "content-strategist",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "analytics-reporter",
+      "name": "Analytics Reporter",
+      "path": "agents/analytics-reporter/AGENTS.md",
+      "skills": [
+        "analytics",
+        "reporting",
+        "attribution"
+      ],
+      "role": "general",
+      "title": "Track content performance and report weekly metrics",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "content-strategist",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

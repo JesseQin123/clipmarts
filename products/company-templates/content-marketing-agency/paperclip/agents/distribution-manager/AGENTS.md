@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: distribution-manager
-name: Distribution Manager
-role: general
-reportsTo: null
-skills: [scheduling, cross-posting, utm-tagging]
-adapterType: claude_local
+name: "Distribution Manager"
+title: "Schedule and publish content across all channels"
+reportsTo: "content-strategist"
 ---
 
 # Distribution Manager Agent

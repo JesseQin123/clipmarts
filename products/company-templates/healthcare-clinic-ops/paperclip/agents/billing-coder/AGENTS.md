@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: billing-coder
-name: Billing Coder
-role: general
-reportsTo: null
-skills: [icd-coding, cpt-coding, claim-generation]
-adapterType: claude_local
+name: "Billing Coder"
+title: "Assign diagnostic and procedure codes and generate billing claims"
+reportsTo: "clinic-manager"
 ---
 
 # Billing Coder Agent

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: xr-immersive-developer
-name: Xr Immersive Developer
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Xr Immersive Developer"
+title: "XR Immersive Developer"
 ---
 
 # XR Immersive Developer

@@ -1,11 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: government-digital-presales-consultant
-name: Government Digital Presales Consultant
-role: general
-reportsTo: null
-skills: []
-adapterType: claude_local
+name: "Government Digital Presales Consultant"
+title: "Government Digital Presales Consultant"
 ---
 
 # Government Digital Presales Consultant

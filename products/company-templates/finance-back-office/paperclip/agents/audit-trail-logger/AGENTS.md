@@ -1,11 +1,7 @@
 ---
-schema: agentcompanies/v1
-slug: audit-trail-logger
-name: Audit Trail Logger
-role: general
-reportsTo: null
-skills: [audit-logging, compliance-tracking, immutable-recording]
-adapterType: claude_local
+name: "Audit Trail Logger"
+title: "Maintain comprehensive audit trails for all financial transactions and approvals"
+reportsTo: "finance-manager"
 ---
 
 # Audit Trail Logger Agent

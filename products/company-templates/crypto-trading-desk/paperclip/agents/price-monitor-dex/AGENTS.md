@@ -1,10 +1,6 @@
 ---
-schema: agentcompanies/v1
-slug: price-monitor-dex
-name: Price Monitor Dex
-role: general
-reportsTo: null
-skills: [dex-monitoring, liquidity-analysis, mev-detection]
-adapterType: claude_local
+name: "Price Monitor Dex"
+title: "Monitor DEX pools for price dislocations and liquidity changes"
+reportsTo: "desk-manager"
 ---
 
