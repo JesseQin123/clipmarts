@@ -84,6 +84,12 @@ function Header() {
 							Pricing
 						</Link>
 						<Link
+							href="/getting-started"
+							className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/5"
+						>
+							Docs
+						</Link>
+						<Link
 							href="/about"
 							className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/5"
 						>

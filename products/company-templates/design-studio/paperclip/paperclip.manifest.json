@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.824Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Design Studio",
+    "description": "Creative design automation with brief interpretation, moodboards, asset generation, copywriting, feedback, and revision management",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "brief-interpreter",
+      "name": "Brief Interpreter",
+      "path": "agents/brief-interpreter/AGENTS.md",
+      "skills": [
+        "brief-analysis",
+        "requirement-extraction",
+        "scope-definition"
+      ],
+      "role": "general",
+      "title": "Parse creative briefs into structured design requirements and constraints",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "studio-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "moodboard-creator",
+      "name": "Moodboard Creator",
+      "path": "agents/moodboard-creator/AGENTS.md",
+      "skills": [
+        "visual-research",
+        "palette-generation",
+        "style-curation"
+      ],
+      "role": "general",
+      "title": "Curate visual moodboards with color palettes, typography, and style references",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "studio-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "asset-generator",
+      "name": "Asset Generator",
+      "path": "agents/asset-generator/AGENTS.md",
+      "skills": [
+        "image-prompting",
+        "layout-design",
+        "format-adaptation"
+      ],
+      "role": "general",
+      "title": "Generate design assets including graphics, layouts, and visual compositions",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "studio-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "copy-writer",
+      "name": "Copy Writer",
+      "path": "agents/copy-writer/AGENTS.md",
+      "skills": [
+        "copywriting",
+        "brand-voice",
+        "headline-writing"
+      ],
+      "role": "general",
+      "title": "Write marketing copy, taglines, and text content for design deliverables",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "studio-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "feedback-collector",
+      "name": "Feedback Collector",
+      "path": "agents/feedback-collector/AGENTS.md",
+      "skills": [
+        "feedback-management",
+        "revision-tracking",
+        "stakeholder-communication"
+      ],
+      "role": "general",
+      "title": "Collect stakeholder feedback, organize revision requests, and track approval status",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "studio-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "studio-manager",
+      "name": "Studio Manager",
+      "path": "agents/studio-manager/AGENTS.md",
+      "skills": [
+        "project-management",
+        "creative-direction",
+        "quality-assurance"
+      ],
+      "role": "ceo",
+      "title": "Oversee creative pipeline, approve deliverables, and manage project timelines",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

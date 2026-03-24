@@ -19,6 +19,7 @@ const companyLinks = [
 ];
 
 const guideLinks = [
+	{ label: "Getting Started", href: "/getting-started" },
 	{ label: "Paperclip Skills", href: "/paperclip-skills" },
 	{ label: "Company Templates", href: "/paperclip-company-templates" },
 	{ label: "Sales Agents", href: "/paperclip-sales-agents" },

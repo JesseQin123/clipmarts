@@ -12,16 +12,21 @@ import "./globals.css";
 
 export const metadata: Metadata = {
 	title: {
-		default: "ClipMarts - Buy Paperclip Skills and AI Agent Teams",
+		default: "ClipMarts - Paperclip Skills & Cliphub Alternative | AI Agent Marketplace",
 		template: "%s | ClipMarts",
 	},
 	description:
-		`Buy ${catalogStatLabels.productCount}+ production-ready Paperclip skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes for sales, recruiting, ecommerce, finance, and operations teams.`,
+		`The largest third-party Paperclip marketplace. Buy ${catalogStatLabels.productCount}+ production-ready skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes. A Cliphub alternative with more skills for sales, recruiting, ecommerce, finance, and operations.`,
 	keywords: [
+		"cliphub",
+		"paperclip cliphub",
 		"clipmart",
+		"clipmarts",
 		"paperclip marketplace",
 		"paperclip skills",
 		"paperclip company templates",
+		"paperclip skill store",
+		"paperclip agent marketplace",
 		"paperclip sales agents",
 		"paperclip recruiting agents",
 		"AI agent marketplace",
@@ -32,6 +37,8 @@ export const metadata: Metadata = {
 		"AI agent templates",
 		"paperclip company",
 		"MCP server configuration",
+		"buy paperclip skills",
+		"paperclip cliphub alternative",
 	],
 	metadataBase: new URL("https://clipmarts.com"),
 	alternates: {
@@ -41,15 +48,15 @@ export const metadata: Metadata = {
 		type: "website",
 		locale: "en_US",
 		siteName: "ClipMarts",
-		title: "ClipMarts - Buy Paperclip Skills and AI Agent Teams",
+		title: "ClipMarts - Paperclip Skills & Cliphub Alternative | AI Agent Marketplace",
 		description:
-			`Buy ${catalogStatLabels.productCount}+ production-ready Paperclip skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes for sellable AI teams.`,
+			`The largest third-party Paperclip marketplace. ${catalogStatLabels.productCount}+ skills, company templates, CLAUDE.md configs, MCP bundles, and workflow recipes. A Cliphub alternative for AI agent teams.`,
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "ClipMarts - Buy Paperclip Skills and AI Agent Teams",
+		title: "ClipMarts - Paperclip Skills & Cliphub Alternative",
 		description:
-			`Buy ${catalogStatLabels.productCount}+ production-ready Paperclip skills, company templates, configs, MCP bundles, and workflow recipes.`,
+			`${catalogStatLabels.productCount}+ Paperclip skills, company templates, configs, MCP bundles, and workflow recipes. The largest third-party Cliphub alternative.`,
 	},
 };
 

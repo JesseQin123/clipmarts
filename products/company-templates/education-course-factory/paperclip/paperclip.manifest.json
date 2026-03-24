@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.772Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Education Course Factory",
+    "description": "Course creation pipeline with curriculum design, lesson planning, quiz generation, content formatting, and student assessment",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "curriculum-designer",
+      "name": "Curriculum Designer",
+      "path": "agents/curriculum-designer/AGENTS.md",
+      "skills": [
+        "learning-design",
+        "objective-writing",
+        "prerequisite-mapping"
+      ],
+      "role": "general",
+      "title": "Design course curricula with learning objectives, modules, and prerequisite mappings",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "course-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "lesson-planner",
+      "name": "Lesson Planner",
+      "path": "agents/lesson-planner/AGENTS.md",
+      "skills": [
+        "lesson-planning",
+        "activity-design",
+        "resource-curation"
+      ],
+      "role": "general",
+      "title": "Create detailed lesson plans with activities, resources, and timing for each module",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "course-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "quiz-generator",
+      "name": "Quiz Generator",
+      "path": "agents/quiz-generator/AGENTS.md",
+      "skills": [
+        "question-generation",
+        "rubric-design",
+        "difficulty-calibration"
+      ],
+      "role": "general",
+      "title": "Generate assessments, quizzes, and practice exercises aligned to learning objectives",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "course-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "content-formatter",
+      "name": "Content Formatter",
+      "path": "agents/content-formatter/AGENTS.md",
+      "skills": [
+        "lms-formatting",
+        "media-embedding",
+        "accessibility-compliance"
+      ],
+      "role": "general",
+      "title": "Format course content for LMS platforms with proper structure and media embeds",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "course-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "student-assessor",
+      "name": "Student Assessor",
+      "path": "agents/student-assessor/AGENTS.md",
+      "skills": [
+        "submission-grading",
+        "feedback-generation",
+        "progress-tracking"
+      ],
+      "role": "general",
+      "title": "Evaluate student submissions, provide feedback, and track learning progress",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "course-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "course-manager",
+      "name": "Course Manager",
+      "path": "agents/course-manager/AGENTS.md",
+      "skills": [
+        "quality-review",
+        "pipeline-management",
+        "publishing-coordination"
+      ],
+      "role": "ceo",
+      "title": "Oversee course creation pipeline, review quality, and manage publishing schedule",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.825Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Youtube Content Factory",
+    "description": "Automated YouTube production pipeline from research to upload",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "trend-researcher",
+      "name": "Trend Researcher",
+      "path": "agents/trend-researcher/AGENTS.md",
+      "skills": [
+        "youtube-seo",
+        "trend-analysis",
+        "competitor-research"
+      ],
+      "role": "ceo",
+      "title": "Find high-volume, low-competition video topics using YouTube and Google Trends",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "scriptwriter",
+      "name": "Scriptwriter",
+      "path": "agents/scriptwriter/AGENTS.md",
+      "skills": [
+        "hook-writing",
+        "storytelling",
+        "scriptwriting",
+        "pacing"
+      ],
+      "role": "ceo",
+      "title": "Write video scripts from approved topic briefs in teleprompter-ready format",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "thumbnail-copywriter",
+      "name": "Thumbnail Copywriter",
+      "path": "agents/thumbnail-copywriter/AGENTS.md",
+      "skills": [
+        "headline-writing",
+        "ctr-optimization",
+        "a-b-testing"
+      ],
+      "role": "ceo",
+      "title": "Write thumbnail text and A/B test title variations for maximum CTR",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "seo-tagger",
+      "name": "Seo Tagger",
+      "path": "agents/seo-tagger/AGENTS.md",
+      "skills": [
+        "youtube-seo",
+        "keyword-tagging",
+        "description-writing"
+      ],
+      "role": "ceo",
+      "title": "Generate optimized titles, descriptions, tags, and chapters for each video",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "upload-scheduler",
+      "name": "Upload Scheduler",
+      "path": "agents/upload-scheduler/AGENTS.md",
+      "skills": [
+        "scheduling",
+        "audience-analytics",
+        "youtube-api"
+      ],
+      "role": "ceo",
+      "title": "Schedule uploads at optimal times based on audience analytics",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "engagement-analyst",
+      "name": "Engagement Analyst",
+      "path": "agents/engagement-analyst/AGENTS.md",
+      "skills": [
+        "analytics",
+        "audience-retention",
+        "ctr-analysis"
+      ],
+      "role": "ceo",
+      "title": "Track video performance and recommend content strategy adjustments",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

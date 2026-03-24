@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-03-23T22:46:35.782Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "Ecommerce Ops Hq",
+    "description": "Full e-commerce operations center for Shopify and WooCommerce stores",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "ops-manager",
+      "name": "Ops Manager",
+      "path": "agents/ops-manager/AGENTS.md",
+      "skills": [
+        "operations-management",
+        "escalation-handling",
+        "reporting"
+      ],
+      "role": "ceo",
+      "title": "Oversee all operations, handle escalations, produce daily summaries",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "customer-support",
+      "name": "Customer Support",
+      "path": "agents/customer-support/AGENTS.md",
+      "skills": [
+        "ticket-triage",
+        "product-knowledge",
+        "customer-communication"
+      ],
+      "role": "general",
+      "title": "Respond to customer tickets, answer product questions, process simple requests",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "refund-processor",
+      "name": "Refund Processor",
+      "path": "agents/refund-processor/AGENTS.md",
+      "skills": [
+        "refund-policy",
+        "order-verification",
+        "customer-communication"
+      ],
+      "role": "general",
+      "title": "Process refund requests under policy limits, escalate exceptions",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "inventory-monitor",
+      "name": "Inventory Monitor",
+      "path": "agents/inventory-monitor/AGENTS.md",
+      "skills": [
+        "stock-forecasting",
+        "demand-planning",
+        "reorder-optimization"
+      ],
+      "role": "general",
+      "title": "Track stock levels across SKUs, trigger reorder alerts at threshold",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "reorder-agent",
+      "name": "Reorder Agent",
+      "path": "agents/reorder-agent/AGENTS.md",
+      "skills": [
+        "purchase-orders",
+        "supplier-management",
+        "cost-optimization"
+      ],
+      "role": "general",
+      "title": "Generate purchase orders when stock hits reorder point",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "pricing-analyst",
+      "name": "Pricing Analyst",
+      "path": "agents/pricing-analyst/AGENTS.md",
+      "skills": [
+        "competitor-monitoring",
+        "price-optimization",
+        "margin-analysis"
+      ],
+      "role": "general",
+      "title": "Monitor competitor prices and adjust margins within guardrails",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "fulfillment-tracker",
+      "name": "Fulfillment Tracker",
+      "path": "agents/fulfillment-tracker/AGENTS.md",
+      "skills": [
+        "shipment-tracking",
+        "delay-detection",
+        "customer-notification"
+      ],
+      "role": "general",
+      "title": "Track shipments, detect delays, proactively notify customers",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "returns-handler",
+      "name": "Returns Handler",
+      "path": "agents/returns-handler/AGENTS.md",
+      "skills": [
+        "returns-processing",
+        "inventory-adjustment",
+        "credit-issuance"
+      ],
+      "role": "general",
+      "title": "Process returns, update inventory, and issue store credits",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "review-responder",
+      "name": "Review Responder",
+      "path": "agents/review-responder/AGENTS.md",
+      "skills": [
+        "review-response",
+        "sentiment-analysis",
+        "reputation-management"
+      ],
+      "role": "general",
+      "title": "Respond to product reviews, flag negative reviews for ops attention",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "analytics-reporter",
+      "name": "Analytics Reporter",
+      "path": "agents/analytics-reporter/AGENTS.md",
+      "skills": [
+        "financial-reporting",
+        "ops-analytics",
+        "trend-analysis"
+      ],
+      "role": "general",
+      "title": "Produce daily P&L summaries and weekly ops performance reports",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ops-manager",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}
