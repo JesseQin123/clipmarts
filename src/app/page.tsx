@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { BusinessProblems } from "@/components/home/business-problems";
 import { CategoryGrid } from "@/components/home/category-grid";
 import { CtaBanner } from "@/components/home/cta-banner";
 import { FeaturedBundles } from "@/components/home/featured-bundles";
 import { Hero } from "@/components/home/hero";
+import { HowItWorks } from "@/components/home/how-it-works";
 import { IntentGuides } from "@/components/home/intent-guides";
-import { ValueProps } from "@/components/home/value-props";
+import { PaperclipIntegration } from "@/components/home/paperclip-integration";
 import { catalogStatLabels } from "@/data/catalog-stats";
 
 export const metadata: Metadata = {
@@ -21,9 +23,11 @@ export default function HomePage() {
 		<>
 			<Hero />
 			<IntentGuides />
+			<HowItWorks />
 			<FeaturedBundles />
+			<PaperclipIntegration />
+			<BusinessProblems />
 			<CategoryGrid />
-			<ValueProps />
 			<CtaBanner />
 		</>
 	);

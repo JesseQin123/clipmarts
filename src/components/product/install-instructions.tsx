@@ -1,7 +1,10 @@
+"use client";
+
+import { useInView } from "@/hooks/use-in-view";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Product } from "@/types/product";
 
-function CodeBlock({ lines, copyValue }: { lines: string[]; copyValue?: string }) {
+function CodeBlock({ lines }: { lines: string[] }) {
 	return (
 		<div className="mt-3 rounded-lg border border-zinc-100 dark:border-white/5 bg-zinc-50 dark:bg-zinc-900/50 p-4">
 			<pre className="overflow-x-auto">
@@ -27,10 +30,90 @@ function Step({ number, title, children }: { number: number; title: string; chil
 	);
 }
 
+function AnimatedTerminalDemo({ product }: { product: Product }) {
+	const [ref, isInView] = useInView(0.2);
+
+	const importCmd =
+		product.category === "company-templates"
+			? `paperclipai company import --from ./${product.slug}/paperclip/ --target new`
+			: `paperclipai skill import --from ./${product.slug}/`;
+
+	const agentCount =
+		product.agentCount ??
+		product.contents.filter(
+			(f) => f.startsWith("agents/") && f.endsWith(".md"),
+		).length;
+	const workflowCount = product.contents.filter(
+		(f) => f.startsWith("workflows/") || f.endsWith("-workflow.md"),
+	).length;
+
+	return (
+		<div
+			ref={ref}
+			className="mb-6 rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-950 p-4"
+		>
+			{/* Window chrome */}
+			<div className="mb-3 flex items-center gap-3">
+				<div className="flex gap-1.5">
+					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+					<span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+				</div>
+				<span className="font-mono text-[10px] text-zinc-600">terminal</span>
+			</div>
+
+			{/* Command line with typewriter */}
+			<div className="font-mono text-[12px] leading-relaxed">
+				<div>
+					<span className="text-zinc-500">$</span>{" "}
+					<span
+						className={isInView ? "animate-typewriter" : ""}
+						style={{
+							display: "inline-block",
+							color: "#34d399",
+						}}
+					>
+						{importCmd}
+					</span>
+				</div>
+
+				{/* Simulated output — fades in after typewriter */}
+				<div
+					className="mt-2 space-y-1"
+					style={{
+						opacity: isInView ? 1 : 0,
+						transition: "opacity 0.5s ease-out 2.8s",
+					}}
+				>
+					{agentCount > 0 && (
+						<div className="text-zinc-500">
+							Creating {agentCount} agent{agentCount !== 1 ? "s" : ""}...{" "}
+							<span className="text-emerald-400">done</span>
+						</div>
+					)}
+					{workflowCount > 0 && (
+						<div className="text-zinc-500">
+							Wiring {workflowCount} workflow{workflowCount !== 1 ? "s" : ""}...{" "}
+							<span className="text-emerald-400">done</span>
+						</div>
+					)}
+					<div className="text-emerald-400">
+						{product.category === "company-templates"
+							? "Company deployed successfully."
+							: "Skill imported successfully."}
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+}
+
 function PlatformImportGuide({ product }: { product: Product }) {
 	if (product.category === "company-templates") {
 		return (
 			<div className="space-y-6">
+				<AnimatedTerminalDemo product={product} />
+
 				<div className="rounded-lg border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50 dark:bg-emerald-950/20 px-4 py-3">
 					<p className="text-sm font-medium text-emerald-800 dark:text-emerald-300">
 						One-click import — deploy a full AI company into Paperclip in under a minute.
@@ -67,12 +150,12 @@ function PlatformImportGuide({ product }: { product: Product }) {
 	}
 
 	// agent-skills, claude-configs, mcp-bundles, workflow-recipes — all have SKILL.md
-	const importCmd = product.category === "agent-skills"
-		? `paperclipai skill import --from ./${product.slug}/`
-		: `paperclipai skill import --from ./${product.slug}/`;
+	const importCmd = `paperclipai skill import --from ./${product.slug}/`;
 
 	return (
 		<div className="space-y-6">
+			<AnimatedTerminalDemo product={product} />
+
 			<div className="rounded-lg border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50 dark:bg-emerald-950/20 px-4 py-3">
 				<p className="text-sm font-medium text-emerald-800 dark:text-emerald-300">
 					One command to import — then assign to any agent in your company.

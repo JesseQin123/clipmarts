@@ -1,4 +1,4 @@
-import { Clock, Users } from "lucide-react";
+import { CheckCircle2, Clock, Users } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
@@ -37,6 +37,31 @@ function FeaturedCard({ product }: { product: Product }) {
 				{product.tagline}
 			</p>
 
+			{/* whyBuy one-liner */}
+			{product.whyBuy && (
+				<p className="mt-2 line-clamp-2 text-xs italic leading-relaxed text-muted-foreground/70">
+					{product.whyBuy}
+				</p>
+			)}
+
+			{/* Outcome bullets */}
+			{product.outcomes && product.outcomes.length > 0 && (
+				<ul className="mt-3 space-y-1">
+					{product.outcomes.slice(0, 3).map((outcome) => (
+						<li
+							key={outcome}
+							className="flex items-center gap-1.5 text-xs text-muted-foreground"
+						>
+							<CheckCircle2
+								className="size-3 shrink-0 text-emerald-500 dark:text-emerald-400"
+								strokeWidth={2}
+							/>
+							<span className="first-letter:uppercase">{outcome}</span>
+						</li>
+					))}
+				</ul>
+			)}
+
 			<div
 				className="mt-auto flex items-center gap-4 border-t border-zinc-100 dark:border-white/5 pt-4 text-xs text-muted-foreground"
 				style={{ marginTop: "16px" }}
@@ -51,6 +76,25 @@ function FeaturedCard({ product }: { product: Product }) {
 					<Clock className="size-4" strokeWidth={1.5} />
 					{product.setupTime}
 				</span>
+
+				{/* Mini agent-count dots */}
+				{product.agentCount != null && product.agentCount > 0 && (
+					<span className="ml-auto flex items-center gap-0.5">
+						{Array.from({ length: Math.min(product.agentCount, 8) }).map(
+							(_, i) => (
+								<span
+									key={i}
+									className="h-1.5 w-1.5 rounded-full bg-emerald-400 dark:bg-emerald-500"
+								/>
+							),
+						)}
+						{product.agentCount > 8 && (
+							<span className="ml-0.5 text-[10px] text-emerald-600 dark:text-emerald-400">
+								+{product.agentCount - 8}
+							</span>
+						)}
+					</span>
+				)}
 			</div>
 		</Link>
 	);
