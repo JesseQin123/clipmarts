@@ -239,12 +239,17 @@
 	animation: draw-line 0.8s ease-out forwards;
 }
 
+.animate-pulse-glow {
+	animation: pulse-glow 2s ease-in-out infinite;
+}
+
 /* Reduced motion: disable all custom animations */
 @media (prefers-reduced-motion: reduce) {
 	.animate-fade-up,
 	.animate-fade-in,
 	.animate-typewriter,
-	.animate-draw-line {
+	.animate-draw-line,
+	.animate-pulse-glow {
 		animation: none !important;
 		opacity: 1 !important;
 		transform: none !important;
@@ -253,5 +258,11 @@
 	.animate-typewriter {
 		width: 100% !important;
 		border-right: none !important;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
 	}
 }

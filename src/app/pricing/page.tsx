@@ -1,7 +1,7 @@
-import { Check } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { PricingTiers } from "@/components/pricing/pricing-tiers";
+import { AnimatedFAQ } from "@/components/shared/animated-faq";
 import { getProducts } from "@/lib/products";
 import { getTierCounts } from "@/lib/pricing";
 import { generateFAQSchema } from "@/lib/schema";
@@ -124,79 +124,14 @@ export default function PricingPage() {
 				</p>
 			</div>
 
-			<div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-				{tiers.map((tier) => (
-					<div
-						key={tier.name}
-						className={`relative flex flex-col rounded-xl border p-6 ${
-							tier.highlight
-								? "border-emerald-500/50 shadow-[0_0_24px_rgba(52,211,153,0.08)]"
-								: "border-border"
-						}`}
-					>
-						{tier.highlight && (
-							<span className="absolute -top-3 left-6 rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-semibold text-white dark:bg-emerald-500">
-								Popular
-							</span>
-						)}
+			<PricingTiers tiers={tiers} />
 
-						<div>
-							<h3 className="text-lg font-semibold">{tier.name}</h3>
-							<div className="mt-2 flex items-baseline gap-1">
-								<span className="text-3xl font-bold tracking-tight">
-									{tier.price}
-								</span>
-								<span className="text-sm text-muted-foreground">
-									/ one-time
-								</span>
-							</div>
-							<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-								{tier.description}
-							</p>
-							<p className="mt-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-								{tier.count} products available
-							</p>
-						</div>
-
-						<ul className="mt-6 flex-1 space-y-3">
-							{tier.features.map((feature) => (
-								<li key={feature} className="flex items-start gap-2.5">
-									<Check className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-									<span className="text-sm text-muted-foreground">
-										{feature}
-									</span>
-								</li>
-							))}
-						</ul>
-
-						<Link
-							href={tier.href}
-							className={`mt-8 inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors active:scale-[0.98] ${
-								tier.highlight
-									? "bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400"
-									: "border border-border bg-background text-foreground hover:bg-zinc-50 dark:hover:bg-white/5"
-							}`}
-						>
-							{tier.cta}
-						</Link>
-					</div>
-				))}
-			</div>
-
-			{/* FAQ */}
 			<div className="mx-auto mt-24 max-w-2xl">
 				<h2 className="text-center text-2xl font-bold tracking-tight">
 					Pricing FAQ
 				</h2>
-				<div className="mt-8 divide-y divide-border">
-					{faqItems.map((item) => (
-						<div key={item.question} className="py-5">
-							<h3 className="font-medium">{item.question}</h3>
-							<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-								{item.answer}
-							</p>
-						</div>
-					))}
+				<div className="mt-8">
+					<AnimatedFAQ items={faqItems} />
 				</div>
 			</div>
 		</Container>
