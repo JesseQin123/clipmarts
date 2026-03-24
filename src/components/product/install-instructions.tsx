@@ -43,7 +43,7 @@ function PlatformImportGuide({ product }: { product: Product }) {
 						<CodeBlock lines={[`unzip ${product.slug}.zip`]} />
 					</Step>
 					<Step number={2} title="Import the Paperclip-ready company package">
-						<CodeBlock lines={[`paperclipai company import ./${product.slug}/paperclip/ --target new`]} />
+						<CodeBlock lines={[`paperclipai company import --from ./${product.slug}/paperclip/ --target new`]} />
 					</Step>
 					<Step number={3} title="Done — agents are ready">
 						<p className="text-sm text-muted-foreground">Open your Paperclip dashboard to see the org chart, agents, and workflows.</p>
@@ -68,8 +68,8 @@ function PlatformImportGuide({ product }: { product: Product }) {
 
 	// agent-skills, claude-configs, mcp-bundles, workflow-recipes — all have SKILL.md
 	const importCmd = product.category === "agent-skills"
-		? `paperclipai skill import ./${product.slug}/`
-		: `paperclipai skill import ./${product.slug}/`;
+		? `paperclipai skill import --from ./${product.slug}/`
+		: `paperclipai skill import --from ./${product.slug}/`;
 
 	return (
 		<div className="space-y-6">
