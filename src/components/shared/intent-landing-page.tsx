@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/browse/product-card";
 import { Container } from "@/components/layout/container";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { AnimatedFAQ } from "@/components/shared/animated-faq";
 import { Badge } from "@/components/ui/badge";
 import type { IntentPage } from "@/data/intent-pages";
 import { getProductsBySlugs } from "@/lib/products";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
+import { useInView } from "@/hooks/use-in-view";
 
 interface IntentLandingPageProps {
 	page: IntentPage;
@@ -18,6 +22,10 @@ export function IntentLandingPage({ page }: IntentLandingPageProps) {
 		{ name: "Home", url: "https://clipmarts.com" },
 		{ name: page.shortTitle },
 	];
+
+	const [outcomesRef, outcomesInView] = useInView(0.1);
+	const [productsRef, productsInView] = useInView(0.1);
+	const [tipsRef, tipsInView] = useInView(0.1);
 
 	return (
 		<Container className="py-12 md:py-16">
@@ -69,11 +77,16 @@ export function IntentLandingPage({ page }: IntentLandingPageProps) {
 				</div>
 			</section>
 
-			<section className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-				{page.outcomes.map((outcome) => (
+			<section ref={outcomesRef} className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+				{page.outcomes.map((outcome, i) => (
 					<div
 						key={outcome}
 						className="rounded-2xl border border-border bg-card p-6"
+						style={{
+							opacity: outcomesInView ? 1 : 0,
+							transform: outcomesInView ? "translateY(0)" : "translateY(20px)",
+							transition: `opacity 0.5s ease-out ${i * 100}ms, transform 0.5s ease-out ${i * 100}ms`,
+						}}
 					>
 						<p className="text-base font-medium tracking-tight">{outcome}</p>
 					</div>
@@ -100,25 +113,42 @@ export function IntentLandingPage({ page }: IntentLandingPageProps) {
 					</Link>
 				</div>
 
-				<div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-					{products.map((product) => (
-						<ProductCard key={product.slug} product={product} />
+				<div ref={productsRef} className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+					{products.map((product, i) => (
+						<div
+							key={product.slug}
+							style={{
+								opacity: productsInView ? 1 : 0,
+								transform: productsInView ? "translateY(0)" : "translateY(20px)",
+								transition: `opacity 0.5s ease-out ${i * 100}ms, transform 0.5s ease-out ${i * 100}ms`,
+							}}
+						>
+							<ProductCard product={product} />
+						</div>
 					))}
 				</div>
 			</section>
 
-			<section className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+			<section ref={tipsRef} className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr]">
 				<div>
 					<h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
 						What to buy first
 					</h2>
 					<div className="mt-6 space-y-4">
-						{page.buyingTips.map((tip) => (
+						{page.buyingTips.map((tip, i) => (
 							<div
 								key={tip}
-								className="rounded-2xl border border-border bg-card p-5 text-sm leading-6 text-muted-foreground"
+								className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5 text-sm leading-6 text-muted-foreground"
+								style={{
+									opacity: tipsInView ? 1 : 0,
+									transform: tipsInView ? "translateY(0)" : "translateY(16px)",
+									transition: `opacity 0.5s ease-out ${i * 100}ms, transform 0.5s ease-out ${i * 100}ms`,
+								}}
 							>
-								{tip}
+								<span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white dark:bg-emerald-500">
+									{i + 1}
+								</span>
+								<span>{tip}</span>
 							</div>
 						))}
 					</div>
@@ -128,20 +158,8 @@ export function IntentLandingPage({ page }: IntentLandingPageProps) {
 					<h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
 						Questions buyers ask
 					</h2>
-					<div className="mt-6 space-y-4">
-						{page.faq.map((item) => (
-							<details
-								key={item.question}
-								className="rounded-2xl border border-border bg-card px-5 py-4"
-							>
-								<summary className="cursor-pointer list-none text-base font-semibold">
-									{item.question}
-								</summary>
-								<p className="mt-3 text-sm leading-6 text-muted-foreground">
-									{item.answer}
-								</p>
-							</details>
-						))}
+					<div className="mt-6">
+						<AnimatedFAQ items={page.faq} />
 					</div>
 				</div>
 			</section>

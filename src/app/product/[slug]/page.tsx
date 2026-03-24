@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
+import { BeforeAfter } from "@/components/product/before-after";
 import { BuyButton } from "@/components/product/buy-button";
 import { InstallInstructions } from "@/components/product/install-instructions";
 import { OrgChartPreview } from "@/components/product/org-chart-preview";
@@ -86,6 +87,7 @@ export default async function ProductPage({ params }: PageProps) {
 
 					<ProductMeta product={product} />
 					<ProductSalesDetails product={product} />
+					<BeforeAfter product={product} />
 					<OrgChartPreview product={product} />
 					<ProductContents contents={product.contents} />
 					<ProductPreview
