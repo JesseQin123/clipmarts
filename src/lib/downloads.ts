@@ -1,7 +1,15 @@
 import { createHmac } from "node:crypto";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://clipmarts.com";
-const DOWNLOAD_SECRET = process.env.DOWNLOAD_TOKEN_SECRET || "clipmarts-download-secret";
+function getDownloadSecret(): string {
+	const secret = process.env.DOWNLOAD_TOKEN_SECRET;
+	if (!secret) {
+		throw new Error(
+			"DOWNLOAD_TOKEN_SECRET environment variable is required",
+		);
+	}
+	return secret;
+}
 
 /**
  * Generate a time-limited download token for a product.
@@ -10,7 +18,7 @@ const DOWNLOAD_SECRET = process.env.DOWNLOAD_TOKEN_SECRET || "clipmarts-download
 export function generateDownloadToken(slug: string): string {
 	const expires = Date.now() + 24 * 60 * 60 * 1000; // 24 hours
 	const payload = `${slug}:${expires}`;
-	const signature = createHmac("sha256", DOWNLOAD_SECRET)
+	const signature = createHmac("sha256", getDownloadSecret())
 		.update(payload)
 		.digest("hex")
 		.slice(0, 32);
@@ -31,7 +39,7 @@ export function verifyDownloadToken(token: string): string | null {
 
 		if (Date.now() > expires) return null;
 
-		const expected = createHmac("sha256", DOWNLOAD_SECRET)
+		const expected = createHmac("sha256", getDownloadSecret())
 			.update(`${slug}:${expiresStr}`)
 			.digest("hex")
 			.slice(0, 32);

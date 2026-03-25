@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { UtmCapture } from "@/components/shared/utm-capture";
 import { catalogStatLabels } from "@/data/catalog-stats";
 import {
 	generateOrganizationSchema,
@@ -90,6 +91,7 @@ export default function RootLayout({
 					<main className="min-h-[100dvh]">{children}</main>
 					<Footer />
 				</ThemeProvider>
+				<UtmCapture />
 				<Analytics />
 			</body>
 		</html>

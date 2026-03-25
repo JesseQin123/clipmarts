@@ -32,10 +32,15 @@ function FreeDownloadButton({ product }: BuyButtonProps) {
 		setError("");
 
 		try {
+			const freeUtm: Record<string, string> = {};
+			for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
+				const val = sessionStorage.getItem(key);
+				if (val) freeUtm[key] = val;
+			}
 			const res = await fetch("/api/download/free", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ slug: product.slug, email }),
+				body: JSON.stringify({ slug: product.slug, email, ...freeUtm }),
 			});
 			const data = (await res.json()) as {
 				downloadUrl?: string;
@@ -121,10 +126,15 @@ function BuyButton({ product }: BuyButtonProps) {
 	async function handleBuy() {
 		setLoading(true);
 		try {
+			const utm: Record<string, string> = {};
+			for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
+				const val = sessionStorage.getItem(key);
+				if (val) utm[key] = val;
+			}
 			const res = await fetch("/api/checkout", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ slug: product.slug }),
+				body: JSON.stringify({ slug: product.slug, ...utm }),
 			});
 			const data = (await res.json()) as { url?: string; error?: string };
 			if (data.url) {

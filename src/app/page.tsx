@@ -7,6 +7,7 @@ import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { IntentGuides } from "@/components/home/intent-guides";
 import { PaperclipIntegration } from "@/components/home/paperclip-integration";
+import { HomepageFAQ } from "@/components/home/homepage-faq";
 import { catalogStatLabels } from "@/data/catalog-stats";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function HomePage() {
 			<PaperclipIntegration />
 			<BusinessProblems />
 			<CategoryGrid />
+			<HomepageFAQ />
 			<CtaBanner />
 		</>
 	);
