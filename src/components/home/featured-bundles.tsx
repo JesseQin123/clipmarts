@@ -108,7 +108,7 @@ export function FeaturedBundles() {
 			<Container>
 				<div className="mb-8">
 					<h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
-						Best-selling packages to deploy first
+						Recommended packages to deploy first
 					</h2>
 					<p className="mt-2 text-muted-foreground">
 						These are the products most likely to make sense on first purchase.
