@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://clipmarts.com/sitemap.xml
-
-# LLM content
-# Full product catalog for AI assistants: /llms-full.txt
-# Summary: /llms.txt
