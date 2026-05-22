@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-05-22T00:00:00.000Z",
+  "source": null,
+  "includes": {
+    "company": true,
+    "agents": true,
+    "projects": false,
+    "issues": false,
+    "skills": false
+  },
+  "company": {
+    "path": "COMPANY.md",
+    "name": "One Person Company",
+    "description": "A pilot Paperclip company template for solo founders that coordinates positioning, revenue, content, operations, and automation work from one starter project.",
+    "brandColor": null,
+    "logoPath": null,
+    "requireBoardApprovalForNewAgents": true
+  },
+  "agents": [
+    {
+      "slug": "ceo-operator",
+      "name": "Ceo Operator",
+      "path": "agents/ceo-operator/AGENTS.md",
+      "skills": [
+        "founder-prioritization",
+        "operating-cadence"
+      ],
+      "role": "ceo",
+      "title": "CEO / Operator",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": null,
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "growth-strategist",
+      "name": "Growth Strategist",
+      "path": "agents/growth-strategist/AGENTS.md",
+      "skills": [
+        "positioning",
+        "channel-strategy"
+      ],
+      "role": "general",
+      "title": "Growth Strategist",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ceo-operator",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "revenue-operator",
+      "name": "Revenue Operator",
+      "path": "agents/revenue-operator/AGENTS.md",
+      "skills": [
+        "pipeline-design",
+        "offer-packaging"
+      ],
+      "role": "general",
+      "title": "Revenue Operator",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ceo-operator",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "content-producer",
+      "name": "Content Producer",
+      "path": "agents/content-producer/AGENTS.md",
+      "skills": [
+        "launch-content",
+        "video-briefing"
+      ],
+      "role": "general",
+      "title": "Content Producer",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ceo-operator",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "ops-manager",
+      "name": "Ops Manager",
+      "path": "agents/ops-manager/AGENTS.md",
+      "skills": [
+        "task-routing",
+        "approval-tracking"
+      ],
+      "role": "general",
+      "title": "Ops Manager",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ceo-operator",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    },
+    {
+      "slug": "automation-engineer",
+      "name": "Automation Engineer",
+      "path": "agents/automation-engineer/AGENTS.md",
+      "skills": [
+        "workflow-integration",
+        "artifact-packaging"
+      ],
+      "role": "general",
+      "title": "Automation Engineer",
+      "icon": null,
+      "capabilities": null,
+      "reportsToSlug": "ceo-operator",
+      "adapterType": "claude_local",
+      "adapterConfig": {},
+      "runtimeConfig": {},
+      "permissions": {},
+      "budgetMonthlyCents": 0,
+      "metadata": null
+    }
+  ],
+  "requiredSecrets": []
+}

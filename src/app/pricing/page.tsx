@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { PricingTiers } from "@/components/pricing/pricing-tiers";
 import { AnimatedFAQ } from "@/components/shared/animated-faq";
+import { isFreeTemplateDownloadMode } from "@/lib/free-template-mode";
 import { getProducts } from "@/lib/products";
 import { getTierCounts } from "@/lib/pricing";
 import { generateFAQSchema } from "@/lib/schema";
@@ -17,6 +18,10 @@ export const metadata: Metadata = {
 
 const products = getProducts();
 const tierCounts = getTierCounts(products.map((product) => product.price));
+const freeTemplateMode = isFreeTemplateDownloadMode();
+const companyTemplateCount = products.filter(
+	(product) => product.category === "company-templates",
+).length;
 
 const tiers = [
 	{
@@ -66,10 +71,11 @@ const tiers = [
 		count: tierCounts.operator,
 	},
 	{
-		name: "Company OS",
-		price: "$79",
-		description:
-			"Full company templates with multi-agent teams ready to deploy for a specific vertical.",
+		name: freeTemplateMode ? "Company Templates" : "Company OS",
+		price: freeTemplateMode ? "$0" : "$79",
+		description: freeTemplateMode
+			? "Company templates are free during the relaunch while the harness proof system rolls out."
+			: "Full company templates with multi-agent teams ready to deploy for a specific vertical.",
 		highlight: false,
 		features: [
 			"Multi-agent company template",
@@ -77,9 +83,11 @@ const tiers = [
 			"Best for operators replacing process headcount",
 			"Deployment guide and business-ready structure",
 		],
-		cta: "Browse Company OS Packs",
+		cta: freeTemplateMode
+			? "Browse Free Company Templates"
+			: "Browse Company OS Packs",
 		href: "/category/company-templates",
-		count: tierCounts.company,
+		count: freeTemplateMode ? companyTemplateCount : tierCounts.company,
 	},
 ];
 

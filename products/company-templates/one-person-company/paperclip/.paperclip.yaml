@@ -1,0 +1,57 @@
+schemaVersion: 1
+kind: paperclip-company-package
+
+company:
+  slug: one-person-company
+  name: One Person Company
+  description: A pilot Paperclip company template for solo founders that coordinates positioning, revenue, content, operations, and automation work from one starter project.
+
+org:
+  agents:
+    - slug: ceo-operator
+      title: CEO / Operator
+      reportsTo: null
+    - slug: growth-strategist
+      title: Growth Strategist
+      reportsTo: ceo-operator
+    - slug: revenue-operator
+      title: Revenue Operator
+      reportsTo: ceo-operator
+    - slug: content-producer
+      title: Content Producer
+      reportsTo: ceo-operator
+    - slug: ops-manager
+      title: Ops Manager
+      reportsTo: ceo-operator
+    - slug: automation-engineer
+      title: Automation Engineer
+      reportsTo: ceo-operator
+
+projects:
+  - slug: opc-launch
+    name: Relaunch Clipmarts With One Person Company
+    path: projects/opc-launch/PROJECT.md
+
+tasks:
+  - slug: positioning-brief
+    title: Draft the OPC positioning brief
+    project: opc-launch
+    assignee: growth-strategist
+    path: tasks/positioning-brief/TASK.md
+  - slug: revenue-pod-plan
+    title: Design the solo-founder revenue pod
+    project: opc-launch
+    assignee: revenue-operator
+    path: tasks/revenue-pod-plan/TASK.md
+  - slug: content-video-brief
+    title: Package content and video proof plan
+    project: opc-launch
+    assignee: content-producer
+    path: tasks/content-video-brief/TASK.md
+
+expectedArtifacts:
+  - opc-launch-plan
+  - positioning-brief
+  - revenue-pod-plan
+  - content-video-brief
+  - short-video-script

@@ -7,15 +7,19 @@ import {
 } from "@/data/featured";
 import { productSalesProfilesBySlug } from "@/data/product-sales";
 import { products } from "@/data/products";
+import { applyFreeTemplateDownloadMode } from "@/lib/free-template-mode";
 import { getPriceTier } from "@/lib/pricing";
 import type { CategorySlug, Product } from "@/types/product";
 
 const enrichedProducts: Product[] = products.map((product) => {
 	const salesProfile = productSalesProfilesBySlug[product.slug];
-	return {
+	const relaunchProduct = applyFreeTemplateDownloadMode({
 		...product,
 		...salesProfile,
-		priceTier: getPriceTier(product.price).key,
+	});
+	return {
+		...relaunchProduct,
+		priceTier: getPriceTier(relaunchProduct.price).key,
 	};
 });
 

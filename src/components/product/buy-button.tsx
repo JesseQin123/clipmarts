@@ -81,7 +81,9 @@ function FreeDownloadButton({ product }: BuyButtonProps) {
 					<DialogHeader>
 						<DialogTitle>Download {product.name}</DialogTitle>
 						<DialogDescription>
-							Enter your email to get the download link.
+							Enter your email to get the download link. Free template
+							downloads record email, product, and optional UTM fields only; no
+							Stripe checkout is created.
 						</DialogDescription>
 					</DialogHeader>
 					<form onSubmit={handleDownload} className="space-y-4">

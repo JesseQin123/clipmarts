@@ -2,6 +2,50 @@ import type { Product } from "@/types/product";
 
 export const agencyCompanyTemplates: Product[] = [
 	{
+		slug: "one-person-company",
+		name: "One-Person Company",
+		tagline:
+			"A Paperclip company pilot for solo founders with starter tasks and proof-aware harness metadata",
+		description:
+			"A pilot Paperclip company template for solo founders. It packages a CEO / Operator, growth, revenue, content, ops, and automation agents around one starter project so Clipmarts can validate import, task, proof, video, and website flows before scaling the catalog.",
+		category: "company-templates",
+		price: 79,
+		industry: "operations",
+		difficulty: "intermediate",
+		setupTime: "10 min",
+		agentCount: 6,
+		compatibility: ["paperclip", "claude-code"],
+		tags: [
+			"one-person-company",
+			"solo-founder",
+			"paperclip",
+			"company-template",
+			"harness",
+		],
+		contents: [
+			"paperclip/COMPANY.md",
+			"paperclip/.paperclip.yaml",
+			"paperclip/agents/ceo-operator/AGENTS.md",
+			"paperclip/agents/growth-strategist/AGENTS.md",
+			"paperclip/agents/revenue-operator/AGENTS.md",
+			"paperclip/agents/content-producer/AGENTS.md",
+			"paperclip/agents/ops-manager/AGENTS.md",
+			"paperclip/agents/automation-engineer/AGENTS.md",
+			"paperclip/projects/opc-launch/PROJECT.md",
+			"paperclip/tasks/positioning-brief/TASK.md",
+			"paperclip/tasks/revenue-pod-plan/TASK.md",
+			"paperclip/tasks/content-video-brief/TASK.md",
+			"demo/input.md",
+			"demo/expected-artifacts.md",
+			"harness.yaml",
+		],
+		previewCode:
+			"name: one-person-company\nversion: \"1.0\"\ndescription: A pilot Paperclip company template for solo founders that coordinates positioning, revenue, content, operations, and automation work from one starter project.\n\nagents:\n  - id: ceo-operator\n    role: \"CEO / Operator\"\n    reports_to: null\n  - id: growth-strategist\n    role: \"Growth Strategist\"\n    reports_to: ceo-operator\n  - id: revenue-operator\n    role: \"Revenue Operator\"\n    reports_to: ceo-operator\n  - id: content-producer\n    role: \"Content Producer\"\n    reports_to: ceo-operator\n  - id: ops-manager\n    role: \"Ops Manager\"\n    reports_to: ceo-operator\n  - id: automation-engineer\n    role: \"Automation Engineer\"\n    reports_to: ceo-operator\n\nstarterProject: paperclip/projects/opc-launch/PROJECT.md\nstarterTasks:\n  - paperclip/tasks/positioning-brief/TASK.md\n  - paperclip/tasks/revenue-pod-plan/TASK.md\n  - paperclip/tasks/content-video-brief/TASK.md",
+		featured: true,
+		isNew: true,
+		createdAt: "2026-05-22",
+	},
+	{
 		slug: "app-growth-lab",
 		name: "App Growth Lab",
 		tagline: "ASO, paid user acquisition, lifecycle testing, and insight reporting for mobile apps",

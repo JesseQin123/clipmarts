@@ -11,7 +11,7 @@
  * - agent-skills      → already compatible (no-op)
  */
 
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,6 +51,21 @@ async function readTextFile(path: string): Promise<string | null> {
 	} catch {
 		return null;
 	}
+}
+
+function readExistingGeneratedAt(path: string): string {
+	try {
+		const existing = JSON.parse(readFileSync(path, "utf-8")) as {
+			generatedAt?: unknown;
+		};
+		if (typeof existing.generatedAt === "string") {
+			return existing.generatedAt;
+		}
+	} catch {
+		// Missing or invalid manifests get a fresh timestamp.
+	}
+
+	return new Date().toISOString();
 }
 
 // ── Company Templates ──
@@ -153,9 +168,10 @@ async function convertCompanyTemplate(dir: string): Promise<number> {
 		};
 	});
 
+	const manifestPath = join(paperclipDir, "paperclip.manifest.json");
 	const manifest = {
 		schemaVersion: 3,
-		generatedAt: new Date().toISOString(),
+		generatedAt: readExistingGeneratedAt(manifestPath),
 		source: null,
 		includes: {
 			company: true,
@@ -176,7 +192,7 @@ async function convertCompanyTemplate(dir: string): Promise<number> {
 		requiredSecrets: [],
 	};
 	writeFileSync(
-		join(paperclipDir, "paperclip.manifest.json"),
+		manifestPath,
 		JSON.stringify(manifest, null, 2),
 	);
 	generated++;
