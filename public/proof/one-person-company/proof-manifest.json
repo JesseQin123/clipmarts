@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "runId": "opc-foundation-fixture-2026-05-22",
+  "templateSlug": "one-person-company",
+  "status": "foundation-fixture",
+  "verificationLevels": [
+    "L0"
+  ],
+  "input": {
+    "title": "Relaunch Clipmarts with a one-person company",
+    "path": "products/company-templates/one-person-company/demo/input.md",
+    "summary": "The demo asks the OPC company to plan the Clipmarts relaunch around a flagship Paperclip company template. This manifest is a scrubbed foundation fixture until L1/L2 run evidence is captured."
+  },
+  "tasksRun": [
+    {
+      "slug": "positioning-brief",
+      "path": "products/company-templates/one-person-company/paperclip/tasks/positioning-brief/TASK.md",
+      "status": "not-run",
+      "expectedArtifacts": [
+        "positioning-brief",
+        "opc-launch-plan"
+      ]
+    },
+    {
+      "slug": "revenue-pod-plan",
+      "path": "products/company-templates/one-person-company/paperclip/tasks/revenue-pod-plan/TASK.md",
+      "status": "not-run",
+      "expectedArtifacts": [
+        "revenue-pod-plan",
+        "opc-launch-plan"
+      ]
+    },
+    {
+      "slug": "content-video-brief",
+      "path": "products/company-templates/one-person-company/paperclip/tasks/content-video-brief/TASK.md",
+      "status": "not-run",
+      "expectedArtifacts": [
+        "content-video-brief",
+        "short-video-script"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "slug": "opc-launch-plan",
+      "type": "markdown",
+      "path": "artifacts/opc-launch-plan.md",
+      "status": "expected",
+      "description": "Integrated launch plan expected from the L2 starter run."
+    },
+    {
+      "slug": "positioning-brief",
+      "type": "markdown",
+      "path": "artifacts/positioning-brief.md",
+      "status": "expected",
+      "description": "Positioning brief expected from the L2 starter run."
+    },
+    {
+      "slug": "revenue-pod-plan",
+      "type": "markdown",
+      "path": "artifacts/revenue-pod-plan.md",
+      "status": "expected",
+      "description": "Revenue pod plan expected from the L2 starter run."
+    },
+    {
+      "slug": "content-video-brief",
+      "type": "markdown",
+      "path": "artifacts/content-video-brief.md",
+      "status": "expected",
+      "description": "Content and video brief expected from the L2 starter run."
+    },
+    {
+      "slug": "short-video-script",
+      "type": "markdown",
+      "path": "artifacts/short-video-script.md",
+      "status": "expected",
+      "description": "Short video script expected from the L2 starter run."
+    }
+  ],
+  "screenshots": [],
+  "hyperframesVideoPaths": {
+    "landscape": "public/proof/one-person-company/video-landscape.mp4",
+    "vertical": "public/proof/one-person-company/video-vertical.mp4"
+  },
+  "reviewerNotes": [
+    "Foundation fixture only: do not claim L1 import or L2 task-run behavior until .context/runs/one-person-company contains a successful disposable Paperclip run.",
+    "Raw logs and screenshots must stay in .context/runs until scrubbed and intentionally promoted."
+  ]
+}

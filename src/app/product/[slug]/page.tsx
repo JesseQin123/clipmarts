@@ -10,12 +10,14 @@ import { ProductHero } from "@/components/product/product-hero";
 import { ProductMeta } from "@/components/product/product-meta";
 import { ProductPreview } from "@/components/product/product-preview";
 import { ProductSalesDetails } from "@/components/product/product-sales-details";
+import { TemplateHarnessDetails } from "@/components/product/template-harness-details";
 import { RelatedProducts } from "@/components/product/related-products";
 import { ShareButtons } from "@/components/shared/share-buttons";
 import { Badge } from "@/components/ui/badge";
 import { getAllSlugs, getProductBySlug } from "@/lib/products";
 import { generateBreadcrumbSchema, generateProductSchema } from "@/lib/schema";
 import { generateProductMetadata } from "@/lib/seo";
+import { getTemplateDetailModel } from "@/lib/template-harness";
 
 interface PageProps {
 	params: Promise<{ slug: string }>;
@@ -39,6 +41,7 @@ export default async function ProductPage({ params }: PageProps) {
 	const { slug } = await params;
 	const product = getProductBySlug(slug);
 	if (!product) notFound();
+	const templateDetail = await getTemplateDetailModel(product.slug);
 
 	const categoryName = product.category
 		.split("-")
@@ -70,7 +73,7 @@ export default async function ProductPage({ params }: PageProps) {
 			/>
 			<div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_380px]">
 				{/* Main content */}
-				<div>
+				<div className="min-w-0">
 					<ProductHero product={product} />
 
 					{/* GEO: Self-contained description block for AI citability */}
@@ -95,10 +98,11 @@ export default async function ProductPage({ params }: PageProps) {
 						filename={product.contents[0]}
 					/>
 					<InstallInstructions product={product} />
+					{templateDetail && <TemplateHarnessDetails detail={templateDetail} />}
 				</div>
 
 				{/* Sidebar */}
-				<div className="lg:sticky lg:top-24 lg:self-start">
+				<div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
 					<div className="rounded-xl border border-white/5 bg-card p-6">
 						<BuyButton product={product} />
 

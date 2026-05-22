@@ -1,0 +1,66 @@
+schemaVersion: 1
+slug: one-person-company
+linearIssue: SUC-76
+paperclipPackage: products/company-templates/one-person-company/paperclip
+websitePath: /product/one-person-company
+
+demo:
+  title: Relaunch Clipmarts with a one-person company
+  input: demo/input.md
+  starterProject: projects/opc-launch/PROJECT.md
+  starterTasks:
+    - path: tasks/positioning-brief/TASK.md
+      title: Positioning brief
+      expectedArtifacts:
+        - positioning-brief
+        - opc-launch-plan
+    - path: tasks/revenue-pod-plan/TASK.md
+      title: Revenue pod plan
+      expectedArtifacts:
+        - revenue-pod-plan
+        - opc-launch-plan
+    - path: tasks/content-video-brief/TASK.md
+      title: Content and video brief
+      expectedArtifacts:
+        - content-video-brief
+        - short-video-script
+
+expectedArtifacts:
+  - slug: opc-launch-plan
+    type: markdown
+    required: true
+    path: artifacts/opc-launch-plan.md
+    description: Integrated launch plan for using Paperclip to relaunch Clipmarts around OPC.
+  - slug: positioning-brief
+    type: markdown
+    required: true
+    path: artifacts/positioning-brief.md
+    description: Target user, offer, promise, proof boundary, and landing page claims.
+  - slug: revenue-pod-plan
+    type: markdown
+    required: true
+    path: artifacts/revenue-pod-plan.md
+    description: Solo-founder revenue workflow with leads, qualification, outreach, and follow-up.
+  - slug: content-video-brief
+    type: markdown
+    required: true
+    path: artifacts/content-video-brief.md
+    description: Content angles and production notes for turning the run into launch material.
+  - slug: short-video-script
+    type: markdown
+    required: true
+    path: artifacts/short-video-script.md
+    description: Short-form product video script grounded in the Paperclip run.
+
+proof:
+  manifest: public/proof/one-person-company/proof-manifest.json
+  rawRunDirectory: .context/runs/one-person-company
+
+video:
+  tool: hyperframes
+  storyboard: products/company-templates/one-person-company/video/storyboard.md
+  landscape: public/proof/one-person-company/video-landscape.mp4
+  vertical: public/proof/one-person-company/video-vertical.mp4
+
+review:
+  gate: docs/template-review-gate.md

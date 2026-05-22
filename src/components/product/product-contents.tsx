@@ -22,11 +22,11 @@ function ProductContents({ contents }: { contents: string[] }) {
 					return (
 						<li
 							key={item}
-							className="flex items-center gap-3 border-b border-zinc-100 dark:border-white/5 py-2.5 last:border-0"
+							className="min-w-0 flex items-center gap-3 border-b border-zinc-100 dark:border-white/5 py-2.5 last:border-0"
 							style={{ paddingLeft: `${depth * 20}px` }}
 						>
 							{getIcon(item)}
-							<span className="font-mono text-sm text-zinc-700 dark:text-zinc-300">
+							<span className="break-all font-mono text-sm text-zinc-700 dark:text-zinc-300">
 								{item}
 							</span>
 						</li>

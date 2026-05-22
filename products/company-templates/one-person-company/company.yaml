@@ -1,0 +1,56 @@
+name: one-person-company
+version: "1.0"
+description: A pilot Paperclip company template for solo founders that coordinates positioning, revenue, content, operations, and automation work from one starter project.
+
+agents:
+  - id: ceo-operator
+    role: "CEO / Operator"
+    prompt_file: "agents/ceo-operator.md"
+    reports_to: null
+    skills:
+      - founder-prioritization
+      - operating-cadence
+  - id: growth-strategist
+    role: "Growth Strategist"
+    prompt_file: "agents/growth-strategist.md"
+    reports_to: ceo-operator
+    skills:
+      - positioning
+      - channel-strategy
+  - id: revenue-operator
+    role: "Revenue Operator"
+    prompt_file: "agents/revenue-operator.md"
+    reports_to: ceo-operator
+    skills:
+      - pipeline-design
+      - offer-packaging
+  - id: content-producer
+    role: "Content Producer"
+    prompt_file: "agents/content-producer.md"
+    reports_to: ceo-operator
+    skills:
+      - launch-content
+      - video-briefing
+  - id: ops-manager
+    role: "Ops Manager"
+    prompt_file: "agents/ops-manager.md"
+    reports_to: ceo-operator
+    skills:
+      - task-routing
+      - approval-tracking
+  - id: automation-engineer
+    role: "Automation Engineer"
+    prompt_file: "agents/automation-engineer.md"
+    reports_to: ceo-operator
+    skills:
+      - workflow-integration
+      - artifact-packaging
+
+workflows:
+  - id: opc-launch
+    trigger: project.created
+    actions:
+      - clarify-positioning
+      - design-revenue-pod
+      - produce-content-video-brief
+      - package-artifacts-for-review

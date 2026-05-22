@@ -4,10 +4,13 @@ import { getDownloadUrl } from "@/lib/downloads";
 import { getProductBySlug } from "@/lib/products";
 
 function getSupabaseAdmin() {
-	return createClient(
-		process.env.NEXT_PUBLIC_SUPABASE_URL!,
-		process.env.SUPABASE_SECRET_KEY!,
-	);
+	const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+	const key = process.env.SUPABASE_SECRET_KEY;
+	if (!url || !key) {
+		return null;
+	}
+
+	return createClient(url, key);
 }
 
 export async function POST(request: Request) {
@@ -44,24 +47,29 @@ export async function POST(request: Request) {
 
 	const downloadUrl = getDownloadUrl(slug);
 
-	// Record free download in Supabase
+	// Record free download in Supabase when configured. The download itself is
+	// still free and does not create a Stripe checkout session.
 	const supabase = getSupabaseAdmin();
 	const sanitize = (v?: string) =>
 		v ? v.replace(/<[^>]*>/g, "").trim().slice(0, 256) || undefined : undefined;
 
-	const { error } = await supabase.from("purchases").insert({
-		email,
-		product_slug: slug,
-		amount_cents: 0,
-		currency: "usd",
-		status: "completed",
-		...(body.utm_source && { utm_source: sanitize(body.utm_source) }),
-		...(body.utm_medium && { utm_medium: sanitize(body.utm_medium) }),
-		...(body.utm_campaign && { utm_campaign: sanitize(body.utm_campaign) }),
-	});
+	if (supabase) {
+		const { error } = await supabase.from("purchases").insert({
+			email,
+			product_slug: slug,
+			amount_cents: 0,
+			currency: "usd",
+			status: "completed",
+			...(body.utm_source && { utm_source: sanitize(body.utm_source) }),
+			...(body.utm_medium && { utm_medium: sanitize(body.utm_medium) }),
+			...(body.utm_campaign && { utm_campaign: sanitize(body.utm_campaign) }),
+		});
 
-	if (error) {
-		console.error("Failed to record free download:", error);
+		if (error) {
+			console.error("Failed to record free download:", error);
+		}
+	} else {
+		console.warn("Supabase not configured; free download tracking skipped.");
 	}
 
 	return NextResponse.json({ downloadUrl });

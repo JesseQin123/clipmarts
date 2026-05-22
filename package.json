@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "package": "bun run scripts/package-products.ts",
+    "harness:l0": "bun run scripts/validate-template-harness.ts",
+    "harness:l1": "bun run scripts/run-paperclip-import-smoke.ts",
     "build": "bun run package && next build",
     "start": "next start",
     "lint": "next lint"
