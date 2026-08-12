@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: PageProps) {
 					__html: JSON.stringify(generateBreadcrumbSchema(breadcrumbItems)),
 				}}
 			/>
-			<div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_380px]">
+			<div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_380px]">
 				{/* Main content */}
 				<div className="min-w-0">
 					<ProductHero product={product} />
